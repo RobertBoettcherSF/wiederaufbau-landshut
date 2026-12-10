@@ -9,6 +9,7 @@ Was passiert ist, wann der Roman spielt und wer rund um Landshut lebt. Bezieht s
 Gelten nur die regionalen Teile der Irlmaier-Schau (Einmarsch, Neustadt brennt, Raffinerien, tote Zone Ingolstadt–Abensberg, Freising als Zuflucht), oder auch der kurze Krieg, der gelbe Strich und die drei finsteren Tage?
 
 **Antwort:**
+Die drei finsteren Tage sind eingetreten, als planetarer Staubsturm. Nur Landshut bleibt stehen und baut sich wieder auf (10.12.2026). Kurzer Krieg und gelber Strich: noch offen.
 
 
 

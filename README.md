@@ -2,7 +2,7 @@
 
 ![Die Gottesmutter Maria schwebt über Landshut und spannt einen regenbogenfarbenen Schutzschild über die Stadt mit Burg Trausnitz und St. Martin](bilder/maria_schutzschild_landshut.jpg)
 
-*Maria, Schutzfrau Landshuts (KI-generierte Illustration)*
+*Maria, adsta nobis: Maria, steh uns bei (KI-generierte Illustration)*
 
 Arbeitsrepository für den Roman *Der Wiederaufbau der Stadt Landshut*. Geplante Veröffentlichung auf **epubli** durch die Böttcher & Böttcher Autoren- und Künstlergemeinschaft GbR, Landshut.
 

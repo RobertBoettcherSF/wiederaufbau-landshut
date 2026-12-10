@@ -2,6 +2,11 @@
 
 > **ENTWURF.** Vorschlag auf Grundlage des Chat-Gesprächs vom Dezember 2026. Nichts davon ist gesetzt, bis die Autoren es freigeben. Offene Punkte stehen am Ende und in [`../fragen/01_welt.md`](../fragen/01_welt.md).
 
+## Festgelegt von den Autoren (10.12.2026)
+
+- **Die drei finsteren Tage sind eingetreten**, als **planetarer Staubsturm**. Drei Tage lang ist es dunkel, die Luft ist voller Staub, draußen zu sein ist tödlich. Danach bleibt der Himmel lange trüb, mit einem deutlich **grünlichen Schimmer**.
+- **Nur Landshut bleibt stehen** und baut sich wieder auf. Darum geht es im Roman und in der Simulation.
+
 ## Grundlage
 
 Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie Adalbert Schönhammer 1997 überliefert hat (*Dritter Weltkrieg und Zeitenwende*; gesammelt im Wiki von schauungen.de, Abschnitt „Adalbert Schönhammer – Dritter Weltkrieg und Zeitenwende“). Wir nutzen die Bilder der Schau als Idee, nicht den Wortlaut der Sammler (siehe [`../quellen/inspiration.md`](../quellen/inspiration.md)).
@@ -40,14 +45,15 @@ Irlmaiers Schau enthält noch mehr. Die Autoren entscheiden, was davon in den Ro
 
 - **Der kurze Krieg**: „drei Tage, drei Wochen, drei Monate“, lang dauert es nicht.
 - **Der gelbe Strich**: eine Linie aus gelbem Staub oder Gift, die das Land durchschneidet; dahinter lebt nichts mehr.
-- **Die drei finsteren Tage**: Finsternis, Giftluft, wer nach draußen geht, stirbt; Türen und Fenster verhängen, Kerzen.
+- **Die drei finsteren Tage**: *festgelegt, siehe oben (planetarer Staubsturm).*
 - **Das geschützte Land „vom Watzmann bis zum Wendelstein“**, das verschont bleibt. Das würde erklären, warum der **Salzbund** im Südosten so stark ist.
 - **Landau „gelb und vernichtet“**: Die Überlieferung nennt Landau. Wenn damit Landau an der Isar gemeint ist (rund 35 km isarabwärts), läge eine zweite tote Zone östlich von Landshut, zwischen Landshut und dem Salzbund-Weg. Ob Landau an der Isar oder Landau in der Pfalz gemeint ist, bleibt in der Quelle offen.
 - **Die Zeit danach**: Hungersnot, dann Lebensmittel über die Donau, wenig Menschen, viel Land.
 
 ## Offene Fragen an die Autoren
 
-- Gelten nur die regionalen Teile (Einmarsch, Neustadt, Raffinerien, Freising) oder auch der kurze Krieg, der gelbe Strich und die drei finsteren Tage?
+- Gelten neben den drei finsteren Tagen auch der kurze Krieg und der gelbe Strich?
+- „Nur Landshut bleibt stehen“: Heißt das, es gibt gar keine anderen Siedlungen mehr, oder nur keine intakte Stadt? Davon hängen Freising als Zuflucht, der Salzbund und die übrigen Nachbarn in [`karte_nachbarn.md`](karte_nachbarn.md) ab.
 - In welchem Jahr spielt der Roman? Heute (2020er) oder in einer nicht genannten nahen Zukunft?
 - Gibt es Atomwaffen in diesem Krieg, oder bleibt es bei konventionellen Waffen plus Raffinerie-Treffer?
 - Wie viele Jahre nach der Katastrophe setzt die Handlung ein?
