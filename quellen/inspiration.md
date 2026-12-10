@@ -11,14 +11,16 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 
 ## 2. Alois Irlmaier: Schauungen
 
+- **Quellenregel (Jana):** Quellen **bis 1980** gelten als verlässlich. Alles, was später aufgezeichnet wurde, zählt als möglicherweise nicht kanonisch. Behalten die Autoren eine spätere Angabe trotzdem, wird sie als **„Entscheidung der Autoren“** gekennzeichnet, nicht als Irlmaier. Die Prüfung aller Fakten steht in [`quellenpruefung_1980.md`](quellenpruefung_1980.md).
+
 - **Bedeutung für das Werk:** Der Autor hält ein Eintreten um 2029 für wahrscheinlich, ohne dafür Beweise zu haben.
 - **Quelle:** Wiki von schauungen.de, Artikel „Alois Irlmaier“, besonders der Abschnitt „Adalbert Schönhammer – Dritter Weltkrieg und Zeitenwende, 1997“: https://schauungen.de/wiki/index.php?title=Alois_Irlmaier
 - **Status:** Die Inhalte einer Prophezeiung (was geschehen soll) sind Ideen und als solche frei. Wir nutzen sie als Hintergrund der Katastrophe.
 - **Vorsicht beim Wortlaut:** Die Bücher der Sammler (z. B. Conrad Adlmaier 1950, Adalbert Schönhammer 1997, Wolfgang Johannes Bekh) und die Texte im Wiki können selbst geschützt sein. Deshalb: keine längeren wörtlichen Zitate, sondern eigene Worte. Irlmaier starb 1959; seine eigenen überlieferten Aussprüche werden spätestens ab 2030 gemeinfrei.
 - **Genutzt (festgelegt von den Autoren, 10.12.2026):** Einmarsch aus dem Osten in drei Zügen, Neustadt an der Donau in Flammen, Freising als Zuflucht, Marschflugkörper auf die Donau-Raffinerien, kein Überleben zwischen Ingolstadt und Abensberg, kurzer Krieg (rund drei Wochen), drei finstere Tage, verschontes Land „vom Watzmann bis zum Wendelstein“ mit dem Schutz der Muttergottes von Altötting, Landau als tote Zone, Untergang der großen Insel in einer Flutwelle, Gruß „Gelobt sei Jesus Christus“, wärmeres Klima mit Wein und Südfrüchten, entvölkerte Welt danach. Alles in eigenen Worten, siehe [`../welt/katastrophe.md`](../welt/katastrophe.md).
-- **Zeitzeugin Frau „G.“ nach Stephan Berndt (2012):** Quelle für das veränderte, mildere, grün-goldene Sonnenlicht nach den drei finsteren Tagen. Nur sinngemäß genutzt.
-- **Dokumentierte Ausnahmen in der grünen Zone** (festgelegt): Chiemgau, Salzburg, Piding, A8 Salzburg–München; Liste in [`../welt/katastrophe.md`](../welt/katastrophe.md).
-- **Der gelbe Strich** (festgelegt): ein Streifen, auf dem ein Stoff ausgebracht wird, der alles tötet, auch das Gras. Offen: wer ihn ausbringt.
+- **Zeitzeugin Frau „G.“ nach Stephan Berndt (2012):** Quelle für das veränderte, mildere, grün-goldene Sonnenlicht nach den drei finsteren Tagen. Nur sinngemäß genutzt, als **Entscheidung der Autoren (Quelle nach 1980)**.
+- **Dokumentierte Ausnahmen in der grünen Zone** (festgelegt): Chiemgau, Salzburg, Piding; Liste in [`../welt/katastrophe.md`](../welt/katastrophe.md).
+- **Der gelbe Strich = YD (gelber Staub)** (festgelegt): Aussage Irlmaiers vom 7.12.1952, veröffentlicht bei Adlmaier (2. Auflage 1955). Wird in eigenen Worten genutzt; der Stoff wird nicht chemisch beschrieben. Siehe [`../welt/katastrophe.md`](../welt/katastrophe.md).
 - **Eigene Erfindung der Autoren, nicht bei Irlmaier:** der dunkle Planet mit der schwarzen Sonne, mit dessen Vorbeizug der Staubsturm kommt; die zwei außerirdischen Seiten, von denen keine ein nukleares Armageddon will, die Miners (Basis unter der Antarktis, Gold für Katalysatoren, Quarantänezone) und die Caretakers (Schläge aus der Umlaufbahn, Heimatflotte nach rund sieben Jahren); das Datum 09.09.2029. Die Namen „Miners“ und „Caretakers“ sind eigene Namen der Autoren.
 
 ## 3. Bruce Beach: *Society After Doomsday: Reconstruction of Society after a Nuclear War* (2010)

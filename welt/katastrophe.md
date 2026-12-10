@@ -48,11 +48,36 @@ Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ 
 - **Die Finsternis verhindert den großen Atomkrieg.** Ein umfassender nuklearer Schlagabtausch und ein nuklearer Winter bleiben aus.
 - **Wer während der Finsternis keinen Schutz hatte, hat sie nicht überlebt**, überall.
 - **Das neue Licht.** Nach den drei finsteren Tagen ist das Sonnenlicht anders. Die Sonne ist hell, aber so mild, dass man direkt hineinschauen kann. Ihr Licht hat einen **grün-goldenen Stich** und fühlt sich anders an, auch in der Wärme; alles Grün wirkt grüner. Der Stich liegt nicht in den Wolken, sondern **im Licht selbst**: Er fällt auf jede beschienene Fläche (die weißen Mauern der Trausnitz, den Backstein von St. Martin, Dächer, das Glitzern der Isar, Gesichter); Schatten wirken leicht violett. Erklärung in der Welt: feiner Staub des dunklen Planeten hängt hoch in der Atmosphäre und filtert das Licht, wie nach dem Krakatau-Ausbruch 1883, als weltweit monatelang grüne und blaue Sonnen gesehen wurden. In Landshut wird darüber gestritten, ob das Licht ein Zeichen oder eine Wunde ist.
-  *Quelle (sinngemäß):* Zeitzeugin Frau „G.“, die Irlmaier kannte, im Gespräch mit Stephan Berndt (2012), gesammelt im Wiki von schauungen.de, Abschnitt „Zeitzeugin Frau G. nach Stephan Berndt“.
+  *Entscheidung der Autoren (Quelle nach 1980):* Zeitzeugin Frau „G.“, die Irlmaier kannte, im Gespräch mit Stephan Berndt (2012), gesammelt im Wiki von schauungen.de, Abschnitt „Zeitzeugin Frau G. nach Stephan Berndt“. Ausführung siehe „Das Spektrum der Sonne“ weiter unten.
+
+### Das Spektrum der Sonne
+
+Dieser Abschnitt baut das Licht nach den drei finsteren Tagen („Das neue Licht“, oben) aus. Die Festlegungen oben gelten unverändert: milde Sonne, grün-goldener Stich, grünere Pflanzen, violette Schatten. Der Stich im Licht selbst ist eine **Entscheidung der Autoren (Quelle nach 1980: Frau „G.“, 2012)**. Die Erklärung stützt sich auf Beobachtungen aus der Wirklichkeit, hier nur in allgemeiner Form wiedergegeben.
+
+**Was die Wirklichkeit liefert**
+- **Krakatau 1883:** Feine Aerosole von ungefähr gleichmäßiger Teilchengröße streuten und absorbierten das rote Licht stärker. Folge waren grüne und blaue Sonnen und Monde. Die Wirkung verblasste über etwa zwei bis drei Jahre.
+- **Pinatubo 1991:** Das stärker gestreute (diffuse) Licht steigerte für eine Zeit die Photosynthese von Wäldern, weil es tiefer in Kronen und Bestände dringt.
+- **Chlorophyll** nimmt vor allem rotes und blaues Licht auf. Grünes Licht dringt tiefer in Blätter und Pflanzenbestände ein und wird dort noch genutzt.
+- **Weniger UV:** weniger Sonnenbrand, aber auch weniger Vitamin D in der Haut.
+
+**Übertragen auf die Welt**
+- Der Staub des dunklen Planeten hängt hoch in der Atmosphäre und wirkt wie ein Filter. Er schluckt und streut Rot stärker, das Licht wird grün-golden und milder.
+- **Die ersten Ernten 2030 bis etwa 2032 fallen schwächer aus,** solange die Tönung anhält und der Anteil nutzbaren Lichts sinkt. Diffuses und grünes Licht gleichen das nur zum Teil aus.
+- **Danach steigen die Erträge über lange Zeit,** weil sich die Aerosole absetzen und das dauerhaft wärmere, feuchtere Klima überwiegt: kein Frost, längere Vegetationsperioden, Alpenregen, Wein und Südfrüchte. Dazu kommt **sehr viel mehr Land pro überlebender Person.**
+- Das passt zur Überlieferung, nach der es nach der Katastrophe eine lange, glückliche Zeit mit reicher Ernte geben soll (Adlmaier 1950 u. a.; vor 1980 belegt).
+- **Mensch:** weniger Sonnenbrand; Vitamin-D-Mangel im Winter ist ein mögliches Thema (Lebertran, Pilze, Eier, Fisch).
+
+**Drei Parameter für die spätere Simulation** (alle **Vorschläge**; die Wertebereiche sind Arbeitsannahmen, keine Messwerte):
+
+| Parameter | Bedeutung | Einheit | Vorschlag Standardbereich |
+|---|---|---|---|
+| **Tönungsstärke** | Anteil des photosynthetisch nutzbaren Lichts (PAR), der im ersten Jahr verloren geht | Anteil (0–1) | 0,05–0,25 |
+| **Abklingzeit** | Zeitkonstante, mit der sich die Tönung abbaut (exponentiell) | Jahre | 1,5–4 |
+| **Klimagewinn** | Ertragsfaktor durch das dauerhaft wärmere, feuchtere Klima, bezogen auf 2029 = 1,0 | Faktor (ohne Einheit) | 1,1–1,5 |
+
+*Modellskizze (Vorschlag):* Ertragsfaktor(t) = (1 − Tönungsstärke · e^(−t/Abklingzeit)) · Klimagewinn(t). Der Klimagewinn steigt in den ersten Jahren schrittweise vom Wert 1,0 auf seinen Endwert. So entsteht der Einbruch der ersten Ernten und danach der lange Anstieg. Wie viel Ertragsverlust ein Lichtverlust tatsächlich bedeutet, ist offen, weil diffuses Licht mehr nützt als schadet; deshalb ist die Tönungsstärke ein Lichtanteil und kein Ertragsverlust.
 
 ### Atomwaffen und Zerstörung
-
-- **Der gelbe Strich:** ein Landstreifen, auf dem ein Stoff ausgebracht wird, der alles Leben tötet, bis zum Gras. Wer ihn ausbringt, ist offen.
 
 - **Begrenzter Atomwaffeneinsatz**: auf **Prag**, auf den **Bayerischen Wald** und auf **Ingolstadt**.
 - **Tote Zone Ingolstadt–Abensberg**: Ingolstadt wurde von einer Atomwaffe getroffen, dazu der Marschflugkörper auf die Donau-Raffinerien. Dort und in Abensberg gibt es anfangs nichts, was die Gefahren einer Reise rechtfertigen würde.
@@ -60,6 +85,17 @@ Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ 
 - **Großbritannien geht unter**, in einer Flutwelle, die ein nuklearer Torpedo auslöst.
 - **Neustadt an der Donau brennt** beim Einmarsch.
 - **München**: keine direkten Kriegsschäden, aber viele Flüchtlinge und Versorgungsnot wie überall.
+
+### Der gelbe Strich: YD (gelber Staub)
+
+Der gelbe Strich ist **YD (gelber Staub)**. Was der Stoff chemisch ist, wird nicht beschrieben; „YD“ oder „gelber Staub“ genügt. Grundlage ist eine Aussage Irlmaiers vom 7.12.1952 (veröffentlicht bei Adlmaier, 2. Auflage 1955; vor 1980 belegt), hier in eigenen Worten:
+
+- **NATO-Flugzeuge** („weiße Tauben“) bringen den Staub in einer **klaren Nacht** aus.
+- Er legt sich als **langer Streifen von Prag nach Norden bis ans große Wasser**, an eine Bucht.
+- **Wo er fällt, lebt nichts mehr**: kein Mensch, kein Vieh, kein Baum, kein Gras. **Die Häuser bleiben stehen.** Die Panzer rollen noch, aber die Fahrer sind tot.
+- **Wer den Streifen überquert, stirbt.** Niemand kommt mehr hinüber: Die Eingedrungenen auf dieser Seite können nicht zurück, und die Heere jenseits des Streifens können nicht herüber.
+- **Dauerhafte Sperre:** Der Staub lässt sich nicht entgiften (dekontaminieren), Nachschubwege können deshalb nicht wiederhergestellt werden. Zweck ist, die **russischen Nachschublinien zu kappen**; die eingedrungenen Heere brechen zusammen.
+- **Wer ihn ausbringt:** die NATO. (Die Miners inszenieren den Krieg, siehe oben; die Hand am Hebel ist die NATO.)
 
 ### Ergebnis
 
@@ -77,15 +113,13 @@ Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ 
 
 #### Dokumentierte Ausnahmen
 
-Alles, was Irlmaier in oder am Rand der grünen Zone als getroffen nennt, gilt. Grundlage sind die im Wiki von schauungen.de gesammelten Überlieferungen (sinngemäß):
+Alles, was Irlmaier in oder am Rand der grünen Zone als getroffen nennt, gilt. Grundlage sind die im Wiki von schauungen.de gesammelten Überlieferungen (sinngemäß). Maßstab für Quellen ist die Regel der Autoren aus [`../quellen/inspiration.md`](../quellen/inspiration.md): Quellen bis 1980 gelten als verlässlich, spätere Angaben nur als „Entscheidung der Autoren“.
 
 | Ort | Was geschieht | Überlieferung | Lage |
 |---|---|---|---|
-| **Chiemgau** | Ein Haufen Soldaten zieht gegen Kriegsende vom Chiemgau nach Salzburg. Die Menschen sehen ganz gelb aus. Sie töten niemanden mehr, stehlen aber, was sie zum Leben brauchen. | Irlmaier-Bericht in der Landshuter Zeitung vom 12. April 1950 | in der Zone |
+| **Chiemgau** | Ein Haufen Soldaten zieht gegen Kriegsende vom Chiemgau nach Salzburg. Die Menschen sehen ganz gelb aus; man glaubt, es seien Chinesen, und doch sind es keine. Sie töten niemanden mehr, stehlen aber, was sie zum Leben brauchen. *Lesart der Autoren:* Es sind Truppen aus Fernost, wahrscheinlich chinesische oder nordkoreanische Einheiten. | Irlmaier-Bericht in der Landshuter Zeitung vom 12. April 1950 (vor 1980 belegt) | in der Zone |
 | **Salzburg** | Ziel desselben Soldatenzugs: Diebstahl, keine Tötungen. | wie oben | am Rand (Lage zur Zone prüfen) |
-| **Piding** bei Bad Reichenhall, an der A8 | Die Feinde auf dem Rückzug suchen bei Kriegsende auch Piding heim, töten niemanden mehr, plündern nur. Keiner von ihnen kommt mehr heim. | Zeitzeugin aus Piding nach Stephan Berndt | in der Zone |
-| **A8 Salzburg–München** | Nach dem Einbruch der Russen in Ostösterreich fliehen Zehntausende Österreicher auf beiden Fahrbahnen der A8 nach Westen; die Autobahn ist verstopft. | Zeitzeuge „Gärtner“ nach Bouvier und Leo Degard | führt durch die Zone |
-| **Salzburg**, Beginn des gelben Strichs | Westliche Flugzeuge werfen zwischen Salzburg und der Ostsee in einem Streifen so viel gelben Staub ab, dass es darunter finster wird. | Zeitzeuge „Gärtner“ nach Bouvier | am Rand (Lage zur Zone prüfen) |
+| **Piding** bei Bad Reichenhall | Die Soldaten auf dem Rückzug sind hungrig. Sie nehmen sich, was sie zum Überleben brauchen, notfalls mit Gewalt, wenden aber **Gewalt nur als letztes Mittel** an, weil sie wissen, dass sie eine Eskalation mit einem wütenden Mob nicht überleben würden. | **Entscheidung der Autoren** (Quelle: Zeitzeugin aus Piding nach Stephan Berndt, 2012, also nach 1980) | in der Zone |
 
 *Hinweis:* Die Überlieferung nennt die Grenzen der Zone unterschiedlich: „vom Watzmann bis zum Wendelstein“, „vom Untersberg bis zum Wendelstein“, der „Saurüssel“ (Südostbayern), der Rupertiwinkel um Freilassing und der „Marienwinkel“ zwischen Birkenstein, Altötting und Maria Plain. Die genaue Grenze ist offen (01.21).
 
@@ -117,7 +151,7 @@ Alles, was Irlmaier in oder am Rand der grünen Zone als getroffen nennt, gilt. 
 | Zeitpunkt | Ereignis | Stand |
 |---|---|---|
 | 09.09.2029 | Beginn. Einmarsch aus dem Osten über Nacht, in drei Zügen westwärts. | festgelegt |
-| September 2029 | Neustadt an der Donau brennt; Marschflugkörper auf die Raffinerien; Atomschläge auf Prag, Bayerischen Wald und Ingolstadt; Großbritannien geht in der Flutwelle unter. Kommunikation über die Regierung läuft noch. | festgelegt |
+| September 2029 | Neustadt an der Donau brennt; Marschflugkörper auf die Raffinerien; NATO-Flugzeuge legen in einer klaren Nacht den gelben Staub (YD) aus, der die russischen Nachschublinien kappt; Atomschläge auf Prag, Bayerischen Wald und Ingolstadt; Großbritannien geht in der Flutwelle unter. Kommunikation über die Regierung läuft noch. | festgelegt |
 | ca. Ende September 2029 | Die drei finsteren Tage: der dunkle Planet zieht vorbei, mit ihm der planetare Staubsturm. Die Miners senden das Geschehen hinaus; die Caretakers rufen ihre Heimatflotte. Ende des Krieges. | festgelegt |
 | danach | Das neue grün-goldene Licht. Wer keinen Schutz hatte, ist tot. Keine zentrale Kommunikation mehr. | festgelegt |
 | Herbst/Winter 2029 | Erster Winter nach der Finsternis; Landshut ordnet sich (siehe [`landshut_ordnung.md`](landshut_ordnung.md)). | ENTWURF |
@@ -141,9 +175,8 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 ## Offene Fragen an die Autoren
 
 - **Deutsche Formen der Namen:** Verwendet das Buch die englischen Namen „Miners“ und „Caretakers“ oder deutsche Formen (z. B. „Schürfer“ und „Hüter“)?
-- **Der gelbe Strich:** Wer bringt den Stoff aus, die Miners oder der Krieg? Und wo verläuft der Streifen?
 - **Lokale Wirtschaftsverbünde:** Für die lokalen Wirtschaftseinheiten steht vorerst der Arbeitsbegriff „lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)“. Wie sollen sie im Buch heißen? (Beachs Begriffe werden nicht übernommen.)
 - **EMP:** Gab es einen elektromagnetischen Puls durch die Atomschläge oder durch den Planeten, und wie viel Elektronik funktioniert danach noch?
 - **Die Schläge der Caretakers:** Wo haben sie zugeschlagen, wie sehen die Schläge aus, und weiß man in Landshut davon?
 - **Grenze der grünen Zone (01.21):** Wo genau verläuft sie, und liegt **Landshut** innerhalb des Schilds oder außerhalb? (Im Bericht der Landshuter Zeitung vom 12. April 1950 rät Irlmaier einer Person, sie könne „schon in Landshut bleiben“, wenn sie drei Tage Fenster und Türen geschlossen hält.)
-- **Gelber Strich und Salzburg:** Der überlieferte Staubstreifen beginnt bei Salzburg. Ist er derselbe wie der gelbe Strich mit dem tödlichen Stoff, und liegt sein Anfang in der Zone?
+- **Gelber Staub (YD):** Wie breit ist der Streifen, und welche Städte und Orte liegen an ihm? Wo „geht er an“ (die Überlieferung nennt eine Stadt, deren Namen Irlmaier nicht sagen durfte)?
