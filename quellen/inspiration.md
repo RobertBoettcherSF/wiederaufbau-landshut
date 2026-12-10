@@ -4,12 +4,14 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 
 ## 1. Carl Amery: *Der Untergang der Stadt Passau* (1975)
 
+- **Bedeutung für das Werk:** der ausschlaggebende Anstoß, dieses Buch zu schreiben.
 - **Rolle:** nur Inspiration. Das Werk ist urheberrechtlich geschützt.
 - **Genutzt:** nur die allgemeine Idee, dass sich eine Stadt nach einer Katastrophe neu organisiert und Nachbarmächte entstehen. Ein Reich, das vom Salzhandel lebt, ist historisch belegt (Hallein, Reichenhall, Berchtesgaden); bei uns heißt es **Salzbund** und hat eine ganz eigene Geschichte.
 - **Grundsatz:** keine Figuren, Namen, Begriffe, Handlungsstränge, Erzählformen oder Formulierungen aus dem Roman.
 
 ## 2. Alois Irlmaier: Schauungen
 
+- **Bedeutung für das Werk:** Der Autor hält ein Eintreten um 2029 für wahrscheinlich, ohne dafür Beweise zu haben.
 - **Quelle:** Wiki von schauungen.de, Artikel „Alois Irlmaier“, besonders der Abschnitt „Adalbert Schönhammer – Dritter Weltkrieg und Zeitenwende, 1997“: https://schauungen.de/wiki/index.php?title=Alois_Irlmaier
 - **Status:** Die Inhalte einer Prophezeiung (was geschehen soll) sind Ideen und als solche frei. Wir nutzen sie als Hintergrund der Katastrophe.
 - **Vorsicht beim Wortlaut:** Die Bücher der Sammler (z. B. Conrad Adlmaier 1950, Adalbert Schönhammer 1997, Wolfgang Johannes Bekh) und die Texte im Wiki können selbst geschützt sein. Deshalb: keine längeren wörtlichen Zitate, sondern eigene Worte. Irlmaier starb 1959; seine eigenen überlieferten Aussprüche werden spätestens ab 2030 gemeinfrei.
@@ -18,6 +20,7 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 
 ## 3. Bruce Beach: *Society After Doomsday: Reconstruction of Society after a Nuclear War* (2010)
 
+- **Bedeutung für das Werk:** Intensiver, regelmäßiger Kontakt mit Beach führte zur Auseinandersetzung mit seinen fortgeschrittenen Konzepten.
 - **Status:** Wir behandeln das Buch als urheberrechtlich geschützt. Das Copyright liegt laut Buch beim Verlag; die dort erwähnte freie Weitergabe soll erst nach einer tatsächlichen Katastrophe gelten.
 - **Erlaubt:** die Ideen und Mechanismen, in eigenen Worten und mit eigenen Begriffen. Zusammengefasst und auf Landshut übertragen in [`../welt/landshut_ordnung.md`](../welt/landshut_ordnung.md), dort mit einer Liste, was von Beach stammt und was eigen ist.
 - **Nicht erlaubt:**

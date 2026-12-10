@@ -1,21 +1,22 @@
 # Der Wiederaufbau der Stadt Landshut
 
-Arbeitsrepository für Roberts Roman *Der Wiederaufbau der Stadt Landshut*. Geplante Veröffentlichung auf **epubli** durch die Böttcher & Böttcher Autoren- und Künstlergemeinschaft GbR, Landshut.
+Arbeitsrepository für den Roman *Der Wiederaufbau der Stadt Landshut*. Geplante Veröffentlichung auf **epubli** durch die Böttcher & Böttcher Autoren- und Künstlergemeinschaft GbR, Landshut.
 
-Dieses Repository ist als gemeinsames Arbeitsdokument gedacht. Hier entstehen Welt, Figuren und Handlung Schritt für Schritt. 
+Dieses Repository ist als gemeinsames Arbeitsdokument gedacht. Hier entstehen Welt, Figuren und Handlung Schritt für Schritt.
+
 ## So arbeiten wir
 
 1. **Welt-Notizen**: Im Ordner `welt/` liegen Vorschläge zur Katastrophe, zur Karte und zur Ordnung in Landshut. Alles dort ist **ENTWURF**, bis Freigabe durch die Autoren erfolgt.
 2. **Fragen**: Im Ordner `fragen/` liegen Fragen zu Welt, Landshut, Figuren und Handlung. Wir beginnen mit den ★-Fragen. Die Antworten kommen in das jeweilige „Antwort:“-Feld.
 3. **Überarbeitung**: Aus den Antworten werden die Welt-Notizen angepasst. Was verworfen wird, fliegt raus. Was bestätigt wird, verliert das Etikett ENTWURF.
-4. **Autor schreibt**: Die Kapiteltexte in `kapitel/` schreibt der Autor selbst, in seinen Worten. Unterstützung gibt es mit Nachfragen, Struktur, Recherche und Lektorat.
-5. **Freigabe**: Ein Kapitel gilt erst als fertig, wenn es ausdrücklich freigegeben wird.
+4. **Die Autoren schreiben**: Die Kapiteltexte in `kapitel/` schreiben die Autoren selbst, in ihren Worten. Unterstützung gibt es mit Nachfragen, Struktur, Recherche und Lektorat.
+5. **Freigabe**: Ein Kapitel gilt erst als fertig, wenn die Autoren es ausdrücklich freigegeben haben.
 
-## Wichtig: Es bleibt Roberts Buch
+## Wichtig: Es bleibt das Buch der Autoren
 
 epubli erlaubt laut Vertrag (§4.7) keine überwiegend KI-generierten Werke. Deshalb gilt hier:
 
-- Der Romantext stammt von Robert und Co-Autoren. Figuren, Szenen, Dialoge und Wertungen sind die Werke der Autoren.
+- Der Romantext stammt von Robert Böttcher und seinen Co-Autoren. Figuren, Szenen, Dialoge und Wertungen sind ihr Werk.
 - KI-Unterstützung beschränkt sich auf Fragen stellen, Vorschläge zur Welt machen (als ENTWURF gekennzeichnet), Recherche, Lektorat und Satz.
 - Die Angaben zur KI-Nutzung gegenüber epubli sind immer wahrheitsgemäß.
 
@@ -23,9 +24,9 @@ epubli erlaubt laut Vertrag (§4.7) keine überwiegend KI-generierten Werke. Des
 
 Kurzfassung, Details in [`quellen/inspiration.md`](quellen/inspiration.md):
 
-- **Carl Amery**, *Der Untergang der Stadt Passau* (1975): nur Inspiration (wobei es ausschlaggebend dafür war dieses werk zu schaffen). Keine Figuren, Namen, Orte der Handlung, Erzählform oder Formulierungen.
-- **Alois Irlmaier** (Überlieferung nach Adalbert Schönhammer u. a.) (etwas das der Autor als 2029 als eintretende Wahrheit ansieht ohne dafür Beweise zu haben): Die Schauungen als Idee sind frei. Die Texte der Sammler werden nicht zitiert, nur in eigenen Worten genutzt.
-- **Bruce Beach** (intensiver regelmäßiger Kontakt führte zu Auseinandersetzung mit seinen fortgeschrittenen Konzepten), *Society After Doomsday* (2010): nur Ideen. Eigene deutsche Begriffe, kein übernommener Text.
+- **Carl Amery**, *Der Untergang der Stadt Passau* (1975): nur Inspiration, allerdings der ausschlaggebende Anstoß, dieses Werk zu schaffen. Keine Figuren, Namen, Orte der Handlung, Erzählform oder Formulierungen.
+- **Alois Irlmaier** (Überlieferung nach Adalbert Schönhammer u. a.): Der Autor hält ein Eintreten um 2029 für wahrscheinlich, ohne dafür Beweise zu haben. Die Schauungen als Idee sind frei. Die Texte der Sammler werden nicht zitiert, nur in eigenen Worten genutzt.
+- **Bruce Beach**, *Society After Doomsday* (2010): Intensiver, regelmäßiger Kontakt mit Beach führte zur Auseinandersetzung mit seinen fortgeschrittenen Konzepten. Übernommen sind nur Ideen. Eigene deutsche Begriffe, kein übernommener Text.
 
 ## Ordner
 
@@ -40,13 +41,13 @@ Kurzfassung, Details in [`quellen/inspiration.md`](quellen/inspiration.md):
 | `fragen/02_landshut.md` | Fragen zu Landshut und seiner Ordnung |
 | `fragen/03_figuren.md` | Fragen zu den Figuren |
 | `fragen/04_handlung.md` | Fragen zur Handlung |
-| `kapitel/` | Kapiteltexte, sobald Robert schreibt |
+| `kapitel/` | Kapiteltexte, sobald die Autoren schreiben |
 
 ## Status
 
 | Schritt | Stand |
 |---|---|
-| Welt-Notizen | Erster ENTWURF (Dezember 2026), wartet auf Roberts Durchsicht |
+| Welt-Notizen | Erster ENTWURF (Dezember 2026), wartet auf die Durchsicht der Autoren |
 | Fragenkatalog | Entwurf fertig, ★-Fragen für den Einstieg markiert |
 | Antworten | Noch keine |
 | Figuren / Handlung | Noch offen |

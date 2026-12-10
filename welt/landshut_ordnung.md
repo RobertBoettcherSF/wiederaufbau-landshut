@@ -1,6 +1,6 @@
 # Wie sich Landshut organisiert
 
-> **ENTWURF.** Vorschlag zur Ordnung der Stadt nach der Katastrophe. Die Grundmechanismen sind als **Ideen** angelehnt an Bruce Beach, *Society After Doomsday* (2010). Übernommen sind nur Ideen, kein Text und keine Begriffe; alle Namen hier (Gassenrat, Viertelrat, Stadtrat, Isarbund, Martinsschein usw.) sind eigene Vorschläge und können von Robert ersetzt werden. Was in Beachs Buch steht und was hier dazuerfunden ist, steht am Ende unter „Herkunft der Ideen“.
+> **ENTWURF.** Vorschlag zur Ordnung der Stadt nach der Katastrophe. Die Grundmechanismen sind als **Ideen** angelehnt an Bruce Beach, *Society After Doomsday* (2010). Übernommen sind nur Ideen, kein Text und keine Begriffe; alle Namen hier (Gassenrat, Viertelrat, Stadtrat, Isarbund, Martinsschein usw.) sind eigene Vorschläge und können von den Autoren ersetzt werden. Was in Beachs Buch steht und was hier dazuerfunden ist, steht am Ende unter „Herkunft der Ideen“.
 
 ## Ausgangslage
 
@@ -57,7 +57,7 @@ Jede Ebene wählt ihren Rat aus ihren eigenen Leuten. Jeder Rat schickt **ein** 
 - **Grundsätze statt Paragrafen.** Der Rat jeder Ebene beschließt Grundsätze, legt sie aus und urteilt danach, selbst oder durch Leute, die er dafür bestimmt.
 - **Jeder Grundsatz hat ein Ablaufdatum.** Läuft es ab, muss der Rat ihn bestätigen, ändern oder fallen lassen. So wuchert kein Regelwerk.
 - **Wiedergutmachung vor Strafe.** Das Opfer wird entschädigt, notfalls durch die Gemeinschaft. Der Täter arbeitet es ab und soll wieder in die Gemeinschaft finden.
-- **Wer weder zu bändigen noch zu bessern ist**, wird aus dem Bund verwiesen. Ob es eine Todesstrafe gibt, ist eine schwere Entscheidung für Robert.
+- **Wer weder zu bändigen noch zu bessern ist**, wird aus dem Bund verwiesen. Ob es eine Todesstrafe gibt, ist eine schwere Entscheidung für die Autoren.
 - **Berufung** an den nächsthöheren Rat. *(Eigener Vorschlag, nicht aus Beach.)*
 - **Die JVA Landshut**: Was passiert mit den Gefangenen, wenn die Versorgung zusammenbricht? Ein starker Konflikt für den Roman.
 

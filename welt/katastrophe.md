@@ -1,6 +1,6 @@
 # Die Katastrophe: Was ist passiert?
 
-> **ENTWURF.** Vorschlag auf Grundlage des Chat-Gesprächs vom Dezember 2026. Nichts davon ist gesetzt, bis Robert es freigibt. Offene Punkte stehen am Ende und in [`../fragen/01_welt.md`](../fragen/01_welt.md).
+> **ENTWURF.** Vorschlag auf Grundlage des Chat-Gesprächs vom Dezember 2026. Nichts davon ist gesetzt, bis die Autoren es freigeben. Offene Punkte stehen am Ende und in [`../fragen/01_welt.md`](../fragen/01_welt.md).
 
 ## Grundlage
 
@@ -20,7 +20,7 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 - **Kein Treibstoff.** Die Raffinerien an der Donau sind zerstört; was in den Tankstellen und Tanklagern ist, ist alles, was es gibt.
 - **Flüchtlingsstrom** über die B 299 aus der Hallertau, über die B 15 aus Regensburg und isaraufwärts aus Freising, wenn dort der Platz ausgeht.
 - **Rauch und Ruß** von den brennenden Raffinerien ziehen tagelang über das Land; je nach Wind auch über Landshut.
-- **Die Atomkraftwerke Isar 1 und 2** bei Essenbach, rund 14 km östlich, sind seit 2011 bzw. 2023 abgeschaltet, aber das Zwischenlager mit Brennelementen steht noch. Ob dort etwas passiert, ist eine Entscheidung für Robert.
+- **Die Atomkraftwerke Isar 1 und 2** bei Essenbach, rund 14 km östlich, sind seit 2011 bzw. 2023 abgeschaltet, aber das Zwischenlager mit Brennelementen steht noch. Ob dort etwas passiert, ist eine Entscheidung der Autoren.
 - **Keine Nachrichten** von oben. Bundes- und Landesregierung sind nicht erreichbar oder nicht handlungsfähig. Landshut ist auf sich gestellt.
 
 ## Grobe Zeitlinie (ENTWURF)
@@ -36,7 +36,7 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 
 ## Weitere Irlmaier-Elemente: gelten sie? (offen)
 
-Irlmaiers Schau enthält noch mehr. Robert entscheidet, was davon in den Roman kommt:
+Irlmaiers Schau enthält noch mehr. Die Autoren entscheiden, was davon in den Roman kommt:
 
 - **Der kurze Krieg**: „drei Tage, drei Wochen, drei Monate“, lang dauert es nicht.
 - **Der gelbe Strich**: eine Linie aus gelbem Staub oder Gift, die das Land durchschneidet; dahinter lebt nichts mehr.
@@ -45,7 +45,7 @@ Irlmaiers Schau enthält noch mehr. Robert entscheidet, was davon in den Roman k
 - **Landau „gelb und vernichtet“**: Die Überlieferung nennt Landau. Wenn damit Landau an der Isar gemeint ist (rund 35 km isarabwärts), läge eine zweite tote Zone östlich von Landshut, zwischen Landshut und dem Salzbund-Weg. Ob Landau an der Isar oder Landau in der Pfalz gemeint ist, bleibt in der Quelle offen.
 - **Die Zeit danach**: Hungersnot, dann Lebensmittel über die Donau, wenig Menschen, viel Land.
 
-## Offene Fragen an Robert
+## Offene Fragen an die Autoren
 
 - Gelten nur die regionalen Teile (Einmarsch, Neustadt, Raffinerien, Freising) oder auch der kurze Krieg, der gelbe Strich und die drei finsteren Tage?
 - In welchem Jahr spielt der Roman? Heute (2020er) oder in einer nicht genannten nahen Zukunft?

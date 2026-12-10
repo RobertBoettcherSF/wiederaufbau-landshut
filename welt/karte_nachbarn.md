@@ -1,6 +1,6 @@
 # Karte und Nachbarn rund um Landshut
 
-> **ENTWURF.** Vorschläge, angelehnt an die echte Landschaft und an die Katastrophe in [`katastrophe.md`](katastrophe.md). Namen, Mächte und Grenzen sind offen, bis Robert sie freigibt. Entfernungen sind ungefähre Luftlinien.
+> **ENTWURF.** Vorschläge, angelehnt an die echte Landschaft und an die Katastrophe in [`katastrophe.md`](katastrophe.md). Namen, Mächte und Grenzen sind offen, bis die Autoren sie freigeben. Entfernungen sind ungefähre Luftlinien.
 
 ## Übersicht (ASCII)
 
@@ -85,7 +85,7 @@ Landshut liegt im **Windschatten**: nah an der Katastrophe, aber selbst nicht ge
 ## Osten: Isar 1 und 2 (ENTWURF)
 
 - **Lage:** bei Essenbach, rund 14 km östlich von Landshut, isarabwärts. Beide Blöcke sind abgeschaltet, aber das Zwischenlager mit abgebrannten Brennelementen steht noch.
-- **Mögliche Rollen** (Robert wählt eine oder mischt):
+- **Mögliche Rollen** (die Autoren wählen eine oder mischen):
   1. **Verbotene Zone:** Niemand geht hin, es heißt, dort sei alles verstrahlt.
   2. **Mythos:** Geschichten von leuchtendem Wasser, von Menschen, die zurückkamen und krank wurden, oder von einem Schatz an Technik.
   3. **Streitobjekt:** Landshut und der Salzbund beanspruchen das Gelände, wegen Technik, Kühlwasser, Leitungen oder um es dem anderen nicht zu überlassen.
@@ -98,7 +98,7 @@ Landshut liegt im **Windschatten**: nah an der Katastrophe, aber selbst nicht ge
 - **Eigenständig:** eigene Gründungsgeschichte, eigene Herrscher, eigene Zeitlinie. Ganz eigene Erfindung (siehe [`../quellen/inspiration.md`](../quellen/inspiration.md)).
 - **Verhältnis zu Landshut:** Handelspartner und Rivale. Der Weg zwischen beiden führt an Isar 1 und 2 vorbei oder über Vilsbiburg und das Inntal.
 
-## Offene Fragen an Robert
+## Offene Fragen an die Autoren
 
 - Wer sitzt in Regensburg: Besatzer, Festung oder Trümmerstadt?
 - Wie stark und wie fromm ist der Freisinger Domberg? Verbündeter oder Rivale?
