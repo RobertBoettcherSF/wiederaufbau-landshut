@@ -23,23 +23,20 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 <canvas id="cv"></canvas>
 <div class="ov" id="start">
   <h1>Der Wiederaufbau<br>der Stadt Landshut</h1>
-  <p>Ein Vorspann &nbsp;·&nbsp; gut 2 Minuten &nbsp;·&nbsp; Musik: „Maria, adsta nobis“</p>
+  <p>Ein Vorspann &nbsp;·&nbsp; gut 2 Minuten &nbsp;·&nbsp; <i>Maria, adsta nobis</i></p>
   <button class="btn" id="go" disabled>LÄDT …</button>
   <p class="small">Ton an 🔊 · Am iPhone bitte den Stummschalter ausschalten.</p>
 </div>
 <div class="ov hide" id="end" style="background:transparent;justify-content:flex-end;padding-bottom:7vh">
   <button class="btn" id="replay">↻ NOCH EINMAL</button>
 </div>
-<audio id="au" preload="auto" playsinline></audio>
+<audio id="au" playsinline></audio>
 <script>
 "use strict";
 /* DER WIEDERAUFBAU DER STADT LANDSHUT — Vorspann.
    Aufbau nach Robert Böttchers „ORGANISM“-Intro: eine HTML-Datei, prozedurales Canvas 2D + Web Audio.
-   Musik: „Maria, adsta nobis“ (Robert Böttcher mit Suno).
-   Timing: librosa-Beat-Tracking + Whisper-Wortzeiten (Gesang per Demucs freigestellt). */
-const BEATS=[0.07, 0.53, 1.0, 1.46, 1.93, 2.39, 2.86, 3.3, 3.76, 4.2, 4.67, 5.11, 5.55, 5.99, 6.46, 6.9, 7.36, 7.8, 8.24, 8.71, 9.17, 9.64, 10.08, 10.52, 11.01, 11.49, 11.96, 12.45, 12.91, 13.4, 13.89, 14.37, 14.86, 15.33, 15.79, 16.28, 16.76, 17.25, 17.74, 18.23, 18.69, 19.13, 19.6, 20.06, 20.5, 20.97, 21.43, 21.87, 22.31, 22.78, 23.24, 23.68, 24.15, 24.59, 25.05, 25.52, 25.96, 26.42, 26.89, 27.33, 27.79, 28.31, 28.82, 29.35, 29.81, 30.26, 30.72, 31.3, 31.86, 32.32, 32.76, 33.23, 33.69, 34.13, 34.6, 35.06, 35.5, 35.97, 36.41, 36.87, 37.31, 37.78, 38.22, 38.68, 39.15, 39.59, 40.05, 40.52, 40.96, 41.4, 41.87, 42.33, 42.77, 43.24, 43.7, 44.14, 44.61, 45.05, 45.51, 45.98, 46.42, 46.88, 47.32, 47.79, 48.23, 48.67, 49.13, 49.6, 50.06, 50.5, 50.97, 51.41, 51.87, 52.31, 52.78, 53.24, 53.68, 54.15, 54.61, 55.08, 55.52, 55.96, 56.42, 56.89, 57.31, 57.77, 58.21, 58.68, 59.14, 59.58, 60.05, 60.51, 60.95, 61.42, 61.86, 62.32, 62.79, 63.23, 63.69, 64.16, 64.6, 65.06, 65.5, 65.97, 66.41, 66.87, 67.31, 67.78, 68.24, 68.68, 69.15, 69.59, 70.05, 70.52, 70.96, 71.42, 71.89, 72.33, 72.79, 73.26, 73.7, 74.16, 74.61, 75.07, 75.53, 75.98, 76.42, 76.86, 77.32, 77.79, 78.23, 78.69, 79.16, 79.6, 80.06, 80.53, 80.97, 81.43, 81.9, 82.36, 82.85, 83.31, 83.78, 84.27, 84.73, 85.19, 85.66, 86.12, 86.59, 87.03, 87.49, 87.93, 88.4, 88.86, 89.33, 89.77, 90.21, 90.67, 91.14, 91.58, 92.04, 92.51, 92.95, 93.39, 93.86, 94.32, 94.78, 95.25, 95.71, 96.18, 96.64, 97.13, 97.62, 98.1, 98.57, 99.03, 99.5, 99.96, 100.43, 100.89, 101.38, 101.87, 102.33, 102.79, 103.24, 103.7, 104.14, 104.61, 105.07, 105.51, 105.98, 106.42, 106.88, 107.35, 107.79, 108.25, 108.69, 109.16, 109.6, 110.06, 110.53, 110.97, 111.41, 111.87, 112.31, 112.78, 113.22, 113.68, 114.13, 114.59, 115.05, 115.52, 115.96, 116.42, 116.87, 117.33, 117.77, 118.24, 118.7, 119.14, 119.61, 120.05, 120.51, 120.95, 121.42, 121.88, 122.32, 122.79, 123.23, 123.69, 124.16, 124.6, 125.06, 125.5];
-const LYR=[{"t": 0.0, "end": 4.78, "words": [{"w": "Maria,", "t": 0.0}, {"w": "stand", "t": 1.08}, {"w": "with", "t": 2.88}, {"w": "us", "t": 3.56}]}, {"t": 14.58, "end": 18.94, "words": [{"w": "Maria,", "t": 14.58}, {"w": "stand", "t": 15.98}, {"w": "with", "t": 17.38}, {"w": "us", "t": 18.06}]}, {"t": 21.68, "end": 25.44, "words": [{"w": "Keep", "t": 21.68}, {"w": "our", "t": 22.38}, {"w": "spirits", "t": 22.58}, {"w": "wide", "t": 23.18}, {"w": "awake", "t": 24.6}]}, {"t": 45.16, "end": 48.93, "words": [{"w": "Light", "t": 45.16}, {"w": "that", "t": 46.32}, {"w": "cuts", "t": 46.84}, {"w": "through", "t": 47.36}, {"w": "every", "t": 47.82}, {"w": "shadow", "t": 48.4}]}, {"t": 49.08, "end": 52.61, "words": [{"w": "Voices", "t": 49.08}, {"w": "rising", "t": 50.44}, {"w": "like", "t": 51.2}, {"w": "a", "t": 51.88}, {"w": "flame", "t": 52.3}]}, {"t": 52.76, "end": 56.33, "words": [{"w": "Hold", "t": 52.76}, {"w": "us", "t": 53.82}, {"w": "close", "t": 54.22}, {"w": "within", "t": 54.64}, {"w": "your", "t": 55.38}, {"w": "halo", "t": 55.88}]}, {"t": 56.48, "end": 59.910000000000004, "words": [{"w": "Guide", "t": 56.48}, {"w": "our", "t": 57.38}, {"w": "hearts", "t": 57.8}, {"w": "in", "t": 58.3}, {"w": "every", "t": 58.48}, {"w": "breath", "t": 58.84}, {"w": "we", "t": 59.24}, {"w": "take", "t": 59.64}]}, {"t": 60.06, "end": 63.71, "words": [{"w": "Strength", "t": 60.06}, {"w": "that", "t": 61.2}, {"w": "burns", "t": 61.46}, {"w": "in", "t": 62.06}, {"w": "sacred", "t": 62.42}, {"w": "rhythm", "t": 63.06}]}, {"t": 63.86, "end": 67.27, "words": [{"w": "Every", "t": 63.86}, {"w": "beat", "t": 64.74}, {"w": "a", "t": 65.56}, {"w": "call", "t": 65.96}, {"w": "to", "t": 66.44}, {"w": "grace", "t": 66.86}]}, {"t": 67.42, "end": 70.78, "words": [{"w": "Maria,", "t": 67.42}, {"w": "stand", "t": 68.3}, {"w": "with", "t": 69.06}, {"w": "us", "t": 69.62}, {"w": "forever", "t": 70.18}]}, {"t": 71.16, "end": 74.84, "words": [{"w": "Let", "t": 71.16}, {"w": "your", "t": 71.82}, {"w": "blessing", "t": 72.3}, {"w": "fill", "t": 72.98}, {"w": "this", "t": 73.72}, {"w": "place", "t": 74.24}]}, {"t": 81.8, "end": 86.78, "words": [{"w": "Maria,", "t": 81.8}, {"w": "stand", "t": 83.2}, {"w": "with", "t": 84.6}, {"w": "us", "t": 85.28}]}, {"t": 96.38, "end": 100.48, "words": [{"w": "Maria,", "t": 96.38}, {"w": "stand", "t": 97.78}, {"w": "with", "t": 99.18}, {"w": "us", "t": 99.88}]}, {"t": 103.44, "end": 107.3, "words": [{"w": "Keep", "t": 103.44}, {"w": "our", "t": 104.08}, {"w": "spirits", "t": 104.38}, {"w": "wide", "t": 105.1}, {"w": "awake", "t": 106.48}]}];
-const AUDIO_DUR=129.54, T_END=AUDIO_DUR+2.2;
+   Musik: prozedural im Browser erzeugt (Web Audio), Bilder an das Taktraster der eigenen Partitur gebunden. */
+const LYR=[];
 const TAU=Math.PI*2;
 const $=id=>document.getElementById(id);
 const cv=$('cv'), cx=cv.getContext('2d');
@@ -62,6 +59,185 @@ const GOLDGREEN=[222,226,128], VIOLET=[78,58,118];
 const lit=(c,k=1)=>mix(c,GOLDGREEN,.34*k).map(v=>Math.min(255,v*1.06));
 const shade=(c,k=1)=>mix(c,VIOLET,.5*k).map(v=>v*.72);
 function c0(c){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.textAlign='left';c.textBaseline='alphabetic';c.filter&&(c.filter='none')}
+
+/* ================= PARTITUR-EINSTELLUNGEN (hier anpassen) =================
+   Melodischer Psytrance, 138 BPM, a-Moll. Europäisch-bairisch: Kirchenglocke als Motiv,
+   orgel- und chorartige Flächen. Keine Stimmen, keine Orchesterschläge.
+   Bogen: Glockenschläge im taktlosen Intro → harter Drop, dunkler Krieg (kratziger Bass,
+   kurze Acid-Linie, eine dunkle Glocke) → taktlos in den drei finsteren Tagen → Aufbau →
+   hell und engelhaft (Chorfläche, Glocken-Arpeggien, Clap) → Glocken-Bridge → letzter Drop
+   → Ausklang mit Fläche und einer Glocke. Alle Angaben in Takten (4/4). */
+const CFG={
+  bpm:138,
+  bars:69,                 // 69 Takte bei 138 BPM = 120 s
+  tail:3.6,                // Nachklang in Sekunden
+  sec:{
+    drop1:12,              // harter Drop nach ca. 21 s taktlosem Intro (Krieg, dunkel)
+    hats1:14,              // Hats im ersten Drop
+    acid:24,               // kurze Acid-Linie bis Takt 28
+    omen:20,               // die eine dunkle Glocke
+    brk:28,                // taktlos: drei finstere Tage
+    build:36,              // Snare-Wirbel + Rauschanstieg
+    drop2:40,              // hell: Licht, Maria, Wiederaufbau
+    bridge:50,             // Glocken-Bridge (Kick pausiert)
+    drop3:54,              // letzter Drop
+    outro:60,              // Ausklang: Fläche
+    bell:62                // die eine Glocke unter dem Titel
+  },
+  scenes:[0,12,20,36,40,46,50,54,60], // Szenenbeginn in Takten: Einmarsch, Tauben, Planet/Finsternis, Schild, Maria, Licht, Landshut, Frühjahr, Titel
+  root:33,                 // Grundton A (MIDI 33 = A1) für Bass und Bordun
+  dark:{Am:[57,60,64,69],F:[53,57,60,65],Dm:[50,57,62,65],E:[52,56,59,64]},   // Kriegsteil
+  darkSeq:['Am','F','Dm','E'],
+  bright:{F:[53,60,65,69,72],G:[55,62,67,71,74],Am:[57,64,69,72,76],C:[55,60,64,67,72]}, // heller Teil
+  brightSeq:['Am','F','C','G'],  // ein Akkord je 2 Takte
+  bassNote:{Am:33,F:29,Dm:38,E:28,C:36,G:31},
+  toll:57,                 // Glockenschlag im Intro (A3)
+  omen:45,                 // dunkle Glocke (A2)
+  bellArp:[81,76,77,72],   // Glockenmotiv A – E – F – C
+  bridge:[[0,81],[.5,76],[1,77],[1.5,72],[2,74],[2.5,76],[3,72],[3.5,69],[4,81],[4.5,83],[5,84],[5.5,79],[6,81],[6.75,76],[7,77],[7.5,76]], // [Takt-Offset, Ton]
+  acid:[[45,1,0],[45,0,0],[57,1,1],[45,0,0],[48,0,0],[45,1,0],[44,0,1],[45,0,0],[45,1,0],[57,0,0],[45,0,0],[52,1,1],[45,0,0],[50,0,0],[48,1,0],[45,0,0]], // [Ton, Akzent, Slide]
+  level:{master:1.6,drone:.05,pad:.014,choir:.016,bell:.09,pluck:.03,kick:.5,click:.06,bass:.07,clap:.05,ohat:.02,chat:.01,acid:.022,snare:.055,riser:.045},
+  bassGrit:2.2,            // Verzerrung des Basses im Kriegsteil
+  reverbSec:4.5, delayBeats:.75, delayFeedback:.38, pumpDepth:.3
+};
+/* ========================================================================== */
+const BPM=CFG.bpm, SPB=60/BPM, BAR=4*SPB, BARS=CFG.bars, MUSIC_END=BARS*BAR+CFG.tail;
+const bt=b=>b*BAR;
+const BEATS=[];for(let i=0;i<=BARS*4+8;i++)BEATS.push(+(i*SPB).toFixed(4));
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const SEC=CFG.sec, LV=CFG.level;
+function buildScore(){
+  const E=[];const ev=(b,k,o={})=>E.push(Object.assign({t:bt(b),k},o));
+  const war=b=>b>=SEC.drop1&&b<SEC.brk, bright=b=>b>=SEC.drop2&&b<SEC.outro;
+  const chordAt=b=>bright(b)||b>=SEC.build?CFG.brightSeq[Math.floor((b-SEC.drop2+80)/2)%4]:CFG.darkSeq[Math.floor(b/2)%4];
+  const notesOf=(c,b)=>(bright(b)||b>=SEC.build?CFG.bright:CFG.dark)[c];
+  ev(0,'drone',{dur:bt(SEC.outro+6),g:1});
+  // Flächen (orgelartig), im hellen Teil zusätzlich Chor
+  for(let b=0;b<SEC.outro+8;b+=2){const c=chordAt(b);const fade=b>=SEC.outro?Math.max(0,1-(b-SEC.outro)/9):1;if(fade<=0)continue;
+    ev(b,'pad',{notes:notesOf(c,Math.min(b,SEC.outro-1)),dur:bt(2),g:(war(b)?.75:b>=SEC.brk&&b<SEC.drop2?1.1:.9)*fade});
+    if(bright(b)||b>=SEC.outro)ev(b,'choir',{notes:notesOf(c,Math.min(b,SEC.outro-1)).slice(-3),dur:bt(2),g:fade})}
+  // Glocken: Schläge im Intro, eine dunkle Glocke im Krieg, Arpeggien im hellen Teil, Bridge, Schlussglocke
+  for(let b=0;b<SEC.drop1;b+=2)ev(b,'bell',{m:CFG.toll,g:.9,long:1});
+  ev(SEC.omen,'bell',{m:CFG.omen,g:1.2,long:1,dark:1});
+  for(let b=SEC.drop2;b<SEC.outro;b+=2){if(b>=SEC.bridge&&b<SEC.drop3)continue;CFG.bellArp.forEach((m,i)=>ev(b+i*.375,'bell',{m,g:.6}))}
+  for(const [o,m] of CFG.bridge)ev(SEC.bridge+o/2,'bell',{m,g:.95});
+  ev(SEC.bell,'bell',{m:69,g:1.1,long:1});
+  // Rhythmus
+  for(let b=0;b<SEC.outro;b++){
+    const w=war(b),br=bright(b),bridge=b>=SEC.bridge&&b<SEC.drop3;if(!w&&!br)continue;
+    const c=chordAt(b),root=CFG.bassNote[c]??CFG.root;
+    for(let q=0;q<4;q++){const x=b+q/4;
+      if(!bridge){ev(x,'kick',{g:1});ev(x,'pump',{});
+        for(let s=1;s<4;s++)ev(x+s/16,'bass',{m:w?CFG.root:root,g:s===1?.85:1,grit:w?1:0})}
+      if(br&&!bridge&&(q===1||q===3))ev(x,'clap',{g:1});
+      if((w&&b>=SEC.hats1)||br){ev(x+1/8,'ohat',{g:bridge?.5:1});for(let s=0;s<4;s++)ev(x+s/16,'chat',{g:s===2?.5:.3})}
+    }
+    // 16tel-Zupfer im hellen Teil
+    if(br){const ns=CFG.bright[c];const pat=[0,1,2,3,4,3,2,1,0,2,4,2,1,3,4,3];for(let s=0;s<16;s++)ev(b+s/16,'pluck',{m:ns[pat[s]]+12,g:(s%4===0?1:.7)*(bridge?.6:1)})}
+  }
+  // kurze Acid-Linie im Krieg
+  for(let b=SEC.acid;b<SEC.brk;b++){const open=(b-SEC.acid)/(SEC.brk-SEC.acid);CFG.acid.forEach(([m,acc,sl],i)=>ev(b+i/16,'acid',{m,acc,slide:sl,open}))}
+  // Aufbau: Snare-Wirbel, der sich verdoppelt, dazu Rauschanstieg; kurzer Anstieg vor dem ersten Drop
+  const roll=(b0,b1,div,g0,g1)=>{for(let b=b0;b<b1;b++)for(let i=0;i<div;i++){const f=((b-b0)+i/div)/(b1-b0);ev(b+i/div,'snare',{g:lerp(g0,g1,f)})}};
+  roll(SEC.build,SEC.build+1,4,.25,.4);roll(SEC.build+1,SEC.build+2,8,.4,.55);roll(SEC.build+2,SEC.build+3,16,.55,.7);roll(SEC.build+3,SEC.build+4,32,.7,.85);
+  ev(SEC.build,'riser',{dur:bt(SEC.drop2-SEC.build),g:1});
+  ev(SEC.drop1-2,'riser',{dur:bt(2),g:.7});
+  ev(SEC.drop3-1,'riser',{dur:bt(1),g:.5});
+  return E.sort((a,b)=>a.t-b.t);
+}
+const SCORE=buildScore();
+let NOISE=null,IR=null;
+function makeGraph(ac,out){
+  if(!NOISE||NOISE.sampleRate!==ac.sampleRate){NOISE=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(!IR||IR.sampleRate!==ac.sampleRate){const n=Math.floor(ac.sampleRate*CFG.reverbSec);IR=ac.createBuffer(2,n,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=IR.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}}
+  const bus=ac.createGain();bus.gain.value=1;bus.connect(out);
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;comp.connect(bus);
+  const dry=ac.createGain();dry.gain.value=.8;dry.connect(comp);
+  const rev=ac.createConvolver();rev.buffer=IR;const rg=ac.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(comp);
+  const del=ac.createDelay(2);del.delayTime.value=SPB*CFG.delayBeats;const fb=ac.createGain();fb.gain.value=CFG.delayFeedback;const dlp=ac.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2400;
+  del.connect(dlp);dlp.connect(fb);fb.connect(del);const dout=ac.createGain();dout.gain.value=.35;dlp.connect(dout);dout.connect(dry);
+  const pumpG=ac.createGain();pumpG.gain.value=1;pumpG.connect(dry);const ps=ac.createGain();ps.gain.value=.25;pumpG.connect(ps);ps.connect(rev);
+  const pumpB=ac.createGain();pumpB.gain.value=1;pumpB.connect(dry);
+  return{ac,bus,dry,rev,del,pump:pumpG,pumpB};
+}
+function envG(ac,t,a,peak,hold,rel){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+Math.max(a,hold));g.gain.linearRampToValueAtTime(0,t+Math.max(a,hold)+rel);return g}
+function send(G,node,dry,wet){if(dry){const g=G.ac.createGain();g.gain.value=dry;node.connect(g);g.connect(G.dry)}if(wet){const g=G.ac.createGain();g.gain.value=wet;node.connect(g);g.connect(G.rev)}}
+function gritCurve(k){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=Math.tanh(k*x)/Math.tanh(k)}return c}
+function panNode(ac,x){if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=x;return p}return ac.createGain()}
+function playEv(G,e,t){
+  const ac=G.ac;
+  switch(e.k){
+  case 'drone':{const g=envG(ac,t,4,LV.drone*e.g,e.dur-6,6);const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;g.connect(lp);send(G,lp,.8,.4);
+    for(const [m,type,a] of [[CFG.root-12,'sine',1],[CFG.root,'triangle',.4],[CFG.root+7,'sine',.35]]){const o=ac.createOscillator();o.type=type;o.frequency.value=mtof(m);const og=ac.createGain();og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+e.dur+.2)}
+    break}
+  case 'pad':{const att=SPB*3,rel=SPB*4;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.linearRampToValueAtTime(1700,t+e.dur);lp.Q.value=.5;lp.connect(G.pump);
+    const g=envG(ac,t,att,LV.pad*e.g,e.dur,rel);g.connect(lp);
+    // orgelartig: Fußlagen 8', 4', 2' als Sinus/Dreieck, dazu ein leiser, breiter Sägezahn
+    e.notes.forEach((m,i)=>{for(const [mul,type,amp,dt,pan] of [[1,'triangle',1.3,-7,-.6],[1,'triangle',1.3,7,.6],[2,'sine',.7,-4,.4],[4,'sine',.25,4,-.4],[1,'sawtooth',.35,12,0]]){const o=ac.createOscillator();o.type=type;o.frequency.value=mtof(m)*mul;o.detune.value=dt+(Math.random()-.5)*4;const og=ac.createGain();og.gain.value=amp;const pn=panNode(ac,pan);o.connect(og);og.connect(pn);pn.connect(g);o.start(t);o.stop(t+e.dur+rel+.1)}});
+    break}
+  case 'pump':{for(const [p,d,r] of [[G.pump.gain,CFG.pumpDepth,.75],[G.pumpB.gain,.05,.22]]){p.cancelScheduledValues(t);p.setValueAtTime(d,t);p.linearRampToValueAtTime(1,t+SPB*r)}break}
+  case 'bell':{const f=mtof(e.m),dur=e.long?7:2.6;const c=ac.createOscillator(),mo=ac.createOscillator(),mg=ac.createGain();c.type='sine';mo.type='sine';
+    c.frequency.value=f;mo.frequency.value=f*(e.dark?2.76:3.5);mg.gain.setValueAtTime(f*2.2,t);mg.gain.exponentialRampToValueAtTime(f*.05,t+dur*.6);mo.connect(mg);mg.connect(c.frequency);
+    const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LV.bell*e.g,t+.003);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+    const bp=ac.createBiquadFilter();bp.type='peaking';bp.frequency.value=f*2;bp.Q.value=4;bp.gain.value=5;c.connect(g);g.connect(bp);
+    send(G,bp,.5,.9);const dg=ac.createGain();dg.gain.value=.55;bp.connect(dg);dg.connect(G.del);
+    c.start(t);mo.start(t);c.stop(t+dur+.05);mo.stop(t+dur+.05);break}
+  case 'kick':{const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(48,t+.045);
+    const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(LV.kick*e.g,t+.002);g.gain.setValueAtTime(LV.kick*e.g,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g);send(G,g,1,0);o.start(t);o.stop(t+.3);
+    const s=ac.createBufferSource();s.buffer=NOISE;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=3000;const cg=ac.createGain();cg.gain.setValueAtTime(LV.click*e.g,t);cg.gain.exponentialRampToValueAtTime(.0005,t+.006);
+    s.connect(hp);hp.connect(cg);send(G,cg,1,0);s.start(t,Math.random());s.stop(t+.01);break}
+  case 'bass':{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(e.m);const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=3;
+    lp.frequency.setValueAtTime(1100,t);lp.frequency.exponentialRampToValueAtTime(180,t+.08);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(LV.bass*e.g,t+.003);g.gain.exponentialRampToValueAtTime(.0005,t+.095);
+    if(e.grit){const ws=ac.createWaveShaper();ws.curve=gritCurve(CFG.bassGrit);o.connect(ws);ws.connect(lp)}else o.connect(lp);lp.connect(g);g.connect(G.pumpB);o.start(t);o.stop(t+.11);break}
+  case 'ohat':case 'chat':{const op=e.k==='ohat';const s=ac.createBufferSource();s.buffer=NOISE;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=op?6500:8500;
+    const g=ac.createGain();g.gain.setValueAtTime((op?LV.ohat:LV.chat)*e.g,t);g.gain.exponentialRampToValueAtTime(.0004,t+(op?.13:.025));const pn=panNode(ac,op?0:.25);
+    s.connect(hp);hp.connect(g);g.connect(pn);send(G,pn,1,op?.12:0);s.start(t,Math.random()*1.5);s.stop(t+(op?.15:.04));break}
+  case 'acid':{const f=mtof(e.m);const o=ac.createOscillator();o.type='sawtooth';
+    if(e.slide){o.frequency.setValueAtTime(f*.94,t);o.frequency.exponentialRampToValueAtTime(f,t+.05)}else o.frequency.setValueAtTime(f,t);
+    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=13;const base=380+e.open*1100,peak=base*(e.acc?3.2:2);
+    lp.frequency.setValueAtTime(peak,t);lp.frequency.exponentialRampToValueAtTime(base*.6,t+SPB/4*.9);
+    const g=ac.createGain(),a=LV.acid*(e.acc?1.3:.9);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.setValueAtTime(a,t+SPB/4*.6);g.gain.linearRampToValueAtTime(.0001,t+SPB/4*.98);
+    o.connect(lp);lp.connect(g);send(G,g,.8,.2);const dg=ac.createGain();dg.gain.value=.35;g.connect(dg);dg.connect(G.del);o.start(t);o.stop(t+SPB/4+.02);break}
+  case 'snare':{const s=ac.createBufferSource();s.buffer=NOISE;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=.8;
+    const g=ac.createGain();g.gain.setValueAtTime(LV.snare*e.g,t);g.gain.exponentialRampToValueAtTime(.0005,t+.09);s.connect(bp);bp.connect(g);send(G,g,.9,.35);s.start(t,Math.random());s.stop(t+.1);
+    const o=ac.createOscillator();o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(160,t+.04);const og=ac.createGain();og.gain.setValueAtTime(.03*e.g,t);og.gain.exponentialRampToValueAtTime(.0005,t+.06);o.connect(og);send(G,og,1,.1);o.start(t);o.stop(t+.07);break}
+  case 'clap':{for(const [d,a] of [[0,.6],[.011,.7],[.022,1]]){const s2=ac.createBufferSource();s2.buffer=NOISE;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1300;bp.Q.value=1.1;
+      const g=ac.createGain();g.gain.setValueAtTime(LV.clap*a*e.g,t+d);g.gain.exponentialRampToValueAtTime(.0004,t+d+(a===1?.16:.02));s2.connect(bp);bp.connect(g);send(G,g,.9,.45);s2.start(t+d,Math.random());s2.stop(t+d+.18)}break}
+  case 'choir':{const att=SPB*4,rel=SPB*4;const g=envG(ac,t,att,LV.choir*e.g,e.dur,rel);const out=ac.createGain();
+    for(const [fq,q,a] of [[800,5,1],[1150,7,.55],[2900,9,.2]]){const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;bp.Q.value=q;const ag=ac.createGain();ag.gain.value=a;g.connect(bp);bp.connect(ag);ag.connect(out)}
+    send(G,out,.5,1);
+    for(const m of e.notes)for(const dt of [-14,0,13]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=4.6+Math.random();lg.gain.value=mtof(m)*.004;lfo.connect(lg);lg.connect(o.frequency);
+      const pn=panNode(ac,dt/20);o.connect(pn);pn.connect(g);o.start(t);lfo.start(t);o.stop(t+e.dur+rel+.1);lfo.stop(t+e.dur+rel+.1)}
+    break}
+  case 'pluck':{const f=mtof(e.m);const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=4;lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(400,t+.14);
+    const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(LV.pluck*e.g,t+.003);g.gain.exponentialRampToValueAtTime(.0004,t+.2);
+    o.connect(lp);lp.connect(g);const pn=panNode(ac,Math.sin(t*3)*.5);g.connect(pn);pn.connect(G.pump);const dg=ac.createGain();dg.gain.value=.5;g.connect(dg);dg.connect(G.del);const wg=ac.createGain();wg.gain.value=.35;g.connect(wg);wg.connect(G.rev);o.start(t);o.stop(t+.22);break}
+  case 'riser':{const s=ac.createBufferSource();s.buffer=NOISE;s.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(6500,t+e.dur);
+    const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(LV.riser*e.g,t+e.dur*.97);g.gain.linearRampToValueAtTime(0,t+e.dur+.03);s.connect(bp);bp.connect(g);send(G,g,.8,.5);s.start(t);s.stop(t+e.dur+.05);break}
+  }
+}
+/* Live-Abspielen mit Vorausplanung */
+let AC=null,MASTER=null,PLAY=null;
+function getAC(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;AC=new C();MASTER=AC.createGain();MASTER.gain.value=LV.master;MASTER.connect(AC.destination)}return AC}
+function musicStart(){
+  const ac=getAC();if(PLAY){try{PLAY.G.bus.gain.setTargetAtTime(0,ac.currentTime,.05);const old=PLAY.G.bus;setTimeout(()=>{try{old.disconnect()}catch(e){}},400)}catch(e){}}
+  const G=makeGraph(ac,MASTER);PLAY={G,start:ac.currentTime+.15,idx:0};musicPump();
+}
+function musicPump(){if(!PLAY)return;const ac=PLAY.G.ac,now=ac.currentTime;
+  while(PLAY.idx<SCORE.length&&PLAY.start+SCORE[PLAY.idx].t<now+.35){const e=SCORE[PLAY.idx++];const w=PLAY.start+e.t;if(w>=now-.05)playEv(PLAY.G,e,Math.max(w,now))}}
+setInterval(musicPump,60);
+function musicTime(){if(!PLAY)return 0;const ac=PLAY.G.ac;return ac.currentTime-PLAY.start-(ac.outputLatency||0)}
+/* Prüfhilfe: ganze Partitur offline rendern (nur für Tests) */
+window.__renderOffline=async function(sr=22050){
+  const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new C(2,Math.ceil(sr*MUSIC_END),sr);
+  const G=makeGraph(oc,oc.destination);for(const e of SCORE)playEv(G,e,e.t+.001);
+  const buf=await oc.startRendering();const L=buf.getChannelData(0),R=buf.getChannelData(1);
+  const pcm=new Int16Array(L.length);let peak=0;for(let i=0;i<L.length;i++){const v=(L[i]+R[i])/2;peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));pcm[i]=Math.max(-32767,Math.min(32767,v*32767))}
+  let s='';const u8=new Uint8Array(pcm.buffer);for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));
+  return{peak,sr,b64:btoa(s)};
+};
+
+const AUDIO_DUR=MUSIC_END, T_END=MUSIC_END+.6;
 
 /* ---------------- Karte (Lon/Lat, grob) ---------------- */
 const P={prag:[14.42,50.08],regensburg:[12.10,49.02],landshut:[12.15,48.54],ingolstadt:[11.42,48.76],muenchen:[11.58,48.14],
@@ -162,13 +338,13 @@ function drawCaps(c,t){
 /* ---------------- Liedtext (wortgenau) ---------------- */
 function drawLyrics(c,t){
   for(const L of LYR){if(t<L.t-.05||t>L.end+.5)continue;
-    const fade=1-sm(L.end,L.end+.5,t);const fs=S*.062;c.font=`700 ${fs}px ${SANS}`;c.textBaseline='middle';
-    const sp=fs*.3;c.font=`500 ${fs*.9}px ${SANS}`;const ws=L.words.map(w=>({w:w.w,t:w.t,ww:c.measureText(w.w).width}));
+    const fade=1-sm(L.end,L.end+.8,t);const fs=S*.07;c.font=`italic ${fs}px ${SERIF}`;c.textBaseline='middle';
+    const sp=fs*.3;const ws=L.words.map(w=>({w:w.w,t:w.t,ww:c.measureText(w.w).width}));
     const rows=[];let row=[],rw=0;for(const w of ws){if(row.length&&rw+sp+w.ww>W*.9){rows.push({row,rw});row=[];rw=0}rw+=(row.length?sp:0)+w.ww;row.push(w)}if(row.length)rows.push({row,rw});
     const yb=H*.86-(rows.length-1)*fs*1.25;
     rows.forEach((R,ri)=>{let x=W/2-R.rw/2;const y=yb+ri*fs*1.25;
       for(const w of R.row){const lt=t-w.t;if(lt>=0){const k=1+.08*Math.exp(-lt*10);c.save();c.translate(x+w.ww/2,y);c.scale(k,k);c.textAlign='center';
-        c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=fs*.35;c.fillStyle='#f6efdc';c.globalAlpha=.92*fade*clamp(lt/.18);c.fillText(w.w,0,0);c.restore()}
+        c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=fs*.35;c.fillStyle='#f1e2b8';c.globalAlpha=.95*fade*clamp(lt/.35);c.fillText(w.w,0,0);c.restore()}
         x+=w.ww+sp}});
     c.globalAlpha=1;c.shadowBlur=0}
 }
@@ -182,7 +358,7 @@ function sInvasion(c,t,lt,d){
   setCam({lon:14.6,lat:50.0,z:.085},{lon:13.6,lat:49.6,z:.12},lt/d);
   drawMap(c,t,{bright:.9});
   const R=mk(3);
-  THRUSTS.forEach((p,i)=>{const pr=sm(2.2+i*1.1,12.5+i*.6,lt);arrow(c,p,pr,'rgba(190,60,48,.75)',S*.009)});
+  THRUSTS.forEach((p,i)=>{const pr=sm(2.5+i*1.2,15+i*.8,lt);arrow(c,p,pr,'rgba(190,60,48,.75)',S*.009)});
   dot(c,P.prag,'Prag',{a:sm(4,5,lt)});dot(c,P.regensburg,'Regensburg',{a:sm(6,7,lt),dy:.02});
   dot(c,P.landshut,'Landshut',{a:sm(7,8,lt),col:'#ffe9a8',ring:(lt*.8)%1,dy:.015});dot(c,P.wien,'Wien',{a:sm(5,6,lt)*.8});
   // Feuerschein am Horizont im Osten
@@ -195,12 +371,12 @@ function sDoves(c,t,lt,d){
   setCam({lon:13.8,lat:51.0,z:.10},{lon:14.2,lat:51.6,z:.13},lt/d);
   drawMap(c,t,{bright:.75});
   c.globalAlpha=.55;c.drawImage(TX.stars,0,0);c.globalAlpha=1;
-  const cut=sm(8.5,11.5,lt);
+  const cut=sm(7.5,10,lt);
   THRUSTS.forEach(p=>{arrow(c,p,1,'rgba(190,60,48,.7)',S*.009)});
   // abgeschnittener Nachschub östlich des Strichs verblasst
   if(cut>0){const q=pj([14.3,50]);const g=c.createLinearGradient(q[0],0,W,0);g.addColorStop(0,`rgba(5,7,12,0)`);g.addColorStop(.05,`rgba(5,7,12,${.75*cut})`);g.addColorStop(1,`rgba(5,7,12,${.75*cut})`);c.fillStyle=g;c.fillRect(0,0,W,H)}
   // Streifen
-  const pr=sm(2.2,9.0,lt);
+  const pr=sm(2.0,7.8,lt);
   if(pr>0){const pts=[];const n=40;for(let i=0;i<=n*pr;i++){const f=i/n;const k=f*(YD.length-1),j=Math.min(YD.length-2,Math.floor(k)),u=k-j;pts.push([lerp(YD[j][0],YD[j+1][0],u),lerp(YD[j][1],YD[j+1][1],u)])}
     for(const [w,a] of [[.06,.10],[.035,.18],[.016,.5]]){path(c,pts);c.strokeStyle=`rgba(226,200,70,${a})`;c.lineWidth=S*w;c.lineCap='round';c.stroke()}
     // Staubkörner
@@ -228,24 +404,24 @@ function sDark(c,t,lt,d){
   c.fillStyle=eg;c.beginPath();c.arc(ex,ey,er,0,TAU);c.fill();
   c.fillStyle='rgba(70,120,60,.55)';const R=mk(31);for(let i=0;i<7;i++){c.beginPath();c.ellipse(ex+(R()-.5)*er*1.1,ey+(R()-.5)*er*1.1,er*(.12+R()*.2),er*(.08+R()*.12),R()*3,0,TAU);c.fill()}
   // dunkler Planet zieht vorbei
-  const mp=sm(0,9,lt);const px=lerp(W*1.25,W*.70,eo(mp))-sm(9,16,lt)*W*.2,py=lerp(H*.15,H*.30,mp),pr=S*.3;
+  const mp=sm(0,11,lt);const px=lerp(W*1.25,W*.70,eo(mp))-sm(11,20,lt)*W*.2,py=lerp(H*.15,H*.30,mp),pr=S*.3;
   c.fillStyle='#030203';c.beginPath();c.arc(px,py,pr,0,TAU);c.fill();
   c.strokeStyle='rgba(150,80,50,.4)';c.lineWidth=S*.006;c.beginPath();c.arc(px,py,pr,Math.PI*.55,Math.PI*1.35);c.stroke();
   // Staubströme vom Planeten zur Erde
-  const sd=sm(4,10,lt);
+  const sd=sm(5,11.5,lt);
   if(sd>0){const R2=mk(41);for(let i=0;i<260;i++){const u=((R2()+t*.12*(.5+R2()))%1);const a0=R2()*TAU;
       const sx=px+Math.cos(a0)*pr*.9,sy=py+Math.sin(a0)*pr*.9;const tx=ex+(R2()-.5)*er*2.4,ty=ey+(R2()-.5)*er*2.4;
       const x=lerp(sx,tx,u),y=lerp(sy,ty,u)+Math.sin(u*6+i)*S*.02;c.fillStyle=`rgba(140,98,58,${.35*sd*Math.sin(u*Math.PI)})`;c.fillRect(x,y,S*.004,S*.004)}
     // Erde verschwindet im Staub
     const ga=c.createRadialGradient(ex,ey,er*.6,ex,ey,er*1.35);ga.addColorStop(0,`rgba(92,64,38,${.85*sd})`);ga.addColorStop(1,'rgba(92,64,38,0)');c.fillStyle=ga;c.beginPath();c.arc(ex,ey,er*1.35,0,TAU);c.fill()}
   // ab ~10 s: Absturz in die Finsternis am Boden
-  const dk=sm(9.5,11.5,lt);
+  const dk=sm(12.6,14.4,lt);
   if(dk>0){c.fillStyle=`rgba(10,7,4,${dk})`;c.fillRect(0,0,W,H);dustLayer(c,t,{dens:dk,col:[110,78,46],speed:2.2,a:.9});
     // drei Tage als Balken, die sich auf den Schlag füllen
-    const days=['Tag 1','Tag 2','Tag 3'];const tb=[11.4,13.0,14.4];
+    const days=['Tag 1','Tag 2','Tag 3'];const tb=[16.0,19.0,22.0];
     days.forEach((s,i)=>{const a=sm(tb[i],tb[i]+.3,lt);if(a<=0)return;const x=W/2+(i-1)*S*.28,y=H*.62;
       c.globalAlpha=a*.95;c.font=`${S*.05}px ${SERIF}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#cdb88f';c.fillText(s,x,y);
-      c.fillStyle='rgba(205,184,143,.6)';c.fillRect(x-S*.09,y+S*.045,S*.18*sm(tb[i],tb[i]+1.4,lt),S*.006);c.globalAlpha=1})}
+      c.fillStyle='rgba(205,184,143,.6)';c.fillRect(x-S*.09,y+S*.045,S*.18*sm(tb[i],tb[i]+2.6,lt),S*.006);c.globalAlpha=1})}
   vignette(c,.8);
 }
 /* ---------------- Szene 4: der Schild über der grünen Zone ---------------- */
@@ -253,13 +429,13 @@ const ZONE={c:[12.45,48.03],rx:1.0,ry:.62};
 function zoneEllipse(c){const q=pj(ZONE.c),k=S*CAM.z;return{x:q[0],y:q[1],rx:ZONE.rx*MLAT*k,ry:ZONE.ry*k}}
 function rainbowRing(c,x,y,rx,ry,a,start=0,end=TAU,wid){
   const cols=['#e5484d','#f08a3c','#f2d24b','#5fc35a','#3fa3e0','#5b5bd6','#9b59d0'];const w=wid||S*.008;
-  cols.forEach((col,i)=>{c.strokeStyle=col;c.globalAlpha=a;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx-i*w*.9,ry-i*w*.9,0,start,end);c.stroke()});c.globalAlpha=1}
+  cols.forEach((col,i)=>{c.strokeStyle=col;c.globalAlpha=a;c.lineWidth=w;c.beginPath();c.ellipse(x,y,Math.max(0,rx-i*w*.9),Math.max(0,ry-i*w*.9),0,start,end);c.stroke()});c.globalAlpha=1}
 function sShieldMap(c,t,lt,d){
   setCam({lon:12.6,lat:48.4,z:.30},{lon:12.4,lat:48.1,z:.42},lt/d);
   drawMap(c,t,{bright:.55,bg:'#0a0805'});
   // Sturm überall
   c.fillStyle='rgba(30,20,10,.55)';c.fillRect(0,0,W,H);
-  const g=sm(1.5,6,lt), z=zoneEllipse(c);
+  const g=sm(.8,4,lt), z=zoneEllipse(c);
   dustLayer(c,t,{dens:1,col:[120,86,50],speed:2,clear:g>.05?{rx:z.rx*g,ry:z.ry*g}:0,cx:z.x,cy:z.y,a:.9});
   if(g>0){
     const gg=c.createRadialGradient(z.x,z.y,0,z.x,z.y,Math.max(z.rx,z.ry)*g);gg.addColorStop(0,`rgba(255,236,170,${.22*g})`);gg.addColorStop(.8,`rgba(150,200,120,${.10*g})`);gg.addColorStop(1,'rgba(150,200,120,0)');
@@ -267,10 +443,10 @@ function sShieldMap(c,t,lt,d){
     rainbowRing(c,z.x,z.y,z.rx*g,z.ry*g,.45*g,0,TAU,S*.004)}
   // Altötting leuchtet zuerst
   dot(c,P.altoetting,'Altötting',{col:'#ffe9a8',ring:(lt*.7)%1,a:sm(.3,1.2,lt),fs:.032});
-  dot(c,P.landshut,'Landshut',{col:'#ffffff',a:sm(5,6,lt),fs:.034,dy:-.025});
-  dot(c,P.watzmann,'Watzmann',{a:sm(7.5,8.5,lt),r:.006,fs:.026,dy:.02});
-  dot(c,P.wendelstein,'Wendelstein',{a:sm(8,9,lt),r:.006,fs:.026,al:'right',dy:.02});
-  dot(c,P.muenchen,'München',{a:sm(9,10,lt)*.7,r:.005,fs:.024,al:'right'});
+  dot(c,P.landshut,'Landshut',{col:'#ffffff',a:sm(2.8,3.6,lt),fs:.034,dy:-.025});
+  dot(c,P.watzmann,'Watzmann',{a:sm(3.6,4.4,lt),r:.006,fs:.026,dy:.02});
+  dot(c,P.wendelstein,'Wendelstein',{a:sm(4,4.8,lt),r:.006,fs:.026,al:'right',dy:.02});
+  dot(c,P.muenchen,'München',{a:sm(4.4,5.2,lt)*.7,r:.005,fs:.024,al:'right'});
   vignette(c,.7);
 }
 /* ---------------- Szene 5: Maria von Altötting ---------------- */
@@ -341,7 +517,7 @@ function sMary(c,t,lt,d){
   const ap=sm(0,2.5,lt);
   drawMary(c,W/2,H*(port?.33:.30)+(1-ap)*S*.05,u,t,ap);
   // Regenbogenschild spannt sich unter ihr
-  const rb=sm(3,7,lt);
+  const rb=sm(2,5,lt);
   if(rb>0){const rx=W*.62,ry=H*.42;rainbowRing(c,W/2,H*.98,rx*(.8+.2*rb),ry*(.8+.2*rb),.32*rb,Math.PI,TAU,S*.008)}
   crowd(c,t,'#050403',sm(.5,3,lt)*.95);
   vignette(c,.75);
@@ -354,13 +530,13 @@ function mildSun(c,x,y,r,t){
   c.fillStyle='rgba(205,220,140,.5)';c.beginPath();c.arc(x,y,r*.98,0,TAU);c.fill();
 }
 function sLight(c,t,lt,d){
-  const k=sm(.5,7,lt);
+  const k=sm(.3,4.5,lt);
   skyLight(c,k);
   // Reststurm zieht ab
-  c.fillStyle=`rgba(30,22,12,${.85*(1-sm(0,5,lt))})`;c.fillRect(0,0,W,H);
-  dustLayer(c,t,{dens:1-sm(1,6,lt),col:[110,80,46],speed:1.4,a:.9});
+  c.fillStyle=`rgba(30,22,12,${.85*(1-sm(0,3.5,lt))})`;c.fillRect(0,0,W,H);
+  dustLayer(c,t,{dens:1-sm(.5,4,lt),col:[110,80,46],speed:1.4,a:.9});
   // Schild vergeht: ein letzter Regenbogen, der verblasst
-  const sf=1-sm(1,6,lt);if(sf>0)rainbowRing(c,W/2,H*1.05,W*.7,H*.62,.3*sf,Math.PI,TAU,S*.008);
+  const sf=1-sm(.5,4,lt);if(sf>0)rainbowRing(c,W/2,H*1.05,W*.7,H*.62,.3*sf,Math.PI,TAU,S*.008);
   mildSun(c,W*.5,H*lerp(.62,.38,eo(lt/d)),S*.075,t);
   // Wiese, grüner als grün, Schatten violett
   hills(c,t,k);
@@ -462,7 +638,7 @@ function sSpring(c,t,lt,d){
   const bi=bIdx(t),b0=bIdx(BEATS.length?SC_SPRING.t0:0);const grown=Math.max(0,bi-b0);
   const R=mk(101);
   for(let i=0;i<220;i++){const row=Math.floor(R()*N*2)-N,fz=Math.pow(R(),.7);const y=lerp(hz,H,fz),x=lerp(vx+row*W*.01,vx+row*W*.12,fz)+W*.05*(R()-.5)*fz;
-    const born=Math.floor(R()*44);if(born>grown)continue;const age=clamp((t-BEATS[Math.min(BEATS.length-1,b0+born)])/1.2);const s=S*(.008+.03*fz)*eo(age);
+    const born=Math.floor(R()*36);if(born>grown)continue;const age=clamp((t-BEATS[Math.min(BEATS.length-1,b0+born)])/1.2);const s=S*(.008+.03*fz)*eo(age);
     c.strokeStyle=rgb(lit([70,150,50]));c.lineWidth=Math.max(1,s*.18);c.beginPath();c.moveTo(x,y);c.lineTo(x,y-s);c.stroke();
     c.fillStyle=rgb(lit([90,170,60]));c.beginPath();c.ellipse(x-s*.3,y-s,s*.35,s*.15,-.5,0,TAU);c.ellipse(x+s*.3,y-s,s*.35,s*.15,.5,0,TAU);c.fill()}
   // Menschen säen
@@ -484,14 +660,14 @@ const IMG=new Image();let imgOk=false;IMG.onload=()=>{imgOk=true};IMG.src='maria
 function sTitle(c,t,lt,d){
   c.fillStyle='#000';c.fillRect(0,0,W,H);
   if(imgOk){const ar=IMG.width/IMG.height;let w=W,h=W/ar;if(h<H){h=H;w=H*ar}
-    const z=1.18-.14*eio(lt/9),cy0=lerp(-.18,.06,eio(lt/9));w*=z;h*=z;
+    const z=1.18-.14*eio(lt/8),cy0=lerp(-.18,.06,eio(lt/8));w*=z;h*=z;
     c.globalAlpha=sm(0,1.2,lt);c.drawImage(IMG,(W-w)/2,(H-h)/2+cy0*h*.25,w,h);c.globalAlpha=1}
   else{skyLight(c,1);cityscape(c,t,1,Math.min(W*.6,H*.9),H*.7)}
-  const dim=sm(6.5,8.5,lt);c.fillStyle=`rgba(4,6,3,${.66*dim})`;c.fillRect(0,0,W,H);
+  const dim=sm(1.4,3.4,lt);c.fillStyle=`rgba(4,6,3,${.66*dim})`;c.fillRect(0,0,W,H);
   vignette(c,.6);
   if(dim>0){const port=W/H<.85;
     const fs=S*(port?.105:.095);c.textAlign='center';c.textBaseline='middle';
-    const a1=sm(7,8.6,lt),a2=sm(8.6,10,lt),a3=sm(10.2,11.6,lt);
+    const tb0=bt(SEC.bell-CFG.scenes[8]);const a1=sm(tb0,tb0+2,lt),a2=sm(tb0+2.6,tb0+4.4,lt),a3=sm(tb0+5,tb0+6.8,lt);
     c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=fs*.4;
     c.font=`${fs*.42}px ${SERIF}`;c.fillStyle=`rgba(243,230,196,${a1*.9})`;c.fillText('DER WIEDERAUFBAU DER STADT',W/2,H*.40);
     c.font=`${fs*1.15}px ${SERIF}`;const gg=c.createLinearGradient(0,H*.45,0,H*.55);gg.addColorStop(0,'#fff2c2');gg.addColorStop(1,'#d9b25a');c.fillStyle=gg;c.globalAlpha=a1;c.fillText('Landshut',W/2,H*.50);c.globalAlpha=1;
@@ -503,32 +679,35 @@ function sTitle(c,t,lt,d){
 /* ---------------- Ablauf ---------------- */
 let SC=[],SC_SPRING={t0:0};
 function buildTimeline(){
-  const B=[0,15.9,30.0,45.0,58.6,77.0,88.0,102.0,114.0];
-  const bs=B.map((x,i)=>i?snap(x):0);
+  const bs=CFG.scenes.map(bt); // Szenen auf Taktgrenzen (siehe CFG)
   const fns=[sInvasion,sDoves,sDark,sShieldMap,sMary,sLight,sLandshut,sSpring,sTitle];
   SC=fns.map((f,i)=>({f,t0:bs[i],t1:i<fns.length-1?bs[i+1]:T_END+5}));
   SC_SPRING=SC[7];
   CAP.length=0;
   const s=i=>SC[i].t0;
-  cap(s(0)+.8,6,'09.09.2029',{big:1,y:.2});
-  cap(s(0)+6.8,4.2,'Über Nacht: Einmarsch aus dem Osten');
-  cap(s(0)+11.0,4.6,'in drei Zügen nach Westen');
-  cap(s(1)+.6,5,'Eine klare Nacht. Weiße Tauben.');
-  cap(s(1)+5.6,4.4,'Gelber Staub, von Prag bis ans Meer');
-  cap(s(1)+10,4,'Niemand kommt mehr hinüber. Der Nachschub ist gekappt.');
-  cap(s(2)+.6,4,'Ende September 2029');
-  cap(s(2)+4.6,5,'Der dunkle Planet zieht vorbei');
-  cap(s(2)+10.0,5.8,'Drei finstere Tage',{big:1,y:.32,fs:.8});
-  cap(s(3)+.6,5,'Doch über der grünen Zone …');
-  cap(s(3)+5.6,7,'… ein Schild aus der Gnadenkapelle von Altötting');
-  cap(s(5)+.6,4.6,'Der Schild vergeht. Der Himmel klart auf.');
-  cap(s(5)+5.4,5.4,'Die Sonne: so mild, dass man hineinschauen kann');
-  cap(s(6)+1.0,4.6,'Landshut steht.',{big:1,fs:.7,y:.17});
-  cap(s(6)+5.8,4,'als einzige Stadt, unversehrt');
-  cap(s(6)+9.9,4,'Alles Grün wirkt grüner. Die Schatten: violett.');
-  cap(s(7)+.6,4,'Frühjahr 2030',{big:1,fs:.7,y:.15});
-  cap(s(7)+4.8,3.5,'Die erste Aussaat');
-  cap(s(7)+8.4,3.6,'Der Wiederaufbau beginnt.');
+  cap(s(0)+1.0,6,'09.09.2029',{big:1,y:.2});
+  cap(s(0)+8.0,5,'Über Nacht: Einmarsch aus dem Osten');
+  cap(s(0)+14.0,5.6,'in drei Zügen nach Westen');
+  cap(s(1)+.6,4.4,'Eine klare Nacht. Weiße Tauben.');
+  cap(s(1)+5.2,3.8,'Gelber Staub, von Prag bis ans Meer');
+  cap(s(1)+9.3,4.2,'Niemand kommt mehr hinüber. Der Nachschub ist gekappt.');
+  cap(s(2)+.8,4.4,'Ende September 2029');
+  cap(s(2)+5.6,6.4,'Der dunkle Planet zieht vorbei');
+  cap(s(2)+14.6,7.4,'Drei finstere Tage',{big:1,y:.32,fs:.8});
+  cap(s(3)+.4,3.0,'Doch über der grünen Zone …');
+  cap(s(3)+3.5,3.4,'… ein Schild aus der Gnadenkapelle von Altötting');
+  cap(s(5)+.4,3.2,'Der Schild vergeht. Der Himmel klart auf.');
+  cap(s(5)+3.8,3.2,'Die Sonne: so mild, dass man hineinschauen kann');
+  cap(s(6)+.5,3.2,'Landshut steht.',{big:1,fs:.7,y:.17});
+  cap(s(6)+3.9,3.0,'als einzige Stadt, unversehrt');
+  cap(s(7)+.5,4,'Frühjahr 2030',{big:1,fs:.7,y:.15});
+  cap(s(7)+4.8,5.2,'Die erste Aussaat. Der Wiederaufbau beginnt.');
+  // eigene lateinische Zeilen, Wort für Wort auf die Schläge
+  LYR.length=0;
+  const line=(bar,words,step=2,hold=3)=>{const t0=bt(bar);LYR.push({t:t0,end:t0+(words.length-1)*step*SPB+hold,words:words.map((w,i)=>({w,t:t0+i*step*SPB}))})};
+  line(SEC.build+1,['Sub','tuum','praesidium'],4,1.6);
+  line(SEC.drop2+1,['Maria,','adsta','nobis'],4,2.4);
+  line(SEC.drop2+4,['Maria,','adsta','nobis'],4,2.2);
 }
 function sceneAt(t){for(let i=SC.length-1;i>=0;i--)if(t>=SC[i].t0)return SC[i];return SC[0]}
 let OFF=null;
@@ -540,36 +719,14 @@ function render(t){
     pv.f(oc,t,t-pv.t0,Math.min(pv.t1-pv.t0,30));c0(oc);cx.globalAlpha=1-sm(0,XF,lt);cx.drawImage(OFF,0,0);cx.globalAlpha=1}
   if(i===0){const a=1-sm(0,1.6,t);if(a>0){cx.fillStyle=`rgba(0,0,0,${a})`;cx.fillRect(0,0,W,H)}}
   drawCaps(cx,t);drawLyrics(cx,t);
-  const endA=sm(AUDIO_DUR-1.2,AUDIO_DUR+1.5,t);if(endA>0){cx.fillStyle=`rgba(0,0,0,${endA*.85})`;cx.fillRect(0,0,W,H);
+  const endA=sm(AUDIO_DUR-2.6,AUDIO_DUR-.2,t);if(endA>0){cx.fillStyle=`rgba(0,0,0,${endA*.85})`;cx.fillRect(0,0,W,H);
     cx.font=`${S*.03}px ${SANS}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=`rgba(243,230,196,${endA*.75})`;
-    cx.fillText('Musik: „Maria, adsta nobis“ · Robert Böttcher mit Suno',W/2,H*.42);cx.fillText('Titelbild: KI-generierte Illustration',W/2,H*.47)}
+    cx.fillText('Musik: im Browser erzeugt (Web Audio)',W/2,H*.42);cx.fillText('Titelbild: KI-generierte Illustration',W/2,H*.47)}
 }
-
-/* ---------------- Web Audio: leise Zusatzklänge ---------------- */
-let AC=null,master=null,noiseBuf=null;const SFX=[];let sfxIdx=0;
-function initAudio(){
-  if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null;return}
-  master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
-  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-}
-function buildSfx(){SFX.length=0;
-  SFX.push({t:SC[2].t0+10,type:'storm',d:SC[3].t1-SC[2].t0-10});
-  SFX.push({t:SC[4].t0+.3,type:'bell'});SFX.push({t:SC[8].t0+7,type:'bell'});
-  SFX.sort((a,b)=>a.t-b.t)}
-function sfxFire(e,late){
-  if(!AC)return;const n=AC.currentTime;
-  if(e.type==='bell'){for(const [f,a,dd] of [[392,.07,4.5],[784,.03,3.2],[1176,.012,2.2]]){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(a,n+.01);g.gain.exponentialRampToValueAtTime(.0005,n+dd);o.connect(g);g.connect(master);o.start(n);o.stop(n+dd+.1)}}
-  if(e.type==='storm'){const dur=Math.max(.5,e.d-late);const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;const g=AC.createGain();
-    g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.06,n+2.5);g.gain.setValueAtTime(.06,n+Math.max(1.6,dur-2));g.gain.linearRampToValueAtTime(0,n+dur);s.connect(lp);lp.connect(g);g.connect(master);s.start(n);s.stop(n+dur+.1);activeSfx.push(s)}
-}
-let activeSfx=[];
-function stopSfx(){for(const s of activeSfx){try{s.stop()}catch(e){}}activeSfx=[]}
-function sfxSeek(t){stopSfx();sfxIdx=0;while(sfxIdx<SFX.length&&SFX[sfxIdx].t<t-.01)sfxIdx++}
-function sfxTick(t){while(sfxIdx<SFX.length&&SFX[sfxIdx].t<=t){const e=SFX[sfxIdx++];if(t-e.t<.3||e.type==='storm')sfxFire(e,t-e.t)}}
 
 /* ---------------- Engine / Bedienung ---------------- */
 const au=$('au'),goBtn=$('go'),startOv=$('start'),endOv=$('end'),repBtn=$('replay');
-let state='idle',lastA=0,lastP=0,endedAt=0,raf=0;
+let state='idle',raf=0;
 const qs=new URLSearchParams(location.search),seekT=qs.has('t')?parseFloat(qs.get('t')):null;
 function resize(){
   const dpr=Math.min(window.devicePixelRatio||1,2),cw=innerWidth,ch=innerHeight;
@@ -578,45 +735,39 @@ function resize(){
   cv.width=W;cv.height=H;buildTextures();
   if(state!=='playing')drawIdle();
 }
-function drawIdle(){if(seekT!==null){render(seekT);return}if(state==='ended'){render(T_END-.01);return}render(SC.length?SC[4].t0+8+((performance.now()/1000)%6):0)}
-function clock(){
-  if(au.ended||state==='tail'){if(!endedAt)endedAt=performance.now();return AUDIO_DUR+(performance.now()-endedAt)/1000}
-  const a=au.currentTime;if(a!==lastA){lastA=a;lastP=performance.now()}
-  return lastA+(au.paused?0:Math.min(.12,(performance.now()-lastP)/1000));
-}
+function drawIdle(){if(seekT!==null){render(seekT);return}if(state==='ended'){render(T_END-.01);return}render(SC.length?SC[4].t0+8+((performance.now()/1000)%4):0)}
+function clock(){return Math.max(0,musicTime())}
 function frame(){
   if(state!=='playing')return;
-  const t=clock();sfxTick(t);render(t);
+  musicPump();const t=clock();render(t);
   if(t>=T_END){state='ended';endOv.classList.remove('hide');drawIdle();return}
   raf=requestAnimationFrame(frame);
 }
-function play(from){
-  initAudio();if(AC&&AC.state==='suspended')AC.resume();
+/* iPhone: Ausgabe als Medienwiedergabe kennzeichnen, damit der Ton nicht am Stummschalter hängt */
+function silentWavUrl(){const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlockAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  const ac=getAC();if(ac.state!=='running')ac.resume();
+  try{const b=ac.createBuffer(1,1,ac.sampleRate),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}
+  try{if(!au.src)au.src=silentWavUrl();au.loop=true;au.volume=.01;const p=au.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+}
+function play(){
+  unlockAudio();
   endOv.classList.add('hide');startOv.classList.add('hide');
-  endedAt=0;lastA=from;lastP=performance.now();
-  try{au.currentTime=from}catch(e){}
-  sfxSeek(from);state='playing';
-  const p=au.play();if(p&&p.catch)p.catch(e=>console.warn('Audio blockiert',e));
+  musicStart();state='playing';
   cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
-goBtn.addEventListener('click',()=>{if(!goBtn.disabled)play(0)});
-repBtn.addEventListener('click',()=>play(0));
+goBtn.addEventListener('click',()=>{if(!goBtn.disabled)play()});
+repBtn.addEventListener('click',()=>play());
 addEventListener('resize',resize);
-async function loadAudio(){
-  goBtn.textContent='LÄDT …';
-  let ok=false;
-  try{const r=await fetch('adsta_nobis.mp3');if(r.ok){const b=await r.blob();au.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));ok=true}}catch(e){}
-  if(!ok)au.src='adsta_nobis.mp3';
-  au.load();
-  goBtn.disabled=false;goBtn.textContent='▶ TON AN · ABSPIELEN';
-  window.__audioReady=true;
-}
 function boot(){
-  buildTimeline();buildSfx();resize();
-  window.__sc=SC;window.__cap=CAP;window.__lyr=LYR;window.__render=render;
+  buildTimeline();resize();
+  window.__sc=SC;window.__cap=CAP;window.__lyr=LYR;window.__render=render;window.__score=SCORE;
   if(seekT!==null){startOv.classList.add('hide');const go=()=>{render(seekT);window.__ready=true};if(imgOk||seekT<SC[8].t0)go();else{IMG.onload=()=>{imgOk=true;go()};IMG.onerror=go}return}
   const idle=()=>{if(state==='idle'){drawIdle();requestAnimationFrame(idle)}};idle();
-  loadAudio();window.__ready=true;
+  goBtn.disabled=false;goBtn.textContent='▶ TON AN · ABSPIELEN';window.__audioReady=true;window.__ready=true;
 }
 boot();
 
