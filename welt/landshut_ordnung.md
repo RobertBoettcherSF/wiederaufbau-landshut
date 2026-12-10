@@ -9,6 +9,8 @@
 - **Bewachung des Zwischenlagers Isar.** Im Brennelemente-Zwischenlager Isar (früher BELLA) auf dem Kraftwerksgelände bei Essenbach/Niederaichbach stehen Castor-Behälter mit abgebrannten Brennelementen. Die Sicherheitskräfte Landshuts halten das Gelände unter Kontrolle, wenn nötig mit Waffengewalt. Seine Sicherung hat, wenn nötig, Vorrang für die lokalen Wirtschaftsverbünde.
 - **Lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)** sind die Grundeinheiten der Versorgung. Fraktionen von außen, etwa die Wasserkraftwerke im Süden, sollen nach Möglichkeit als solche Verbünde eingebunden werden. Wie sie sich zu den Gassen und Räten unten verhalten, ist offen.
 - **Gegenüber allen Fraktionen ist Landshut zunächst neutral.**
+- **Druck der alten Ordnung (2030 bis etwa 2036/37):** Die Restmannschaft der Miners versucht, die alte Ordnung mit Papst und Goldbergbau wiederherzustellen. Landshuts eigene Ordnung von unten steht in diesen Jahren unter Druck, auch über den päpstlich gestützten Salzbund. Erst mit der Ankunft der Caretaker-Flotte und der Meuterei der menschlichen Regierungen beginnt die lange, glückliche Zeit (siehe [`katastrophe.md`](katastrophe.md)).
+- **Beginn von Buch und Simulation:** vorerst Frühjahr 2030, zur ersten Aussaat.
 - **Störer:** Anfangs gibt es opportunistische Einzelpersonen und hungrige Mobs ohne klare Organisation. Im Lauf der Simulation können sich Banden mit Anführern herausbilden.
 - **Glaube:** Landshut ehrt Jesus und Maria; der Gruß ist „Gelobt sei Jesus Christus!“ und „Lebst du auch noch?“. Priester und Papst sind nicht zwingend nötig.
 

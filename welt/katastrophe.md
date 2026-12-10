@@ -8,19 +8,45 @@
 
 - **Beginn: 09.09.2029.** An diesem Tag fängt alles an.
 - **Der Krieg dauert rund drei Wochen**, bis zu den drei finsteren Tagen. Die Finsternis fällt damit etwa **Ende September 2029**.
-- **Alle Elemente der Irlmaier-Schau gelten** grundsätzlich. Buch und Simulation setzen aber erst ein, wenn die große Heimsuchung vorbei ist. Gezeigt wird, wie die lange, glückliche Zeit danach anfangen und verlaufen kann.
+- **Alle Elemente der Irlmaier-Schau gelten** grundsätzlich. Buch und Simulation setzen aber erst ein, wenn die große Heimsuchung vorbei ist. Gezeigt wird der Weg in die lange, glückliche Zeit: wie sie anfangen und verlaufen kann.
+- **Beginn von Buch und Simulation (vorerst festgelegt): Frühjahr 2030**, rund sechs Monate nach der Finsternis, zur ersten Aussaat.
+- **Hinweis für die spätere Simulations-Spezifikation:** Ein Lauf von etwa zehn Jahren ab Frühjahr 2030 deckt beides ab, die rund sieben Jahre Druck der alten Ordnung und die Wende um 2036/37.
 
 ### Die drei finsteren Tage
 
 - **Die drei finsteren Tage sind eingetreten**, als **planetarer Staubsturm**. Drei Tage lang ist es dunkel, die Luft ist voller Staub, draußen zu sein ist tödlich. Danach klart der Himmel auf, aber das Licht ist verändert (siehe unten).
-- **Ursache ist ein dunkler Planet**: eine fremde Welt, die um eine schwarze Sonne kreist und auf ihrer Bahn nahe an der Erde vorbeizieht. Sein Vorbeizug bringt den Staubsturm; **der Staub stammt von diesem Planeten**.
-- **Die Flotte des dunklen Planeten greift in den Krieg ein**, auf der Seite der Verteidiger. Sie kann aus der Umlaufbahn gezielte Schläge auf die Erdoberfläche führen. (Wie diese Schläge aussehen, ist offen.)
+- **Ursache ist ein dunkler Planet**: eine fremde Welt, die um eine schwarze Sonne kreist und auf ihrer Bahn nahe an der Erde vorbeizieht. **Mit dem Vorbeizug des dunklen Planeten kommt der Staubsturm**; der Staub stammt von diesem Planeten.
+
+### Die zwei außerirdischen Seiten
+
+Es gibt zwei außerirdische Seiten mit gegensätzlichen Zielen. Die Namen „Miners“ und „Caretakers“ sind die Namen der Autoren.
+
+**Die Miners**
+- Sie haben ihre Basis **unter der Antarktis**.
+- Sie können sich in der Erdumlaufbahn bewegen, das Sonnensystem aber **nicht verlassen**.
+- Ihre Heimatwelt ist der **dunkle Planet**, der um die schwarze Sonne kreist und jetzt nahe an der Erde vorbeizieht.
+- Sie brauchen **das Gold der Erde**, um daraus Katalysatoren herzustellen, die ihre Heimatwelt bewohnbar halten.
+- Sie lenken das Weltgeschehen auf den **Dritten Weltkrieg** zu, damit die meisten von ihnen im Chaos entkommen können. Zurück bleibt eine **Restmannschaft**, die die Menschheit weiter niederhält und sie weiter Gold schürfen lässt.
+- Die Erde liegt in einer Art **Quarantänezone**.
+- Was während der drei finsteren Tage mit der Erde geschieht, **senden sie hinaus**, damit sich andere Zivilisationen kampflos unterwerfen.
+
+**Die Caretakers**
+- Sie setzen sich über die Quarantäne hinweg und versuchen, das **nukleare Armageddon zu verhindern**.
+- Sie führen die **Schläge aus der Umlaufbahn** auf die Erdoberfläche. (Wie diese Schläge aussehen, ist offen.)
+- Als die Ereignisse den Auslösepunkt überschreiten (Dritter Weltkrieg, drei finstere Tage), **rufen sie ihre Heimatflotte**. Sie braucht rund **sieben Jahre** bis zur Erde.
+
+**Die Jahre danach**
+- **Frühjahr 2030 bis etwa 2036/37:** Die Restmannschaft der Miners versucht, die **alte Ordnung** wiederherzustellen: den Papst, den Goldbergbau. Dazu passt der **Salzbund**, der vom Papst gestützt wird (siehe [`karte_nachbarn.md`](karte_nachbarn.md)).
+- **Ankunft der Caretaker-Flotte (um 2036/37):** Die menschlichen Regierungen erkennen, dass die Miners sie aus der Umlaufbahn nicht mehr stützen können, und **meutern**.
+- **Erst dann beginnt die lange, glückliche Zeit.**
 - **Die Finsternis verhindert den großen Atomkrieg.** Ein umfassender nuklearer Schlagabtausch und ein nuklearer Winter bleiben aus.
 - **Wer während der Finsternis keinen Schutz hatte, hat sie nicht überlebt**, überall.
 - **Das neue Licht.** Nach den drei finsteren Tagen ist das Sonnenlicht anders. Die Sonne ist hell, aber so mild, dass man direkt hineinschauen kann. Ihr Licht hat einen **grün-goldenen Stich** und fühlt sich anders an, auch in der Wärme; alles Grün wirkt grüner. Der Stich liegt nicht in den Wolken, sondern **im Licht selbst**: Er fällt auf jede beschienene Fläche (die weißen Mauern der Trausnitz, den Backstein von St. Martin, Dächer, das Glitzern der Isar, Gesichter); Schatten wirken leicht violett. Erklärung in der Welt: feiner Staub des dunklen Planeten hängt hoch in der Atmosphäre und filtert das Licht, wie nach dem Krakatau-Ausbruch 1883, als weltweit monatelang grüne und blaue Sonnen gesehen wurden. In Landshut wird darüber gestritten, ob das Licht ein Zeichen oder eine Wunde ist.
   *Quelle (sinngemäß):* Zeitzeugin Frau „G.“, die Irlmaier kannte, im Gespräch mit Stephan Berndt (2012), gesammelt im Wiki von schauungen.de, Abschnitt „Zeitzeugin Frau G. nach Stephan Berndt“.
 
 ### Atomwaffen und Zerstörung
+
+- **Der gelbe Strich:** ein Landstreifen, auf dem ein Stoff ausgebracht wird, der alles Leben tötet, bis zum Gras. Wer ihn ausbringt, ist offen.
 
 - **Begrenzter Atomwaffeneinsatz**: auf **Prag**, auf den **Bayerischen Wald** und auf **Ingolstadt**.
 - **Tote Zone Ingolstadt–Abensberg**: Ingolstadt wurde von einer Atomwaffe getroffen, dazu der Marschflugkörper auf die Donau-Raffinerien. Dort und in Abensberg gibt es anfangs nichts, was die Gefahren einer Reise rechtfertigen würde.
@@ -53,7 +79,7 @@
 ### Klima
 
 - **Polsprung**: Es wird insgesamt deutlich wärmer.
-- **Viel Regen in der grünen Zone**, weil sich die Niederschläge an den Alpen abregnen. Ideal für Südfrüchte, auch Weinbau wird möglich.
+- **Viel Regen in der grünen Zone**, weil sich die Niederschläge an den Alpen abregnen. Ideal für Südfrüchte, auch **Wein und Trauben** gedeihen (bestätigt).
 
 ### Ton
 
@@ -69,10 +95,12 @@
 |---|---|---|
 | 09.09.2029 | Beginn. Einmarsch aus dem Osten über Nacht, in drei Zügen westwärts. | festgelegt |
 | September 2029 | Neustadt an der Donau brennt; Marschflugkörper auf die Raffinerien; Atomschläge auf Prag, Bayerischen Wald und Ingolstadt; Großbritannien geht in der Flutwelle unter. Kommunikation über die Regierung läuft noch. | festgelegt |
-| ca. Ende September 2029 | Die drei finsteren Tage: der dunkle Planet zieht vorbei, planetarer Staubsturm. Ende des Krieges. | festgelegt |
+| ca. Ende September 2029 | Die drei finsteren Tage: der dunkle Planet zieht vorbei, mit ihm der planetare Staubsturm. Die Miners senden das Geschehen hinaus; die Caretakers rufen ihre Heimatflotte. Ende des Krieges. | festgelegt |
 | danach | Das neue grün-goldene Licht. Wer keinen Schutz hatte, ist tot. Keine zentrale Kommunikation mehr. | festgelegt |
 | Herbst/Winter 2029 | Erster Winter nach der Finsternis; Landshut ordnet sich (siehe [`landshut_ordnung.md`](landshut_ordnung.md)). | ENTWURF |
-| Frühjahr 2030 | Möglicher Beginn von Buch und Simulation (siehe Vorschlag unten). | offen |
+| Frühjahr 2030 | Beginn von Buch und Simulation, zur ersten Aussaat. Die Restmannschaft der Miners beginnt, die alte Ordnung wiederherzustellen. | vorerst festgelegt |
+| 2030 bis ca. 2036/37 | Druck der alten Ordnung (Papst, Goldbergbau). | festgelegt |
+| ca. 2036/37 | Die Flotte der Caretakers kommt an; die menschlichen Regierungen meutern. Beginn der langen, glücklichen Zeit. | festgelegt |
 
 ## Grundlage
 
@@ -89,9 +117,9 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 
 ## Offene Fragen an die Autoren
 
-- **Vorschlag zum Beginn von Buch und Simulation (zu 01.03):** **Frühjahr 2030**, rund sechs Monate nach der Finsternis, zur ersten Aussaat. Dann ist der erste Winter überstanden, die erste Ordnung steht, und die Frage, ob die Ernte reicht, treibt die Handlung. *Noch nicht festgelegt.*
+- **Deutsche Formen der Namen:** Verwendet das Buch die englischen Namen „Miners“ und „Caretakers“ oder deutsche Formen (z. B. „Schürfer“ und „Hüter“)?
+- **Der gelbe Strich:** Wer bringt den Stoff aus, die Miners oder der Krieg? Und wo verläuft der Streifen?
 - **Lokale Wirtschaftsverbünde:** Für die lokalen Wirtschaftseinheiten steht vorerst der Arbeitsbegriff „lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)“. Wie sollen sie im Buch heißen? (Beachs Begriffe werden nicht übernommen.)
-- **Der gelbe Strich:** Laut 01.01 gelten alle Irlmaier-Elemente. Wo verläuft der gelbe Strich, und was ist er in dieser Welt (Staub des Planeten, Gift, Strahlung)?
 - **EMP:** Gab es einen elektromagnetischen Puls durch die Atomschläge oder durch den Planeten, und wie viel Elektronik funktioniert danach noch?
-- **Die Schläge der Flotte:** Wo hat die Flotte des dunklen Planeten zugeschlagen, und weiß man in Landshut davon?
+- **Die Schläge der Caretakers:** Wo haben sie zugeschlagen, wie sehen die Schläge aus, und weiß man in Landshut davon?
 - **Grüne Zone und Schutzschild:** siehe die Nachfragen 01.21–01.25 in [`../fragen/01_welt.md`](../fragen/01_welt.md).

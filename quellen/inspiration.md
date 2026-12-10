@@ -17,8 +17,8 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 - **Vorsicht beim Wortlaut:** Die Bücher der Sammler (z. B. Conrad Adlmaier 1950, Adalbert Schönhammer 1997, Wolfgang Johannes Bekh) und die Texte im Wiki können selbst geschützt sein. Deshalb: keine längeren wörtlichen Zitate, sondern eigene Worte. Irlmaier starb 1959; seine eigenen überlieferten Aussprüche werden spätestens ab 2030 gemeinfrei.
 - **Genutzt (festgelegt von den Autoren, 10.12.2026):** Einmarsch aus dem Osten in drei Zügen, Neustadt an der Donau in Flammen, Freising als Zuflucht, Marschflugkörper auf die Donau-Raffinerien, kein Überleben zwischen Ingolstadt und Abensberg, kurzer Krieg (rund drei Wochen), drei finstere Tage, verschontes Land „vom Watzmann bis zum Wendelstein“ mit dem Schutz der Muttergottes von Altötting, Landau als tote Zone, Untergang der großen Insel in einer Flutwelle, Gruß „Gelobt sei Jesus Christus“, wärmeres Klima mit Wein und Südfrüchten, entvölkerte Welt danach. Alles in eigenen Worten, siehe [`../welt/katastrophe.md`](../welt/katastrophe.md).
 - **Zeitzeugin Frau „G.“ nach Stephan Berndt (2012):** Quelle für das veränderte, mildere, grün-goldene Sonnenlicht nach den drei finsteren Tagen. Nur sinngemäß genutzt.
-- **Offen:** der gelbe Strich (wo und was).
-- **Eigene Erfindung der Autoren, nicht bei Irlmaier:** der dunkle Planet mit der schwarzen Sonne als Ursache der Finsternis, seine Flotte und deren Schläge aus der Umlaufbahn, das Datum 09.09.2029.
+- **Der gelbe Strich** (festgelegt): ein Streifen, auf dem ein Stoff ausgebracht wird, der alles tötet, auch das Gras. Offen: wer ihn ausbringt.
+- **Eigene Erfindung der Autoren, nicht bei Irlmaier:** der dunkle Planet mit der schwarzen Sonne, mit dessen Vorbeizug der Staubsturm kommt; die zwei außerirdischen Seiten, die Miners (Basis unter der Antarktis, Gold für Katalysatoren, Quarantänezone) und die Caretakers (Schläge aus der Umlaufbahn, Heimatflotte nach rund sieben Jahren); das Datum 09.09.2029. Die Namen „Miners“ und „Caretakers“ sind eigene Namen der Autoren.
 
 ## 3. Bruce Beach: *Society After Doomsday: Reconstruction of Society after a Nuclear War* (2010)
 
@@ -36,4 +36,4 @@ Landshut, seine Viertel, Bauwerke und das Umland sind real. Orte sind frei verwe
 
 ## 5. Stimmungsreferenzen
 
-- **Ionenkanone der GDI aus *Command & Conquer*** (https://cnc.fandom.com/wiki/Ion_cannon): nur als Stimmungsbild für die Schläge der Flotte des dunklen Planeten aus der Umlaufbahn. Name, Aussehen und Begriffe des Spiels werden im Weltentext nicht verwendet; die Schläge werden eigenständig beschrieben.
+- **Ionenkanone der GDI aus *Command & Conquer*** (https://cnc.fandom.com/wiki/Ion_cannon): nur als Stimmungsbild für die Schläge der Caretakers aus der Umlaufbahn. Name, Aussehen und Begriffe des Spiels werden im Weltentext nicht verwendet; die Schläge werden eigenständig beschrieben.
