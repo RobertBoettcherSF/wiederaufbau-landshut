@@ -45,6 +45,7 @@ Kurzfassung, Details in [`quellen/inspiration.md`](quellen/inspiration.md):
 | `fragen/02_landshut.md` | Fragen zu Landshut und seiner Ordnung |
 | `fragen/03_figuren.md` | Fragen zu den Figuren |
 | `fragen/04_handlung.md` | Fragen zur Handlung |
+| `sim/SPEC.md` | Spezifikation der Simulation in Ada (ENTWURF, noch kein Code) |
 | `kapitel/` | Kapiteltexte, sobald die Autoren schreiben |
 
 ## Status

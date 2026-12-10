@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Einmarsch über Nacht, von Osten nach Westen, in drei Heereszügen | Adlmaier (Aussage „Es geht über Nacht los“, „drei Stoßkeile“) | 1950 / 1955 | vor 1980 belegt |
 | Der untere Zug kommt über den Wald (Bayerischer Wald) und zieht dann nordwestlich der Donau; die Donau ist die südliche Grenze | Adlmaier; Backmund | 1955; 1961 | vor 1980 belegt |
-| Russen nördlich der Donau bei Regensburg; keine Brücke mehr über die Donau | Adlmaier („Bis Regensburg steht keine Brücke mehr“) | 1961 | vor 1980 belegt (Hinweis: `karte_nachbarn.md` nennt die Steinerne Brücke als Nahtstelle; das ist eine eigene Ausgestaltung und steht im Widerspruch zu „keine Brücke mehr“) |
+| Russen nördlich der Donau bei Regensburg; alle Donaubrücken bis Regensburg gesprengt, auch die Steinerne Brücke; Donau als Trennlinie | Adlmaier („Bis Regensburg steht keine Brücke mehr über die Donau“; Donau als südliche Grenze) | 1955; 1961 | vor 1980 belegt (der frühere Widerspruch zur Steinernen Brücke ist aufgelöst: `karte_nachbarn.md` führt jetzt die gesprengten Brücken und Übergänge nur per Ponton oder Fähre. Gesprengt durch die Verteidiger, Pontons und Fähren als Ausgestaltung der Autoren) |
 | Begrenzter Atomwaffeneinsatz: „schwarze Kastl“ als Waffe | Adlmaier („Die schwarzen Kastl“) | 1950 | vor 1980 belegt |
 | Prag wird vernichtet | Münchner Merkur; Altbayrische Heimatpost | 1949 | vor 1980 belegt |
 | Atomschlag auf den Bayerischen Wald | – | – | eigene Erfindung |

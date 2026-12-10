@@ -6,7 +6,7 @@
 
 - **Alle Fraktionen stehen zu Landshut zunächst neutral** (Ausgangszustand). Wie sich das Verhältnis entwickelt, entscheidet die Handlung bzw. die Simulation.
 - **Landshut** ist die einzige Stadt, die intakt stehen bleibt.
-- **Norden, Regensburg:** Nördlich der Donau sitzen vermutlich die Russen. Südlich der Donau sitzt die Fraktion, die nördlich von Landshut liegt.
+- **Norden, Regensburg:** Nördlich der Donau sitzen vermutlich die Russen. Südlich der Donau sitzt die Fraktion, die nördlich von Landshut liegt. Alle Donaubrücken bis Regensburg sind gesprengt (auch die Steinerne Brücke); die Donau ist die Trennlinie, Übergänge nur per Ponton oder Fähre.
 - **Nordwesten, tote Zone Ingolstadt–Abensberg:** Ingolstadt wurde von einer Atomwaffe getroffen, dazu die Raffinerien vom Marschflugkörper. Eine Reise dorthin lohnt anfangs die Gefahr nicht.
 - **Nordosten, Bayerischer Wald:** von Atomwaffen getroffen.
 - **Osten, Landau an der Isar:** zweite tote Zone.
@@ -82,7 +82,9 @@ Landshut liegt im **Windschatten**: nah an der Katastrophe, aber selbst nicht ge
 ## Norden: Regensburg (ENTWURF zur Ausgestaltung)
 
 - **Lage:** an der Donau, rund 60 km nördlich, an der Marschlinie des Einmarsches.
-- **Geteilt** (festgelegt): Russen nördlich, die Fraktion Nord südlich der Donau. Die Steinerne Brücke ist die Nahtstelle.
+- **Geteilt** (festgelegt): Russen nördlich, die Fraktion Nord südlich der Donau. **Die Donau selbst ist die Trennlinie.**
+- **Alle Donaubrücken bis Regensburg sind gesprengt**, die Steinerne Brücke eingeschlossen (die Verteidiger haben sie zerstört). *Vor 1980 belegt:* Adlmaier 1961, „Bis Regensburg steht keine Brücke mehr über die Donau“.
+- **Übergänge nur noch per Pontonbrücke oder Fähre.** Beide sind langsam und leichte Ziele. Daraus entstehen Spannungen um Handel und Schmuggel.
 - **Macht:** der Fluss. Fähren, Fischerei, Donauhandel.
 - **Offen:** Wer ist die Fraktion Nord (Hallertauer Bauern, Regensburger Bürger, versprengte Einheiten)?
 
