@@ -1,4 +1,5 @@
 # Der Wiederaufbau der Stadt Landshut
+▶ **[Vorspann ansehen](https://raw.githack.com/RobertBoettcherSF/wiederaufbau-landshut/main/intro/index.html)**: Kurzfilm zum Lied „Maria, adsta nobis“ (Ton an)
 
 ![Die Gottesmutter Maria schwebt über Landshut und spannt einen regenbogenfarbenen Schutzschild über die Stadt mit Burg Trausnitz und St. Martin](bilder/maria_schutzschild_landshut.jpg)
 
