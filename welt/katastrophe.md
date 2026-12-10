@@ -1,61 +1,97 @@
 # Die Katastrophe: Was ist passiert?
 
-> **ENTWURF.** Vorschlag auf Grundlage des Chat-Gesprächs vom Dezember 2026. Nichts davon ist gesetzt, bis die Autoren es freigeben. Offene Punkte stehen am Ende und in [`../fragen/01_welt.md`](../fragen/01_welt.md).
+> Die Abschnitte **„Festgelegt von den Autoren“** sind gesetzt. Alles mit **ENTWURF** ist ein Vorschlag, bis die Autoren es freigeben. Offene Punkte stehen am Ende und in [`../fragen/01_welt.md`](../fragen/01_welt.md).
 
 ## Festgelegt von den Autoren (10.12.2026)
 
+### Zeit und Verlauf
+
+- **Beginn: 09.09.2029.** An diesem Tag fängt alles an.
+- **Der Krieg dauert rund drei Wochen**, bis zu den drei finsteren Tagen. Die Finsternis fällt damit etwa **Ende September 2029**.
+- **Alle Elemente der Irlmaier-Schau gelten** grundsätzlich. Buch und Simulation setzen aber erst ein, wenn die große Heimsuchung vorbei ist. Gezeigt wird, wie die lange, glückliche Zeit danach anfangen und verlaufen kann.
+
+### Die drei finsteren Tage
+
 - **Die drei finsteren Tage sind eingetreten**, als **planetarer Staubsturm**. Drei Tage lang ist es dunkel, die Luft ist voller Staub, draußen zu sein ist tödlich. Danach klart der Himmel auf, aber das Licht ist verändert (siehe unten).
-- **Das neue Licht.** Nach den drei finsteren Tagen ist das Sonnenlicht anders. Die Sonne ist hell, aber so mild, dass man direkt hineinschauen kann. Ihr Licht hat einen **grün-goldenen Stich** und fühlt sich anders an, auch in der Wärme; alles Grün wirkt grüner. Der Stich liegt nicht in den Wolken, sondern **im Licht selbst**: Er fällt auf jede beschienene Fläche (die weißen Mauern der Trausnitz, den Backstein von St. Martin, Dächer, das Glitzern der Isar, Gesichter); Schatten wirken leicht violett. Erklärung in der Welt: feiner Staub hoch in der Atmosphäre filtert das Licht, wie nach dem Krakatau-Ausbruch 1883, als weltweit monatelang grüne und blaue Sonnen gesehen wurden. In Landshut wird darüber gestritten, ob das Licht ein Zeichen oder eine Wunde ist.
+- **Ursache ist ein dunkler Planet**: eine fremde Welt, die um eine schwarze Sonne kreist und auf ihrer Bahn nahe an der Erde vorbeizieht. Sein Vorbeizug bringt den Staubsturm; **der Staub stammt von diesem Planeten**.
+- **Die Flotte des dunklen Planeten greift in den Krieg ein**, auf der Seite der Verteidiger. Sie kann aus der Umlaufbahn gezielte Schläge auf die Erdoberfläche führen. (Wie diese Schläge aussehen, ist offen.)
+- **Die Finsternis verhindert den großen Atomkrieg.** Ein umfassender nuklearer Schlagabtausch und ein nuklearer Winter bleiben aus.
+- **Wer während der Finsternis keinen Schutz hatte, hat sie nicht überlebt**, überall.
+- **Das neue Licht.** Nach den drei finsteren Tagen ist das Sonnenlicht anders. Die Sonne ist hell, aber so mild, dass man direkt hineinschauen kann. Ihr Licht hat einen **grün-goldenen Stich** und fühlt sich anders an, auch in der Wärme; alles Grün wirkt grüner. Der Stich liegt nicht in den Wolken, sondern **im Licht selbst**: Er fällt auf jede beschienene Fläche (die weißen Mauern der Trausnitz, den Backstein von St. Martin, Dächer, das Glitzern der Isar, Gesichter); Schatten wirken leicht violett. Erklärung in der Welt: feiner Staub des dunklen Planeten hängt hoch in der Atmosphäre und filtert das Licht, wie nach dem Krakatau-Ausbruch 1883, als weltweit monatelang grüne und blaue Sonnen gesehen wurden. In Landshut wird darüber gestritten, ob das Licht ein Zeichen oder eine Wunde ist.
   *Quelle (sinngemäß):* Zeitzeugin Frau „G.“, die Irlmaier kannte, im Gespräch mit Stephan Berndt (2012), gesammelt im Wiki von schauungen.de, Abschnitt „Zeitzeugin Frau G. nach Stephan Berndt“.
-- **Nur Landshut bleibt stehen** und baut sich wieder auf. Darum geht es im Roman und in der Simulation.
+
+### Atomwaffen und Zerstörung
+
+- **Begrenzter Atomwaffeneinsatz**: auf **Prag**, auf den **Bayerischen Wald** und auf **Ingolstadt**.
+- **Tote Zone Ingolstadt–Abensberg**: Ingolstadt wurde von einer Atomwaffe getroffen, dazu der Marschflugkörper auf die Donau-Raffinerien. Dort und in Abensberg gibt es anfangs nichts, was die Gefahren einer Reise rechtfertigen würde.
+- **Landau an der Isar ist eine zweite tote Zone**, rund 35 km isarabwärts, östlich von Landshut.
+- **Großbritannien geht unter**, in einer Flutwelle, die ein nuklearer Torpedo auslöst.
+- **Neustadt an der Donau brennt** beim Einmarsch.
+- **München**: keine direkten Kriegsschäden, aber viele Flüchtlinge und Versorgungsnot wie überall.
+
+### Ergebnis
+
+- **Außerhalb der grünen Zone ist die Erde fast entvölkert.** Man läuft tagelang, bis man einen Menschen trifft.
+- **Nur Landshut bleibt als Stadt intakt stehen** und baut sich wieder auf. Darum geht es im Roman und in der Simulation.
+- **Es gibt andere Gruppen und Fraktionen** im Umland (siehe [`karte_nachbarn.md`](karte_nachbarn.md)). Jede Fraktion steht zu Landshut zunächst **neutral**.
+
+### Die grüne Zone
+
+- **Vom Watzmann bis zum Wendelstein** bleibt das Land verschont. In dieser grünen Zone passiert nichts.
+- **Marias Schutzschild** hat seinen Ursprung in der **Gnadenkapelle in Altötting** und reicht, mit den in der Überlieferung genannten Ausnahmen, über die grüne Zone. Einzelheiten sind noch offen (siehe [`../fragen/01_welt.md`](../fragen/01_welt.md), Fragen 01.21–01.25).
+
+### Nachrichten und Verbindung
+
+- **Bis zu den drei finsteren Tagen funktioniert Kommunikation** über die zentrale Steuerung der Regierung noch.
+- **Danach wie bei Irlmaier**: Nachrichten kommen mit Flüchtlingen und über Mundpropaganda.
+
+### Glaube
+
+- **Der Gruß** der Überlebenden lautet „Gelobt sei Jesus Christus!“ und „Lebst du auch noch?“.
+- **Marienverehrung und Christentum haben einen hohen Stellenwert.** Priester und Papst sind dabei nicht zwingend nötig.
+
+### Klima
+
+- **Polsprung**: Es wird insgesamt deutlich wärmer.
+- **Viel Regen in der grünen Zone**, weil sich die Niederschläge an den Alpen abregnen. Ideal für Südfrüchte, auch Weinbau wird möglich.
+
+### Ton
+
+- **Realistisch.** Wo immer möglich, werden echte Daten genutzt (Orte, Entfernungen, Anlagen, Bevölkerungszahlen).
+
+### Anmerkung der Autoren
+
+- Einer der Autoren hat lange in Abensberg gelebt. Wenn eine Figur das Trümmerfeld der Stadt sieht, darf darin eine gewisse Wehmut liegen: der Blick auf die Ruinen einer Stadt, die einmal Heimat war.
+
+## Zeitlinie
+
+| Zeitpunkt | Ereignis | Stand |
+|---|---|---|
+| 09.09.2029 | Beginn. Einmarsch aus dem Osten über Nacht, in drei Zügen westwärts. | festgelegt |
+| September 2029 | Neustadt an der Donau brennt; Marschflugkörper auf die Raffinerien; Atomschläge auf Prag, Bayerischen Wald und Ingolstadt; Großbritannien geht in der Flutwelle unter. Kommunikation über die Regierung läuft noch. | festgelegt |
+| ca. Ende September 2029 | Die drei finsteren Tage: der dunkle Planet zieht vorbei, planetarer Staubsturm. Ende des Krieges. | festgelegt |
+| danach | Das neue grün-goldene Licht. Wer keinen Schutz hatte, ist tot. Keine zentrale Kommunikation mehr. | festgelegt |
+| Herbst/Winter 2029 | Erster Winter nach der Finsternis; Landshut ordnet sich (siehe [`landshut_ordnung.md`](landshut_ordnung.md)). | ENTWURF |
+| Frühjahr 2030 | Möglicher Beginn von Buch und Simulation (siehe Vorschlag unten). | offen |
 
 ## Grundlage
 
-Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie Adalbert Schönhammer 1997 überliefert hat (*Dritter Weltkrieg und Zeitenwende*; gesammelt im Wiki von schauungen.de, Abschnitt „Adalbert Schönhammer – Dritter Weltkrieg und Zeitenwende“). Wir nutzen die Bilder der Schau als Idee, nicht den Wortlaut der Sammler (siehe [`../quellen/inspiration.md`](../quellen/inspiration.md)).
-
-## Was in der Welt des Romans geschieht (ENTWURF)
-
-1. **Der Einmarsch.** Russische Armeen fallen über Nacht nach Westen ein, in drei großen Zügen. Der südlichste Zug kommt durch den Bayerischen Wald und zieht dann nordwestlich der Donau weiter Richtung Rhein. Es geht sehr schnell.
-2. **Neustadt an der Donau brennt.** Die Stadt geht beim Einmarsch in Flammen auf. Wer gewarnt war, ist vorher nach Freising geflohen.
-3. **Der Marschflugkörper.** Aus dem Osten kommt ein Marschflugkörper, dessen Ziel die Ölraffinerien an der Donau sind (im Raum Ingolstadt/Vohburg/Neustadt). Zwischen Ingolstadt und Abensberg überlebt niemand.
-4. **Freising als Zuflucht.** Freising bleibt verschont und wird zum Ziel der Flüchtenden aus dem Norden und Westen.
-5. **Landshut im Windschatten.** Landshut selbst wird nicht getroffen. Es liegt aber nah genug an der toten Zone, an der Marschlinie und an Freising, dass Flüchtlinge, Gerüchte, Krankheiten und Versorgungsnot sofort ankommen.
+Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie Adalbert Schönhammer 1997 überliefert hat (*Dritter Weltkrieg und Zeitenwende*; gesammelt im Wiki von schauungen.de, Abschnitt „Adalbert Schönhammer – Dritter Weltkrieg und Zeitenwende“), ergänzt um weitere Überlieferungen im selben Wiki. Wir nutzen die Bilder der Schau als Idee, nicht den Wortlaut der Sammler (siehe [`../quellen/inspiration.md`](../quellen/inspiration.md)).
 
 ## Was das für Landshut bedeutet (ENTWURF)
 
-- **Kein Strom aus dem Netz**, sobald die Fernleitungen und Umspannwerke ausfallen. Notstrom (Klinikum, Wasserwerk) reicht nur, solange Diesel da ist.
+- **Kein Strom aus dem Netz**, sobald Fernleitungen und Umspannwerke ausfallen. Notstrom (Klinikum, Wasserwerk) reicht nur, solange Diesel da ist.
 - **Kein Treibstoff.** Die Raffinerien an der Donau sind zerstört; was in den Tankstellen und Tanklagern ist, ist alles, was es gibt.
-- **Flüchtlingsstrom** über die B 299 aus der Hallertau, über die B 15 aus Regensburg und isaraufwärts aus Freising, wenn dort der Platz ausgeht.
+- **Flüchtlingsstrom** über die B 299 aus der Hallertau, über die B 15 aus Regensburg und isaraufwärts aus Freising.
 - **Rauch und Ruß** von den brennenden Raffinerien ziehen tagelang über das Land; je nach Wind auch über Landshut.
-- **Die Atomkraftwerke Isar 1 und 2** bei Essenbach, rund 14 km östlich, sind seit 2011 bzw. 2023 abgeschaltet, aber das Zwischenlager mit Brennelementen steht noch. Ob dort etwas passiert, ist eine Entscheidung der Autoren.
-- **Keine Nachrichten** von oben. Bundes- und Landesregierung sind nicht erreichbar oder nicht handlungsfähig. Landshut ist auf sich gestellt.
-
-## Grobe Zeitlinie (ENTWURF)
-
-| Zeitpunkt | Ereignis |
-|---|---|
-| Tag 0 | Einmarsch über Nacht. Erste Gerüchte, Netzausfälle, Hamsterkäufe. |
-| Tag 1–3 | Neustadt brennt; Marschflugkörper auf die Raffinerien; tote Zone zwischen Ingolstadt und Abensberg. |
-| Woche 1 | Flüchtlingsstrom nach Freising und Landshut; Strom und Mobilfunk fallen dauerhaft aus. |
-| Woche 2–4 | Die alte Verwaltung zerfällt; erste Nachbarschaften organisieren sich selbst (siehe [`landshut_ordnung.md`](landshut_ordnung.md)). |
-| Monat 2–3 | Die Heereszüge sind durch; was zurückbleibt, sind versprengte Soldaten, Plünderer und Seuchen. |
-| Jahr 1 | Erster Winter, erste eigene Ernte, erste Kontakte zu Nachbarn (siehe [`karte_nachbarn.md`](karte_nachbarn.md)). |
-
-## Weitere Irlmaier-Elemente: gelten sie? (offen)
-
-Irlmaiers Schau enthält noch mehr. Die Autoren entscheiden, was davon in den Roman kommt:
-
-- **Der kurze Krieg**: „drei Tage, drei Wochen, drei Monate“, lang dauert es nicht.
-- **Der gelbe Strich**: eine Linie aus gelbem Staub oder Gift, die das Land durchschneidet; dahinter lebt nichts mehr.
-- **Die drei finsteren Tage**: *festgelegt, siehe oben (planetarer Staubsturm).*
-- **Das geschützte Land „vom Watzmann bis zum Wendelstein“**, das verschont bleibt. Das würde erklären, warum der **Salzbund** im Südosten so stark ist.
-- **Landau „gelb und vernichtet“**: Die Überlieferung nennt Landau. Wenn damit Landau an der Isar gemeint ist (rund 35 km isarabwärts), läge eine zweite tote Zone östlich von Landshut, zwischen Landshut und dem Salzbund-Weg. Ob Landau an der Isar oder Landau in der Pfalz gemeint ist, bleibt in der Quelle offen.
-- **Die Zeit danach**: Hungersnot, dann Lebensmittel über die Donau, wenig Menschen, viel Land.
+- **Das Brennelemente-Zwischenlager Isar** (früher BELLA) bei Essenbach/Niederaichbach, rund 14 km östlich, wird von Landshut bewacht (festgelegt, siehe [`landshut_ordnung.md`](landshut_ordnung.md)).
+- **Keine Nachrichten von oben** nach der Finsternis. Landshut ist auf sich gestellt.
 
 ## Offene Fragen an die Autoren
 
-- Gelten neben den drei finsteren Tagen auch der kurze Krieg und der gelbe Strich?
-- „Nur Landshut bleibt stehen“: Heißt das, es gibt gar keine anderen Siedlungen mehr, oder nur keine intakte Stadt? Davon hängen Freising als Zuflucht, der Salzbund und die übrigen Nachbarn in [`karte_nachbarn.md`](karte_nachbarn.md) ab.
-- In welchem Jahr spielt der Roman? Heute (2020er) oder in einer nicht genannten nahen Zukunft?
-- Gibt es Atomwaffen in diesem Krieg, oder bleibt es bei konventionellen Waffen plus Raffinerie-Treffer?
-- Wie viele Jahre nach der Katastrophe setzt die Handlung ein?
+- **Vorschlag zum Beginn von Buch und Simulation (zu 01.03):** **Frühjahr 2030**, rund sechs Monate nach der Finsternis, zur ersten Aussaat. Dann ist der erste Winter überstanden, die erste Ordnung steht, und die Frage, ob die Ernte reicht, treibt die Handlung. *Noch nicht festgelegt.*
+- **Lokale Wirtschaftsverbünde:** Für die lokalen Wirtschaftseinheiten steht vorerst der Arbeitsbegriff „lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)“. Wie sollen sie im Buch heißen? (Beachs Begriffe werden nicht übernommen.)
+- **Der gelbe Strich:** Laut 01.01 gelten alle Irlmaier-Elemente. Wo verläuft der gelbe Strich, und was ist er in dieser Welt (Staub des Planeten, Gift, Strahlung)?
+- **EMP:** Gab es einen elektromagnetischen Puls durch die Atomschläge oder durch den Planeten, und wie viel Elektronik funktioniert danach noch?
+- **Die Schläge der Flotte:** Wo hat die Flotte des dunklen Planeten zugeschlagen, und weiß man in Landshut davon?
+- **Grüne Zone und Schutzschild:** siehe die Nachfragen 01.21–01.25 in [`../fragen/01_welt.md`](../fragen/01_welt.md).

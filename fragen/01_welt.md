@@ -173,3 +173,45 @@ Soll die Welt eher realistisch-nüchtern sein, oder darf sie auch mythische, fas
 **Antwort:**
 
 Ich beschäftige mich seit Jahrzehten damit, lass uns IRL Daten wo möglich für das Buch/die Simulation nutzen.
+
+## Nachfragen: grüne Zone und Marias Schutzschild (10.12.2026)
+
+Zu 01.16 („Frag mich genauer, bitte“). Bezieht sich auf [`../welt/katastrophe.md`](../welt/katastrophe.md), Abschnitt „Die grüne Zone“.
+
+## 01.21 ★
+
+Wo genau verläuft die Grenze der grünen Zone? Ist sie eine Linie vom Watzmann zum Wendelstein und nach Norden bis Altötting, ein Kreis um die Gnadenkapelle, oder folgt sie Flüssen wie Inn und Salzach? Liegt Landshut (rund 55 km von Altötting) selbst innerhalb des Schilds oder knapp außerhalb?
+
+**Antwort:**
+
+
+
+## 01.22 ★
+
+Kann man den Schild sehen oder spüren (Licht, Farbe am Himmel, Wärme, Ruhe), oder merkt man ihn nur daran, dass dahinter nichts geschieht? Was passiert mit jemandem, der die Grenze überquert, in beide Richtungen?
+
+**Antwort:**
+
+
+
+## 01.23
+
+Welche „dokumentierten Ausnahmen“ gelten innerhalb der grünen Zone? Gemeint sind Orte oder Ereignisse aus der Überlieferung, die trotz des Schilds getroffen werden: Welche nehmen wir auf?
+
+**Antwort:**
+
+
+
+## 01.24
+
+Besteht der Schild nach der Finsternis weiter, wird er schwächer oder ist er ganz verschwunden? Schützt er auch vor Seuchen, Hunger und menschlicher Gewalt, oder nur vor Krieg, Atomschlägen und Staub?
+
+**Antwort:**
+
+
+
+## 01.25
+
+Wer wacht über die Gnadenkapelle in Altötting, und welche Rolle spielt Altötting nach der Katastrophe: Wallfahrtsort für Überlebende, eigene Fraktion, Ort, um den Landshut und der Salzbund streiten?
+
+**Antwort:**

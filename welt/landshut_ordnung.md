@@ -2,9 +2,25 @@
 
 > **ENTWURF.** Vorschlag zur Ordnung der Stadt nach der Katastrophe. Die Grundmechanismen sind als **Ideen** angelehnt an Bruce Beach, *Society After Doomsday* (2010). Übernommen sind nur Ideen, kein Text und keine Begriffe; alle Namen hier (Gassenrat, Viertelrat, Stadtrat, Isarbund, Martinsschein usw.) sind eigene Vorschläge und können von den Autoren ersetzt werden. Was in Beachs Buch steht und was hier dazuerfunden ist, steht am Ende unter „Herkunft der Ideen“.
 
+## Festgelegt von den Autoren (10.12.2026)
+
+- **Landshut bleibt als einzige Stadt intakt.** Die Ordnung beginnt am 09.09.2029 mit dem Krieg und muss nach den drei finsteren Tagen (etwa Ende September 2029) ohne Regierung, Netz und Nachrichten von außen weitergehen.
+- **Bundeswehr in Burg Trausnitz.** Die Reste der Bundeswehr schlagen ihr Hauptquartier in Burg Trausnitz auf.
+- **Bewachung des Zwischenlagers Isar.** Im Brennelemente-Zwischenlager Isar (früher BELLA) auf dem Kraftwerksgelände bei Essenbach/Niederaichbach stehen Castor-Behälter mit abgebrannten Brennelementen. Die Sicherheitskräfte Landshuts halten das Gelände unter Kontrolle, wenn nötig mit Waffengewalt. Seine Sicherung hat, wenn nötig, Vorrang für die lokalen Wirtschaftsverbünde.
+- **Lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)** sind die Grundeinheiten der Versorgung. Fraktionen von außen, etwa die Wasserkraftwerke im Süden, sollen nach Möglichkeit als solche Verbünde eingebunden werden. Wie sie sich zu den Gassen und Räten unten verhalten, ist offen.
+- **Gegenüber allen Fraktionen ist Landshut zunächst neutral.**
+- **Störer:** Anfangs gibt es opportunistische Einzelpersonen und hungrige Mobs ohne klare Organisation. Im Lauf der Simulation können sich Banden mit Anführern herausbilden.
+- **Glaube:** Landshut ehrt Jesus und Maria; der Gruß ist „Gelobt sei Jesus Christus!“ und „Lebst du auch noch?“. Priester und Papst sind nicht zwingend nötig.
+
+### Offene Fragen zu diesem Abschnitt
+
+- Wie heißen die lokalen Wirtschaftsverbünde im Buch?
+- Wer führt die Bundeswehr-Reste in der Trausnitz, und wie verhalten sie sich zu den gewählten Räten: Schutzmacht, Konkurrenz, Teil der Ordnung?
+- Stellen die Bundeswehr-Reste die Wache am Zwischenlager, oder eigene Landshuter Kräfte?
+
 ## Ausgangslage
 
-Landshut hat vor der Katastrophe rund 75.000 Einwohner. In den ersten Wochen kommen Flüchtlinge aus der Hallertau, aus Regensburg und von Freising herüber. Die alte Verwaltung zerfällt nicht an einem Tag, aber sie kann nichts mehr liefern: kein Strom, kein Treibstoff, keine Anweisungen von oben. Die neue Ordnung wächst deshalb **von unten**, Straße für Straße.
+Landshut hat vor der Katastrophe rund 75.000 Einwohner (ENTWURF zur Ausgestaltung). In den ersten Wochen kommen Flüchtlinge aus der Hallertau, aus Regensburg und von Freising herüber. Die alte Verwaltung zerfällt nicht an einem Tag, aber sie kann nichts mehr liefern: kein Strom, kein Treibstoff, keine Anweisungen von oben. Die neue Ordnung wächst deshalb **von unten**, Straße für Straße.
 
 ## 1. Die Ebenen (ENTWURF)
 
@@ -46,11 +62,12 @@ Jede Ebene wählt ihren Rat aus ihren eigenen Leuten. Jeder Rat schickt **ein** 
 - **Ein Sicherheitsverantwortlicher** pro Gasse, vom Gassenrat bestimmt. Mit jeder höheren Ebene wird der gesicherte Ring größer.
 - **Die Isar als Graben.** Große und Kleine Isar teilen die Stadt; die Brücken sind die natürlichen Kontrollpunkte.
 - **Ausguck auf St. Martin** (der höchste Backsteinturm der Welt) und auf **Burg Trausnitz**. Von dort sieht man Rauch, Kolonnen und Feuer weit ins Land.
-- **Burg Trausnitz** als letzte Zuflucht und gesichertes Lager für Vorräte und Medikamente.
+- **Burg Trausnitz** ist Hauptquartier der Bundeswehr-Reste (festgelegt). Ob sie auch als Lager für Vorräte und Medikamente dient, ist offen.
+- **Zwischenlager Isar**: ständige Wache, Vorrang bei Bedarf (festgelegt, siehe oben).
 - **Waffen** werden erfasst; Missbrauch, Drogen und Plünderei werden sofort geahndet.
 - **Flüchtlinge** sind Risiko und Rettung zugleich: Sie bringen Krankheit und Unruhe, aber auch Hände und Können.
 - **Gegenüber Bewaffneten von außen** (versprengte Soldaten, Banden) wird zuerst verhandelt. Die Stärke der Stadt liegt in der Zahl und im Zusammenhalt, nicht in Waffen.
-- **Die alte Polizei** und ehemalige Soldaten: ob und wie sie eingebunden werden, entscheidet der Stadtrat (offene Frage).
+- **Die alte Polizei** und die Bundeswehr-Reste in der Trausnitz: wie sie eingebunden werden, ist offen.
 
 ## 4. Rechtsprechung (ENTWURF)
 
@@ -111,13 +128,16 @@ Jede Ebene wählt ihren Rat aus ihren eigenen Leuten. Jeder Rat schickt **ein** 
 
 ## 10. Die ersten 30 Tage (ENTWURF)
 
+Tag 1 ist der 09.09.2029 (festgelegt). Die drei finsteren Tage fallen etwa in die Tage 21–24.
+
 | Tag | Was geschieht |
 |---|---|
-| 1–3 | Chaos. Strom und Mobilfunk fallen aus. Hamsterkäufe, erste Plünderungen, Gerüchte. Rauch über dem Nordwesten. |
+| 1–3 | Einmarsch. Die Regierung meldet sich noch über die zentrale Steuerung. Hamsterkäufe, erste Plünderungen, Gerüchte. Rauch über dem Nordwesten. |
 | 4–7 | Erste Nachbarn tun sich zusammen. Tote werden begraben, Latrinen gegraben, Wasser organisiert. Eine erste Versammlung in einem Hinterhof oder Pfarrsaal, vorläufige Wahl des ersten Gassenrats. |
 | 8–14 | Mehr Gassen bilden sich, weil sich herumspricht, dass es dort Essen und Ordnung gibt. Erfassung von Menschen, Vorräten und Fähigkeiten. Wachdienste, Gemeinschaftsküchen. |
 | 15–21 | Flüchtlinge aus Freising und der Hallertau. Quarantänelager. Die Isarbrücken werden Kontrollpunkte. Erste Seuche? |
-| 22–30 | Die richtigen Wahlen in den ersten Gassen. Die ersten Gassenräte treffen sich und bilden die ersten Viertelräte, etwa in der Altstadt und in Nikola. Die alte Stadtverwaltung übergibt oder wird übergangen. |
+| 21–24 | Die drei finsteren Tage: Türen und Fenster zu, wer draußen ist, stirbt. Danach keine Regierung, kein Netz mehr. |
+| 25–30 | Die richtigen Wahlen in den ersten Gassen. Die ersten Gassenräte treffen sich und bilden die ersten Viertelräte, etwa in der Altstadt und in Nikola. Die alte Stadtverwaltung übergibt oder wird übergangen. |
 
 ## 11. Das erste Jahr (ENTWURF)
 
@@ -126,7 +146,7 @@ Jede Ebene wählt ihren Rat aus ihren eigenen Leuten. Jeder Rat schickt **ein** 
 | Monat 2 | Viertelräte arbeiten. Erste Martinsscheine. Aussaat, wenn die Jahreszeit passt. |
 | Monat 3–4 | Stadtteilräte bilden sich. Das Klinikum geht auf Notbetrieb ohne Strom. |
 | Monat 5–6 | Der Stadtrat tritt zum ersten Mal zusammen. Erster Kontakt zum Freisinger Domberg (Saatgut, Flüchtlinge). |
-| Monat 7–9 | Ernte, alle Hände auf dem Feld. Erste Handelszüge in den Süden. Expedition zu Isar 1 und 2? |
+| Monat 7–9 | Ernte, alle Hände auf dem Feld. Erste Handelszüge in den Süden. Ablösung der Wache am Zwischenlager Isar regeln. |
 | Monat 10–11 | Gesandte des Salzbunds: Salz gegen Korn, Werkzeug oder Land. |
 | Monat 12 | Erster Winter. Der Bund mit dem Umland (Isarbund) wird gegründet oder scheitert. Ein erstes Fest, vielleicht ein Echo der **Landshuter Hochzeit**. |
 
@@ -143,6 +163,6 @@ Aus Beachs Buch **als Idee** übernommen (eigene Worte, eigene Begriffe):
 - Räte setzen und sprechen Recht, Grundsätze mit Ablaufdatum, Wiedergutmachung.
 - Geld als Anspruch, zinsfreie Gutschrift durch die Räte, Verrechnung von Hand, Grundversorgung, Förderung von Unternehmern.
 
-**Nicht** übernommen: Beachs Begriffe (z. B. „LERN“, „LERNed“, „Progressive Democracy“), seine religiösen und weltpolitischen Thesen, sein Text.
+**Nicht** übernommen: Beachs geprägte Begriffe (Liste in [`../quellen/inspiration.md`](../quellen/inspiration.md)), seine religiösen und weltpolitischen Thesen, sein Text.
 
-**Eigene Ergänzungen** (nicht aus Beach): alle Landshuter Orte und Zuordnungen, die Namen der Ebenen und des Geldes, Glocken von St. Martin, Burg Trausnitz als Zuflucht, Grieserwiese als Quarantäne, Berufung an den höheren Rat, JVA-Konflikt, Landshuter Hochzeit.
+**Eigene Ergänzungen** (nicht aus Beach): alle Landshuter Orte und Zuordnungen, die Namen der Ebenen und des Geldes, Glocken von St. Martin, Burg Trausnitz als Ausguck, Grieserwiese als Quarantäne, Berufung an den höheren Rat, JVA-Konflikt, Landshuter Hochzeit.
