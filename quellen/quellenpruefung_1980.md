@@ -60,6 +60,11 @@
 | Kommunikation bis zu den drei finsteren Tagen über die Regierung, danach „wie bei Irlmaier“ | – (kein konkreter Beleg gefunden) | – | eigene Erfindung |
 | Freising: Bischof oder Ruinen; Hallertau, Regensburg-Fraktionen, Wasserkraft-Fraktionen, Bundeswehr in der Trausnitz, Zwischenlager Isar | – | – | eigene Erfindung |
 | Quarantäne-Zone, Gold, Antarktis-Basis, Restmannschaft 2030–2036/37 | – | – | eigene Erfindung |
+| Landshut liegt in der grünen Zone, im Schild | – (Antwort der Autoren auf 01.21) | – | eigene Erfindung (Entscheidung der Autoren) |
+| Bundeswehr als Schutzmacht mit Kontrollpunkten | – | – | eigene Erfindung |
+| Bewaffnung mit der Waffenkammer der Polizei | – | – | eigene Erfindung |
+| Miners-Restmannschaft stellt die alte Ordnung wieder her (Papst, Führungspersonen beruhigen, Steuern und Bürokratie) | – (Papst-Rückkehr bei Adlmaier 1950 nur als Hintergrund) | – | eigene Erfindung |
+| Anfang: erste Gassen aus besorgten Bürgern, vorläufige Räte, Aufgaben der ersten Tage | Beach, *Society After Doomsday*, Kap. 13–15 (nur Ideen) | 2010 | nur nach 1980 (Entscheidung der Autoren; keine Irlmaier-Aussage) |
 
 ## Nur nach 1980 belegt (zur Entscheidung durch die Autoren)
 

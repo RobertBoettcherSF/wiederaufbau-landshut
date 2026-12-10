@@ -27,11 +27,19 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 
 - **Bedeutung für das Werk:** Intensiver, regelmäßiger Kontakt mit Beach führte zur Auseinandersetzung mit seinen fortgeschrittenen Konzepten.
 - **Status:** Wir behandeln das Buch als urheberrechtlich geschützt. Das Copyright liegt laut Buch beim Verlag; die dort erwähnte freie Weitergabe soll erst nach einer tatsächlichen Katastrophe gelten.
+- **Stand der Quelle:** 2010, also **nach 1980**. Jede übernommene Idee gilt daher als **Entscheidung der Autoren** (nicht als gesichert aus einer Vorlage). Das Buch liegt nicht im Repository und wird dort auch nicht auszugsweise abgelegt.
 - **Erlaubt:** die Ideen und Mechanismen, in eigenen Worten und mit eigenen Begriffen. Zusammengefasst und auf Landshut übertragen in [`../welt/landshut_ordnung.md`](../welt/landshut_ordnung.md), dort mit einer Liste, was von Beach stammt und was eigen ist.
 - **Nicht erlaubt:**
   - Text, Zitate, Kapitelaufbau oder Beispiele übernehmen.
   - Seine geprägten Begriffe, z. B. „LERN“ (Local Economy Recovery Network), „LERNed“ und „Progressive Democracy“. Bei uns heißen die Dinge Gassenrat, Viertelrat, Stadtteilrat, Stadtrat, Isarbund, Martinsschein (alles ENTWURF).
 - **Gelesene Kapitel:** 13–22 (Entstehung und Ebenen der Räte, Sicherheit), 24–29 (Medizin, Bildung, Landwirtschaft, Haltbarmachen, Industrie), 33–34 (Wahlen und Ebenen), 38 (Rechtsprechung), 39–43 (Geld und Wirtschaft).
+
+### Was aus welchem Kapitel angeregt hat (nur Ideen, eigene Worte; Anregung für 02.06, „Der Anfang“)
+
+- **Kapitel 13 (Der Weg aus dem Schutzraum):** Zuerst reden ein paar Nachbarn miteinander; diese gewinnen weitere, Straßenzug für Straßenzug, bis eine Gruppe von rund 50 bis 200 Erwachsenen zusammenkommt. Wer nicht mitmacht, wird umgangen. Eine vorläufige Wahl mit Versprechen einer richtigen später. → unsere **Gasse** und der vorläufige **Gassenrat** in `welt/landshut_ordnung.md`, Abschnitt „Der Anfang“.
+- **Kapitel 14 (Bildung der Gemeinschaft):** Menschen müssen vom Einzelkämpfertum zur Zusammenarbeit umdenken; das gelingt nur schrittweise und über sichtbare Probleme (Latrinen, Wasser, Sicherheit). → die Annahme, dass Beitritt von **wahrgenommenem Nutzen** abhängt (Spezifikation `sim/SPEC.md`, Halsstarrigkeit).
+- **Kapitel 15 (Erstes Arbeiten):** Aufgaben der ersten Tage: Sicherheitsverantwortlicher, Vorräte erfassen und gemeinsam lagern, Fähigkeiten erfassen, Flüchtlinge nach Bedarf und Können aufnehmen, zweite Zusammenkunft nach etwa zwei Tagen. → Aufgabenliste des Gassenrats im „Anfang“.
+- Nicht übernommen: Namen und Begriffe des Buchs; keine Zitate; keine Textstellen.
 
 ## 4. Echte Orte und Fakten
 

@@ -184,7 +184,7 @@ Wo genau verläuft die Grenze der grünen Zone? Ist sie eine Linie vom Watzmann 
 
 **Antwort:**
 
-
+*→ beantwortet im Chat (10.12.2026): Landshut liegt in der grünen Zone, siehe `welt/katastrophe.md`, Abschnitt „Die grüne Zone“.*
 
 ## 01.22 ★
 

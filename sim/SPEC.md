@@ -1,6 +1,8 @@
 # Simulation: Spezifikation (ENTWURF)
 
 > **ENTWURF.** Spezifikation zur Freigabe durch die Autoren. **Noch kein Code.** Alle Wertebereiche, Wahrscheinlichkeiten und Standardwerte sind **Vorschläge** und nicht festgelegt, solange die Autoren sie nicht bestätigen. Grundlage sind [`../welt/katastrophe.md`](../welt/katastrophe.md), [`../welt/karte_nachbarn.md`](../welt/karte_nachbarn.md), [`../welt/landshut_ordnung.md`](../welt/landshut_ordnung.md) und [`../quellen/quellenpruefung_1980.md`](../quellen/quellenpruefung_1980.md).
+>
+> **Fassung 2** (Dezember 2026): Die kleinste Einheit ist jetzt der **einzelne Mensch**, die Zeitschritte sind **Wochen**, und der Quelltext wird **SPARK-tauglich** geschrieben.
 
 ## 1. Ziel
 
@@ -8,12 +10,13 @@ Die Simulation spielt durch, wie die „lange, glückliche Zeit“ in Landshut a
 
 ## 2. Programmierregeln der Autoren
 
-- **Nur reines Ada** (Ada 2012, GNAT). Kein Python und keine anderen Werkzeuge, auch **nicht für Auswertung und Median-Auswahl**: Beides geschieht in Ada.
-- **Einfachheit zuerst:** das einfachste Design, das funktioniert. Keine Frameworks, keine Datenbank, keine Netzwerk- oder GUI-Teile.
-- **Vollständige Standardfunktionen:** Wo es *speichern* gibt, gibt es *laden*. **Löschen fragt immer „Sind Sie sicher?“.** Überschreiben fragt ebenfalls nach.
-- **Kompakte Konsolenausgabe und kompakte Protokolle** (spart Zeichen und Lesezeit).
-- **Tagesschritte mit CSV-Ausgabe: eine Zeile pro simuliertem Tag.**
-- **Agentenbasiert**, rund **zehn Jahre** in Tagesschritten.
+- **Nur reines Ada** (Ada 2012, GNAT). Kein Python und keine anderen Werkzeuge, auch **nicht für Auswertung und Median-Auswahl**.
+- **Einfachheit zuerst:** das einfachste Design, das funktioniert.
+- **Vollständige Standardfunktionen:** Wo es *speichern* gibt, gibt es *laden*. **Löschen fragt immer „Sind Sie sicher?“.**
+- **Kompakte Konsolenausgabe und kompakte Protokolle.**
+- **Wochenschritte mit CSV-Ausgabe: eine Zeile pro simulierter Woche** (522 Wochen für zehn Jahre).
+- **Agentenbasiert:** Jeder Mensch ist ein Agent.
+- **Ada heute, SPARK später ohne Umbau:** Die Regeln dafür stehen in Abschnitt 10.
 
 ## 3. Festgelegte Fakten (nie zufällig)
 
@@ -26,35 +29,73 @@ Diese Fakten sind Konstanten im Programm (Paket `Welt_Fest`). Sie werden **nicht
 | F03 | **Landshut bleibt stehen** und baut sich wieder auf. | Entscheidung der Autoren |
 | F04 | Die **Ruinen von Ingolstadt und Abensberg** (Atomschlag). Sie tragen die persönliche Anmerkung der Autoren. | Entscheidung der Autoren |
 | F05 | Der **gelbe Staub (YD)** liegt auf der Linie von Prag nach Norden (von der NATO ausgebracht) und ist eine dauerhafte Sperre. | vor 1980 belegt (Aussage 7.12.1952) |
-| F06 | **Alle Donaubrücken bis Regensburg sind gesprengt**, auch die Steinerne Brücke. Die Donau ist die Trennlinie: Russen nördlich, die Fraktion Nord südlich. Übergänge nur per Ponton oder Fähre. | vor 1980 belegt (Adlmaier 1961) |
+| F06 | **Alle Donaubrücken bis Regensburg sind gesprengt.** Die Donau ist die Trennlinie: Russen nördlich, die Fraktion Nord südlich. Übergänge nur per Ponton oder Fähre. | vor 1980 belegt (Adlmaier 1961) |
 | F07 | **Miners** (Restmannschaft) und **Caretakers**. Die Caretaker-Flotte trifft um 2036/37 ein, danach meutern die menschlichen Regierungen. | Entscheidung der Autoren |
-| F08 | Die **Bundeswehr** hat ihr Hauptquartier in **Burg Trausnitz**. | Entscheidung der Autoren |
+| F08 | Die **Bundeswehr** hat ihr Hauptquartier in **Burg Trausnitz**. Sie ist **Schutzmacht**: Sie will in Landshut eine stabile Heimatbasis und errichtet **Kontrollpunkte in der Stadt**, in Synergie mit der städtischen Ordnung. | Entscheidung der Autoren |
 | F09 | Das **Brennelemente-Zwischenlager Isar** bei Essenbach/Niederaichbach wird von Landshuts Sicherheitskräften bewacht, notfalls mit Waffengewalt, mit Vorrang. | Entscheidung der Autoren |
-| F10 | Alle Fraktionen starten **neutral** gegenüber Landshut (Standard, siehe Abschnitt 6). | Entscheidung der Autoren |
+| F10 | Alle externen Fraktionen starten **neutral** gegenüber Landshut (Standard). | Entscheidung der Autoren |
 | F11 | Das Klima ist dauerhaft **wärmer und feuchter** (Polsprung, Alpenregen, Wein und Südfrüchte). Die Stärke ist ein Parameter (P03). | vor 1980 belegt (wärmer, Wein) / Entscheidung der Autoren (Polsprung) |
-| F12 | **Startdatum Simulation: 21.03.2030** (Vorschlag: Frühlingsbeginn, erste Aussaat, rund sechs Monate nach der Finsternis). **Lauflänge: 3652 Tage** (genau zehn Jahre, bis 21.03.2040). | Vorschlag; Frühjahr 2030 ist vorerst festgelegt |
+| F12 | **Startdatum: 21.03.2030** (Vorschlag: Frühlingsbeginn, erste Aussaat, rund sechs Monate nach der Finsternis). **Lauflänge: 522 Wochen** (3654 Tage, bis 23.03.2040). | Vorschlag; Frühjahr 2030 ist vorerst festgelegt |
 | F13 | Der Schild von Altötting vergeht nach den drei finsteren Tagen; die grüne Zone hat danach keinen besonderen Schutz. | Entscheidung der Autoren |
+| F14 | **Landshut liegt innerhalb der grünen Zone, im Schild.** | Entscheidung der Autoren (01.21) |
+| F15 | **Landshut ist bewaffnet mit dem, was in der Waffenkammer der Polizei liegt.** Der Umfang ist **unbekannt** und wird nicht erfunden (siehe P22). | Entscheidung der Autoren (02.10) |
+| F16 | **Anfang:** Es gibt **besorgte, womöglich hungrige Bürger** und **womöglich aggressive Mobs**. Wer die Nachbarn zusammenruft, ist nicht festgelegt (siehe Abschnitt 6.3). Die Anregung dazu stammt aus Literatur nach 1980; die Übernahme ist eine Entscheidung der Autoren. | Entscheidung der Autoren (02.06) |
+| F17 | **Die Miners-Restmannschaft bis 2036/37:** Sie versucht, die **päpstliche Ordnung** wiederherzustellen, **etablierte Führungspersonen zu beruhigen**, damit diese mitziehen, und die überlebende Bevölkerung **wieder zu Steuern, Bürokratie** und Ähnlichem zu bringen. | Entscheidung der Autoren |
 
-**Vorgeschichte (September 2029 bis März 2030)** wird **nicht** Tag für Tag simuliert. Sie wird aus den Parametern der Gruppe B (Abschnitt 5) in einem einzigen Schritt zum **Anfangszustand am 21.03.2030** verrechnet (Bevölkerung, Vorräte, Flüchtlinge, Zustand der Fraktionen). Das ist die einfachste Lösung, die funktioniert.
+**Vorgeschichte (September 2029 bis März 2030)** wird nicht Woche für Woche simuliert. Sie wird aus den Parametern der Gruppe B in einem Schritt zum **Anfangszustand am 21.03.2030** verrechnet (wer lebt noch, Vorräte, Flüchtlinge, Zustand der Fraktionen).
+
+**Bevölkerung (Annahme):** Landshut hatte am 31.12.2025 **71.922 Einwohner** (Bayerisches Landesamt für Statistik; Polizeiinspektion Landshut nennt rund 73.000). Für 2029 nehmen wir **73.000** an (die amtliche Vorausberechnung erwartet bis 2044 einen weiteren Zuwachs). Das ist eine **Annahme**; die frühere Rundung „etwa 75.000“ ist damit ersetzt.
 
 ## 4. Modellumfang: Wer sind die Agenten?
 
-**Vorschlag: Die Agenten sind Gassen und Fraktionen, nicht Personen und nicht Haushalte.**
+**Die kleinste Einheit ist der einzelne Mensch**, ein Organismus mit etwa **vier dominanten Werten**, die seine Entscheidungen prägen. Gassen, Haushalte, Verbünde, Mobs, Banden und die Bundeswehr sind **Gruppierungen von Personen**.
 
-- **Gasse** (nach `landshut_ordnung.md`: 50–200 Erwachsene, also grob 300–600 Gassen für ganz Landshut): trägt Zähler für Kinder, Erwachsene und Alte, Vorrat, Feldfläche, Gesundheit, Ordnung, Wachanteil.
-- **Fraktion** (rund 10): Nord (Regensburg südlich der Donau), Hallertau, Freising, München-Reste, Wasserkraft Isar, Wasserkraft Amper, Voralpen-Clans, Salzbund, Altötting, dazu die Russen nördlich der Donau (nur als Gegenüber ohne Kontakt in der Standardeinstellung). Jede hat Stärke, Vorrat und Beziehung zu Landshut.
-- **Sonderakteure:** Bundeswehr in der Trausnitz, Banden (entstehen im Lauf), Zwischenlager-Wache.
+### 4.1 Die vier Werte (Vorschlag)
 
-**Begründung:**
-1. Das Buch braucht Verläufe der Gemeinschaft (Hunger, Ordnung, Kontakte), keine Einzelschicksale. Die einzelnen Figuren schreiben die Autoren selbst.
-2. Rechenaufwand: 3652 Tage × ~500 Gassen × 300 Läufe ≈ 5,5 · 10⁸ einfache Schritte. Das läuft in Ada in Minuten. Bei Personen (~50.000) wären es ~5 · 10¹⁰, ohne dass das Buch etwas davon hätte.
-3. Einfachheit: wenige Zähler pro Agent statt tausender Lebensläufe.
+| Nr. | Wert | Bedeutung |
+|---|---|---|
+| W1 | **Sicherheit / Überleben** | genug zu essen, Schutz vor Gewalt und Krankheit |
+| W2 | **Familie / Zugehörigkeit** | Haushalt, Nachbarn, Gasse, Gemeinschaft |
+| W3 | **Glaube** | Jesus und Maria, Kirche, Gebet, der Papst als Frage |
+| W4 | **Selbstbestimmung / Eigennutz** | eigene Freiheit, eigener Besitz, wenig Fremdbestimmung |
 
-*Erweiterungsoption (nicht im ersten Wurf):* ausgewählte Gassen später in Haushalte und Personen auflösen, falls die Autoren benannte Figuren simuliert haben wollen.
+*Begründung (Vorschlag):* W1 und W2 sind die Grundbedürfnisse des Überlebens und der Bindung, die jede Gemeinschaft nach einer Katastrophe prägen. W3 ist in dieser Welt nicht Beiwerk, sondern festgelegt (Gruß, Marienverehrung, Altötting, Papstordnung). W4 ist der notwendige Gegenpol, ohne den weder Widerstand gegen Steuern und Forderungen noch Mobs und Banden erklärbar wären. Gerechtigkeit und Ordnung sind **keine eigenen Werte**, sie ergeben sich aus dem Zusammenspiel. Die Autoren können einen Wert tauschen oder ergänzen.
+
+### 4.2 Die Person
+
+Jede Person hat **Gewichte** über die vier Werte (vier Zahlen, Summe 1000, pro Person gezogen) und einen kleinen Grundzustand:
+
+- **Alter** (Jahre), **Geschlecht** (für Geburten), **Gesundheit** (0–100), **Hunger** (0–100), **Zufriedenheit** (0–100),
+- **Fertigkeit** (eine Klasse: Landwirtschaft, Handwerk, Pflege, Wache, Lehre, keine) und ein Fertigkeitsgrad,
+- **Haushalt** (Index), **Gasse** (Index oder keine), **Verbund** (Index oder keiner), **Gruppe** (keine, Mob, Bande, Bundeswehr),
+- **Neigungen** zum Start: Initiator (ruft Nachbarn zusammen), aggressiv (Mob).
+
+Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 − Verlustanteil, P10) + Flüchtlinge (P11)**, höchstens **150.000** (feste Obergrenze der Tabelle).
+
+### 4.3 Gruppierungen
+
+- **Haushalt:** 1–6 Personen, teilen Vorrat und Essen.
+- **Gasse:** 50–200 Erwachsene (nach `landshut_ordnung.md`), mit Gassenrat; Vorrat, Wache, Ordnung.
+- **Wirtschaftsverbund** (Arbeitsbegriff, Name offen): freiwilliger Zusammenschluss; Beitritt ist eine Entscheidung (Abschnitt 7).
+- **Mob / Bande:** Personen mit aggressiver Neigung und niedriger Zufriedenheit; eine **Bande** entsteht, wenn mindestens `Banden_Mindestgroesse` (P38) Mitglieder zusammenkommen und einen Anführer haben.
+- **Bundeswehr:** Personen der Gruppe Bundeswehr (`Bundeswehr_Staerke`, P23), mit Kontrollpunkten.
+- **Externe Fraktionen** (Nord, Hallertau, Freising, München, Wasserkraft Isar, Wasserkraft Amper, Voralpen, Salzbund, Altötting, Russen nördlich der Donau): Sie sind **Gegenüber** von Landshut und werden **grob über Zahlen** abgebildet (Größe, Vorrat, Beziehung). Einzelne Personen von dort werden erst in die Personentabelle aufgenommen, wenn sie nach Landshut kommen (Zuzug, Flüchtlinge). Das ist die einfachste Lösung, die funktioniert.
+
+### 4.4 Rechenaufwand (Schätzung)
+
+- **Personen im Mittel:** ca. 75.000–110.000 (je nach Verlusten und Flüchtlingen), im Höchstfall 150.000.
+- **Person-Wochen je Lauf:** ca. 100.000 × 522 ≈ 5 · 10⁷. **Für 300 Läufe: ≈ 1,6 · 10¹⁰ Person-Wochen.**
+- **Aufwand je Person-Woche:** Zustandsaktualisierung, ein Gesundheits- und Hungerwürfel und bei Bedarf eine Entscheidung (Vergleich von vier Gewichten mit einer Optionstabelle): grob **0,3 bis 1 Mikrosekunde** in kompiliertem Ada, bei vielen Entscheidungen bis 2 Mikrosekunden (Schätzung, kein Messwert).
+- **Gesamt auf einem Kern:** ca. 1,6 · 10¹⁰ × (0,3 … 2 µs) ≈ **1,3 bis 9 Stunden**.
+- **Auf einem Ryzen 7 5700U (8 Kerne, ca. 15 GB RAM):** Läufe sind voneinander unabhängig. Mit **acht Prozessen** (je ein Bereich von Laufnummern) und einem realistischen Beschleunigungsfaktor von etwa 5 bis 6 (Wärmegrenzen des Laptops) dauert das **etwa 15 Minuten bis 1,8 Stunden**. **Machbar.**
+- **Speicher:** eine Person braucht etwa 40–50 Byte; 150.000 Personen sind rund 7 MB. Acht Prozesse brauchen zusammen unter 100 MB. Weit unter dem Arbeitsspeicher.
+- **Kein Wechselwirkungsproblem:** Jede Person sieht nur Gruppenwerte (Gasse, Verbund, Gesamtlage), nicht jede andere Person. Der Aufwand wächst deshalb linear in der Personenzahl, nicht quadratisch.
+- **Falls es doch zu langsam ist:** *Minimale Lösung:* weniger Läufe für Entwicklung und Tests (z. B. 50), die vollen 300 nur für die Endfassung; wenn das nicht reicht, 150 Läufe.
+- **Parallelität ohne Tasking:** Der Befehl `ensemble` nimmt einen Laufbereich (`von`, `bis`). Acht Programmstarts rechnen acht Bereiche, `auswahl` führt die Ergebnisse zusammen. So bleibt der Kern frei von Tasks (Abschnitt 10).
 
 ## 5. Parameter
 
-**Typen:** *Bereich* (Gleichverteilung zwischen Min und Max, Vorschlag), *Ja/Nein* (Wahrscheinlichkeit p für „Ja“), *Auswahl* (feste Wahrscheinlichkeiten für Kategorien), *Ganzzahl*. **Alle Bereiche und Wahrscheinlichkeiten sind Vorschläge.** **Status** = Herkunft der zugrunde liegenden Aussage nach der 1980-Regel: *vor 1980*, *nach 1980* oder *Entscheidung der Autoren*.
+**Typen:** *Bereich* (Gleichverteilung zwischen Min und Max, Vorschlag), *Ja/Nein* (Wahrscheinlichkeit p für „Ja“). **Alle Bereiche und Wahrscheinlichkeiten sind Vorschläge.** **Status** = Herkunft der Aussage nach der 1980-Regel: *vor 1980*, *nach 1980* oder *Entscheidung der Autoren*. Die Bundeswehr-Haltung ist jetzt **fest** (F08) und kein Parameter mehr.
 
 ### Gruppe A: Sonne und Klima
 
@@ -74,74 +115,133 @@ Diese Fakten sind Konstanten im Programm (Paket `Welt_Fest`). Sie werden **nicht
 | P07 | `Landau_gelb` | Ja/Nein | p = 0,9 | Ja | nach 1980 (Landau schwer getroffen: vor 1980, Backmund 1961) |
 | P08 | `Kriegsdauer` | Bereich, Tage bis zur Finsternis | 18–24 | 21 | Zahl nach 1980; „kurzer Krieg“ vor 1980 |
 | P09 | `Ueberlebensanteil_aussen` | Bereich, Anteil (0–1) | 0,01–0,10 | 0,03 | nach 1980 (Gann 1986, „tagelang laufen“) |
-| P10 | `Ueberlebensanteil_Landshut` | Bereich, Anteil (0–1) | 0,70–0,95 | 0,85 | Entscheidung der Autoren |
+| P10 | `Verlustanteil_Landshut` | Bereich, Anteil der 73.000 (Annahme) bis Frühjahr 2030 | 0,03–0,20 | 0,08 | Entscheidung der Autoren (Landshut liegt im Schild, F14; Verluste vor allem durch Hunger, Krankheit, Gewalt) |
 | P11 | `Fluechtlinge_Winter` | Bereich, Personen | 5.000–40.000 | 15.000 | Entscheidung der Autoren |
 | P12 | `Anfangsvorrat` | Bereich, Tage Verbrauch | 30–120 | 60 | Entscheidung der Autoren |
 
-### Gruppe C: Fraktionen, Banden, Flotte
+### Gruppe C: Menschen (Werte, Halsstarrigkeit, Anfang)
 
 | ID | Name | Typ / Einheit | Bereich bzw. p | Standard | Status |
 |---|---|---|---|---|---|
-| P13 | `Beziehung_Nord` | Bereich, −1…+1 (0 = neutral) | −0,3…+0,3 | 0 | Entscheidung der Autoren (Standard neutral) |
-| P14 | `Beziehung_Hallertau` | wie P13 | −0,3…+0,3 | 0 | wie P13 |
-| P15 | `Beziehung_Freising` | wie P13 | −0,3…+0,3 | 0 | wie P13 |
-| P16 | `Beziehung_Muenchen` | wie P13 | −0,3…+0,3 | 0 | wie P13 |
-| P17 | `Beziehung_Wasserkraft_Isar` | wie P13 | −0,3…+0,3 | 0 | wie P13 |
-| P18 | `Beziehung_Wasserkraft_Amper` | wie P13 | −0,3…+0,3 | 0 | wie P13 |
-| P19 | `Beziehung_Voralpen` | wie P13 | −0,3…+0,3 | 0 | wie P13 |
-| P20 | `Beziehung_Salzbund` | wie P13 | −0,3…+0,3 | 0 | Entscheidung der Autoren (neutral, ehrt Jesus und Maria, Papst nicht nötig) |
-| P21 | `Beziehung_Altoetting` | wie P13 | −0,3…+0,3 | 0 | Entscheidung der Autoren |
-| P22 | `Wasserkraft_Isar_laeuft` | Ja/Nein (nach EMP und Finsternis) | p = 0,5 | Ja | Entscheidung der Autoren |
-| P23 | `Wasserkraft_Amper_laeuft` | Ja/Nein | p = 0,5 | Ja | Entscheidung der Autoren |
-| P24 | `Altoetting_Staerke` | Bereich, relativ zum Salzbund (0–1) | 0,2–1,0 | 0,5 | Entscheidung der Autoren (eigene Fraktion, Wallfahrtsort) |
-| P25 | `Banden_Rate` | Bereich, Neubildungen pro Jahr | 0,5–3,0 | 1,5 | Entscheidung der Autoren (Banden mit Anführern können entstehen) |
-| P26 | `Banden_Groesse` | Bereich, Personen | 20–200 | 60 | Entscheidung der Autoren |
-| P27 | `Flotte_Ankunft` | Bereich, Jahre nach 09.09.2029 | 6,8–7,8 | 7,2 | Entscheidung der Autoren (rund sieben Jahre; enger Bereich) |
-| P28 | `Meuterei_Verzug` | Bereich, Tage nach Ankunft | 30–365 | 120 | Entscheidung der Autoren |
-| P29 | `Druck_alte_Ordnung` | Bereich, 0–1 (Stärke der Miners-Restmannschaft) | 0,2–0,8 | 0,5 | Entscheidung der Autoren |
-| P30 | `Salzbund_Papstrueckhalt` | Bereich, 0–1 | 0,3–1,0 | 0,7 | Papst-Rückkehr: vor 1980; Salzbund: Entscheidung der Autoren |
-| P31 | `Bundeswehr_Haltung` | Auswahl: Schutzmacht 0,4 / Konkurrenz 0,2 / Teil der Ordnung 0,4 | – | Teil der Ordnung | offen (siehe Abschnitt 11) |
+| P13 | `Wert_Glaube_Mittel` | Bereich, mittleres Gewicht von W3 (0–1) | 0,15–0,40 | 0,28 | Entscheidung der Autoren (hoher Stellenwert von Glaube) |
+| P14 | `Wertestreuung` | Bereich, Streuung der Gewichte (0–1) | 0,10–0,50 | 0,25 | Entscheidung der Autoren |
+| P15 | `Beharrung` | Bereich, Faktor der Halsstarrigkeit | 0,5–3,0 | 1,5 | Entscheidung der Autoren (Statusquo-Neigung, Abschnitt 7) |
+| P16 | `Unzufriedenheit_Daempfung` | Bereich, 0–1 (wie stark Unzufriedenheit die Schwelle senkt) | 0,3–0,9 | 0,6 | Entscheidung der Autoren |
+| P17 | `Schwelle_Grund` | Bereich, Nutzenpunkte (0–100) | 5–25 | 12 | Entscheidung der Autoren |
+| P18 | `Verbund_Nutzen` | Bereich, Nutzenpunkte, den ein Verbund bietet | 5–40 | 18 | Entscheidung der Autoren |
+| P19 | `Mob_Anteil` | Bereich, Anteil Personen mit aggressiver Neigung am Start | 0,01–0,08 | 0,03 | Entscheidung der Autoren (F16) |
+| P20 | `Initiator_Anteil` | Bereich, Anteil Personen, die Nachbarn zusammenrufen | 0,01–0,05 | 0,02 | Entscheidung der Autoren (F16; Anregung nach 1980) |
+| P21 | `Gassen_Anfangsanteil` | Bereich, Anteil der Personen, die im Frühjahr 2030 schon in einer Gasse sind | 0,0–0,6 | 0,3 | Entscheidung der Autoren; **offen** (siehe Abschnitt 12) |
 
-### Gruppe D: Donauübergang (Ponton und Fähre)
+### Gruppe D: Sicherheit und alte Ordnung
 
 | ID | Name | Typ / Einheit | Bereich bzw. p | Standard | Status |
 |---|---|---|---|---|---|
-| P32 | `Ponton_vorhanden` | Ja/Nein | p = 0,4 | Nein | Brücken gesprengt: vor 1980; Ponton/Fähre: Entscheidung der Autoren |
-| P33 | `Uebergang_Kapazitaet` | Bereich, Fahrten pro Tag | 2–20 | 8 | Entscheidung der Autoren |
-| P34 | `Uebergang_Stoerung` | Bereich, Störungen pro Jahr (Ereignis „Übergang gestört“) | 1–6 | 3 | Entscheidung der Autoren |
-| P35 | `Schmuggelanteil` | Bereich, Anteil des Handels über die Donau | 0,05–0,35 | 0,15 | Entscheidung der Autoren |
+| P22 | `Waffenlage_Polizei` | Bereich, Index 0–1: Anteil der Wachkräfte, die aus der Polizei-Waffenkammer bewaffnet werden können (0 = nur Werkzeug und Schlagwaffen) | 0,10–0,60 | 0,30 | Entscheidung der Autoren; **Inhalt der Waffenkammer unbekannt**, kein Bestand wird erfunden |
+| P23 | `Bundeswehr_Staerke` | Bereich, Personen | 100–1.500 | 400 | Entscheidung der Autoren; Größe unbekannt, Annahme |
+| P24 | `Druck_Intensitaet` | Bereich, 0–1: Stärke des Ereignisstroms der Miners-Restmannschaft (Steuern, Bürokratie, Papstordnung) | 0,2–0,8 | 0,5 | Entscheidung der Autoren (F17) |
+| P25 | `Fuehrungsbeeinflussung` | Bereich, Wahrscheinlichkeit, dass ein Gassenrat die Forderungen annimmt, wenn er „beruhigt“ wird | 0,10–0,70 | 0,35 | Entscheidung der Autoren (F17) |
 
-### Gruppe E: Landshut innen
+### Gruppe E: Externe Fraktionen, Flotte
 
 | ID | Name | Typ / Einheit | Bereich bzw. p | Standard | Status |
 |---|---|---|---|---|---|
-| P36 | `Seuchen_Rate` | Bereich, Ausbrüche pro Jahr | 0,3–1,5 | 0,8 | Entscheidung der Autoren |
-| P37 | `Zwischenlager_Zwischenfall` | Bereich, Wahrscheinlichkeit pro Jahr | 0,005–0,05 | 0,01 | Entscheidung der Autoren (Annahme: Wache hält alles unter Kontrolle) |
-| P38 | `Ackerflaeche_je_Kopf` | Bereich, Hektar | 0,15–0,40 | 0,25 | Vorschlag; mit echten Daten (Landkreis Landshut) zu belegen |
-| P39 | `Basisertrag` | Bereich, Tonnen Getreideäquivalent je Hektar, ohne Dünger und Maschinen | 1,5–4,0 | 2,5 | Vorschlag; mit echten Daten zu belegen |
+| P26 | `Beziehung_Nord` | Bereich, −1…+1 (0 = neutral) | −0,3…+0,3 | 0 | Entscheidung der Autoren (Standard neutral) |
+| P27 | `Beziehung_Hallertau` | wie P26 | −0,3…+0,3 | 0 | wie P26 |
+| P28 | `Beziehung_Freising` | wie P26 | −0,3…+0,3 | 0 | wie P26 |
+| P29 | `Beziehung_Muenchen` | wie P26 | −0,3…+0,3 | 0 | wie P26 |
+| P30 | `Beziehung_Wasserkraft_Isar` | wie P26 | −0,3…+0,3 | 0 | wie P26 |
+| P31 | `Beziehung_Wasserkraft_Amper` | wie P26 | −0,3…+0,3 | 0 | wie P26 |
+| P32 | `Beziehung_Voralpen` | wie P26 | −0,3…+0,3 | 0 | wie P26 |
+| P33 | `Beziehung_Salzbund` | wie P26 | −0,3…+0,3 | 0 | Entscheidung der Autoren (neutral, ehrt Jesus und Maria, Papst nicht nötig) |
+| P34 | `Beziehung_Altoetting` | wie P26 | −0,3…+0,3 | 0 | Entscheidung der Autoren |
+| P35 | `Wasserkraft_Isar_laeuft` | Ja/Nein (nach EMP und Finsternis) | p = 0,5 | Ja | Entscheidung der Autoren |
+| P36 | `Wasserkraft_Amper_laeuft` | Ja/Nein | p = 0,5 | Ja | Entscheidung der Autoren |
+| P37 | `Altoetting_Staerke` | Bereich, relativ zum Salzbund (0–1) | 0,2–1,0 | 0,5 | Entscheidung der Autoren (eigene Fraktion, Wallfahrtsort) |
+| P38 | `Banden_Mindestgroesse` | Bereich, Personen | 10–40 | 15 | Entscheidung der Autoren |
+| P39 | `Flotte_Ankunft` | Bereich, Jahre nach 09.09.2029 | 6,8–7,8 | 7,2 | Entscheidung der Autoren (rund sieben Jahre; enger Bereich) |
+| P40 | `Meuterei_Verzug` | Bereich, Tage nach Ankunft | 30–365 | 120 | Entscheidung der Autoren |
+| P41 | `Salzbund_Papstrueckhalt` | Bereich, 0–1 | 0,3–1,0 | 0,7 | Papst-Rückkehr: vor 1980; Salzbund: Entscheidung der Autoren |
 
-**Anzahl: 39 Parameter** (3 in A, 9 in B, 19 in C, 4 in D, 4 in E). Davon 7 Ja/Nein, 1 Auswahl, der Rest Bereiche. Die Zahlen sind Vorschläge; weitere Parameter kommen dazu, wenn die Autoren offene Punkte (Abschnitt 11) entscheiden.
+### Gruppe F: Donauübergang (Ponton und Fähre)
 
-**Ziehung:** Pro Lauf wird jeder Parameter einmal gezogen (Bereich: gleichverteilt; Ja/Nein: Bernoulli; Auswahl: nach Gewichten). Jede Ziehung nutzt den Zufallszahlengenerator des Laufs.
+| ID | Name | Typ / Einheit | Bereich bzw. p | Standard | Status |
+|---|---|---|---|---|---|
+| P42 | `Ponton_vorhanden` | Ja/Nein | p = 0,4 | Nein | Brücken gesprengt: vor 1980; Ponton/Fähre: Entscheidung der Autoren |
+| P43 | `Uebergang_Kapazitaet` | Bereich, Fahrten pro Tag | 2–20 | 8 | Entscheidung der Autoren |
+| P44 | `Uebergang_Stoerung` | Bereich, Störungen pro Jahr (Ereignis „Übergang gestört“) | 1–6 | 3 | Entscheidung der Autoren |
+| P45 | `Schmuggelanteil` | Bereich, Anteil des Handels über die Donau | 0,05–0,35 | 0,15 | Entscheidung der Autoren |
 
-## 6. Kern-Tagesschleife
+### Gruppe G: Landshut innen
 
-Reihenfolge pro simuliertem Tag (`Tagesschritt`):
+| ID | Name | Typ / Einheit | Bereich bzw. p | Standard | Status |
+|---|---|---|---|---|---|
+| P46 | `Seuchen_Rate` | Bereich, Ausbrüche pro Jahr | 0,3–1,5 | 0,8 | Entscheidung der Autoren |
+| P47 | `Zwischenlager_Zwischenfall` | Bereich, Wahrscheinlichkeit pro Jahr | 0,005–0,05 | 0,01 | Entscheidung der Autoren (Annahme: Wache hält alles unter Kontrolle) |
+| P48 | `Ackerflaeche_je_Kopf` | Bereich, Hektar | 0,15–0,40 | 0,25 | Vorschlag; mit echten Daten (Landkreis Landshut) zu belegen |
+| P49 | `Basisertrag` | Bereich, Tonnen Getreideäquivalent je Hektar, ohne Dünger und Maschinen | 1,5–4,0 | 2,5 | Vorschlag; mit echten Daten zu belegen |
 
-1. **Kalender, Wetter, Licht:** Datum, Jahreszeit, **Ertragsfaktor** nach der Skizze aus `katastrophe.md`: `(1 − Toenungsstaerke · e^(−t/Abklingzeit)) · Klimagewinn(t)`. Der Klimagewinn steigt linear über die ersten drei Jahre auf seinen Endwert (Modellannahme).
-2. **Arbeit:** Die arbeitsfähigen Erwachsenen einer Gasse werden auf Feld, Wache, Handwerk, Pflege und Küche verteilt. Mindestanteile: Wache (inkl. Zwischenlager-Wache, F09) und Feld in Aussaat und Ernte.
-3. **Nahrung:** Ernte fällt an den Erntetagen (Mitte Juli bis Mitte Oktober) an: Fläche × Basisertrag × Ertragsfaktor × Arbeitsfaktor, dazu ein kleiner täglicher Gartenertrag. **Verbrauch:** ca. 0,55 kg Getreideäquivalent je Person und Tag (Annahme, mit echten Daten zu belegen). Defizit führt zu Hunger.
-4. **Gesundheit:** Hungertote, Seuchen (nach `Seuchen_Rate`, gedämpft durch Hygiene und Quarantäne), Geburten, natürliche Sterblichkeit. Es werden Zähler pro Altersklasse fortgeschrieben, keine Personen.
-5. **Beziehungen:** Pro Fraktion: Handel (Salz, Korn, Saatgut, Strom), Spannung, Kontakt ja/nein. **Donau:** Handel mit der Fraktion Nord und mit Gebieten nördlich läuft nur über Ponton oder Fähre, begrenzt durch `Uebergang_Kapazitaet`; ein Teil geht als Schmuggel (`Schmuggelanteil`) am Rat vorbei und erhöht die Spannung.
-6. **Ordnung:** Wahlen einmal jährlich (ein Drittel der Räte, wie in `landshut_ordnung.md`); der **Ordnungsindex** (0–1) steigt mit Versorgung und Zusammenhalt und fällt bei Hunger, Seuchen, Banden und Druck der alten Ordnung.
-7. **Ereignisse** (Zufall und Kalender): Seuchenausbruch, Bandenbildung, Flüchtlingswelle, Übergang gestört (Ponton/Fähre zerstört oder überfallen), Zwischenlager-Zwischenfall, Gesandte des Salzbunds, Druck der alten Ordnung (Forderungen nach Papst-Ordnung und Goldbergbau, ab 2030), **Ankunft der Caretaker-Flotte** und **Meuterei** (F07, nach P27 und P28).
-8. **Ausgabe:** Eine CSV-Zeile (Abschnitt 8) und, nur bei Ereignissen, eine kompakte Protokollzeile.
+**Anzahl: 49 Parameter** (A 3, B 9, C 9, D 4, E 16, F 4, G 4); davon **7 Ja/Nein**, der Rest Bereiche. Die Bundeswehr-Haltung (früher P31, Auswahl) ist entfallen, die Zahl der Personen-Parameter (Gruppe C) und der Ereignisstrom der alten Ordnung (P24, P25) sind neu.
 
-## 7. Ensemble und Auswahl des Buchlaufs
+**Ziehung:** Pro Lauf wird jeder Parameter einmal gezogen (Bereich gleichverteilt, Ja/Nein per Bernoulli) mit dem eigenen Zufallsgenerator (Abschnitt 10).
 
-**Läufe:** Vorschlag **300 Läufe**, jeder mit eigenem Seed (`Basis-Seed + Laufnummer`). *Kurze Begründung:* Bei 300 Läufen liegt der Fehler der geschätzten Mitte nach der Faustregel bei etwa 7 % der Streuung, die Randbereiche (Ausreißer, 5 % ≈ 15 Läufe) sind noch mit Beispielen belegt, und der Rechenaufwand ist gering (Abschnitt 4). Mehr Läufe sind jederzeit per Option möglich.
+## 6. Wochenschritt
 
-**Reproduzierbarkeit:** Gleicher Basis-Seed ergibt bei gleichem Compiler und gleicher Version dieselben Läufe. (Ada legt den Algorithmus des Zufallsgenerators nicht fest; bei einem anderen Compiler können die Läufe abweichen.)
+### 6.1 Zeit und die n/7-Regel
+
+Ein Schritt ist **eine Woche** (7 Tage, Tag 1 bis 7); **Woche 0** beginnt am 21.03.2030. 522 Wochen decken zehn Jahre ab.
+
+**Abstimmen und Handeln geschehen innerhalb der Woche.** In der Woche, in der ein Beschluss zu handeln gefasst wird, läuft die Handlung mit **n/7 Wirkung**, wobei **n die Zahl der Tage nach dem Abstimmungstag bis zum Ende der Woche** ist. *Interpretation (zur Korrektur durch die Autoren):*
+- Jeder Rat (Gassenrat usw.) hält pro Woche **eine Beschlussrunde** ab; der **Abstimmungstag** d (1–7) wird gleichverteilt gezogen.
+- Der Beschluss wirkt in dieser Woche mit dem Anteil **n/7 = (7 − d)/7** der Wochenwirkung (Beispiel: Abstimmung am Tag 3 → n = 4 → vier Siebtel). Ab der Folgewoche mit voller Wirkung.
+- Wird am Tag 7 abgestimmt, ist n = 0: Die Handlung beginnt erst in der nächsten Woche.
+- Gilt für Handlungen mit Arbeitsaufwand (Wache, Feld, Aufnahme, Ordnungsmaßnahmen). **Nicht** betroffen: reine Zustandsänderungen wie Geburten, Hunger oder Wetter, und die Wahlen.
+
+### 6.2 Reihenfolge innerhalb der Woche
+
+1. **Kalender, Wetter, Licht:** Wochenbeginn, Jahreszeit, **Ertragsfaktor** nach `katastrophe.md`: `(1 − Toenungsstaerke · e^(−t/Abklingzeit)) · Klimagewinn(t)` (der Klimagewinn steigt linear über die ersten drei Jahre auf seinen Endwert, Modellannahme; die Exponentialfunktion kommt aus einer vorab berechneten Tabelle).
+2. **Beschlüsse:** Jede Gasse hält ihre Beschlussrunde (Tag d, Wirkung n/7): Arbeitsteilung, Wache, Aufnahme, Umgang mit Forderungen.
+3. **Arbeit:** Arbeitsfähige Personen werden nach Fertigkeit auf Feld, Wache, Handwerk, Pflege und Küche verteilt (Wirkung nach 6.1).
+4. **Nahrung:** Erntewochen sind etwa Woche 17 bis 30 des Jahres (Mitte Juli bis Mitte Oktober): Ernte = Fläche × Basisertrag × Ertragsfaktor × Arbeitsfaktor; dazu ein kleiner Gartenertrag. **Verbrauch:** ca. 0,55 kg Getreideäquivalent je Person und Tag (Annahme, mit echten Daten zu belegen), also 7-mal pro Woche. Defizit erhöht den Hunger der Haushalte.
+5. **Gesundheit:** Hunger und Gesundheit verändern sich; Sterbe- und Krankheitswahrscheinlichkeiten je Woche; Seuchen nach `Seuchen_Rate`; Geburten.
+6. **Entscheidungen der Personen:** Beitritt zu Gasse oder Verbund, Befolgen von Forderungen, Mob oder Bande (Abschnitt 7).
+7. **Ordnung und Wahlen:** Wahlen einmal im Jahr (ein Drittel der Räte, wie in `landshut_ordnung.md`); der **Ordnungsindex** (0–1) steigt mit Versorgung und Zusammenhalt und fällt bei Hunger, Seuchen, Banden und Druck der alten Ordnung. **Kontrollpunkte der Bundeswehr** senken Gewalt und Mobwirkung (Stärke nach `Bundeswehr_Staerke`).
+8. **Externe Fraktionen und Donau:** Handel (Salz, Korn, Saatgut, Strom), Spannung, Kontakt ja/nein. Handel mit dem Norden läuft nur über Ponton oder Fähre (Fahrten pro Woche = 7 × `Uebergang_Kapazitaet`); ein Teil wird geschmuggelt und erhöht die Spannung.
+9. **Ereignisse:** Seuchenausbruch, Flüchtlingswelle, Übergang gestört, Zwischenlager-Zwischenfall, Gesandte des Salzbunds, der **Ereignisstrom der alten Ordnung** (6.4), **Ankunft der Caretaker-Flotte** und **Meuterei** (F07, nach P39 und P40).
+10. **Ausgabe:** eine CSV-Zeile (Abschnitt 8), bei Ereignissen eine kompakte Protokollzeile.
+
+### 6.3 Der Anfang (Frühjahr 2030)
+
+Zum Start sind `Gassen_Anfangsanteil` der Personen schon in einer Gasse, der Rest lebt in Haushalten ohne Gasse. Es gibt **besorgte, womöglich hungrige Bürger** (die meisten) und **Mobs** (`Mob_Anteil`). Ruft eine Person mit **Initiator-Neigung** und hohem W2 (Zugehörigkeit) die Nachbarn zusammen, entscheiden diese einzeln über den Beitritt (Abschnitt 7). Ab 50 Beitretenden entsteht eine Gasse mit vorläufigem Rat; fehlen die Beitretenden, bleibt die Gruppe klein und wächst später. Wer nicht beitritt, wird umgangen und kann später beitreten. (Die Anregung zu diesem Ablauf steht in `quellen/inspiration.md`; sie gilt als Entscheidung der Autoren.)
+
+### 6.4 Ereignisstrom der alten Ordnung (Miners)
+
+Von Beginn bis zur Meuterei (F07, F17) erzeugt die Restmannschaft der Miners einen **Strom von Forderungen** mit der Stärke `Druck_Intensitaet`. Es gibt drei Arten:
+- **Papstordnung:** Forderung, die päpstliche Ordnung (Kirche, Gehorsam, Abgaben an den Salzbund) anzuerkennen.
+- **Steuern und Bürokratie:** Forderung nach Abgaben, Listen und Genehmigungen.
+- **Beruhigung von Führungspersonen:** Gassenräte und Viertelräte werden mit Zusagen beruhigt; sie nehmen die Forderungen mit Wahrscheinlichkeit `Fuehrungsbeeinflussung` an und tragen sie in ihre Gasse.
+
+Wie die Personen reagieren, bestimmt Abschnitt 7: Ein Gassenrat, der annimmt, erhöht den wahrgenommenen Druck für die Gasse; die Person wägt Gewinn (W1, W3) und Verlust (W4) ab und befolgt oder verweigert.
+
+## 7. Entscheidungen und Halsstarrigkeit (Statusquo-Neigung)
+
+**Menschen sträuben sich, beizutreten oder zuzustimmen.** Funktioniert die bestehende Ordnung, treten sie keinem neuen Wirtschaftsverbund bei; dasselbe gilt für Forderungen des Papstes oder verbundener Organisationen.
+
+**Modell:**
+1. Jede Option o (Beitritt zum Verbund, Forderung befolgen, Bande, Gasse) hat für jeden der vier Werte einen **Effekt** E_k(o) zwischen −100 und +100 (aus einer festen Optionstabelle; die Zugehörigkeit hängt zum Beispiel davon ab, wie viele Nachbarn schon beigetreten sind).
+2. **Nutzen** U_i(o) = Σ w_ik · E_k(o) / 1000, mit den Gewichten w_ik der Person i. Der Nutzen des Status quo U_i(sq) folgt aus dem aktuellen Zustand (Hunger, Sicherheit, Gasse, Glaube, Auflagen).
+3. **Wahrgenommener Gewinn:** G_i = U_i(o) − U_i(sq).
+4. **Schwelle:** S_i = `Schwelle_Grund` · `Beharrung` · (1 − `Unzufriedenheit_Daempfung` · u_i), wobei u_i = (100 − Zufriedenheit_i) / 100 die Unzufriedenheit ist (0 bis 1).
+5. **Entscheidung:** Die Person tritt bei bzw. befolgt, **wenn G_i deutlich über S_i liegt** (G_i > S_i). Sonst bleibt alles beim Alten.
+6. **Wirkung:** Je größer `Beharrung`, desto höher die Schwelle für alle. Je unzufriedener eine Person, desto niedriger ihre Schwelle: Wer Hunger leidet oder in einer schlechten Ordnung lebt, ist eher bereit zu wechseln.
+
+Die Entscheidung wird nur geprüft, wenn eine Option der Person tatsächlich angeboten wird (Einladung der Gasse, Forderung, Anwerbung durch eine Bande), nicht jede Woche für jede Option. Das hält den Aufwand klein.
+
+## 8. Ensemble und Auswahl des Buchlaufs
+
+**Läufe:** Vorschlag **300 Läufe**, jeder mit eigenem Seed (`Basis-Seed + Laufnummer`). *Kurze Begründung:* Bei 300 Läufen liegt der Fehler der geschätzten Mitte nach der Faustregel bei etwa 7 % der Streuung, die Randbereiche (5 % ≈ 15 Läufe) sind noch mit Beispielen belegt, und der Rechenaufwand ist mit acht Prozessen tragbar (Abschnitt 4.4).
+
+**Reproduzierbarkeit:** Der Zufallsgenerator ist **selbst geschrieben** (Abschnitt 10). Gleicher Basis-Seed ergibt auf jedem Rechner und mit jedem Compiler dieselben Läufe.
 
 **Schlüsselindikatoren** (vier):
 
@@ -153,127 +253,148 @@ Reihenfolge pro simuliertem Tag (`Tagesschritt`):
 | I4 | Fraktionen in Kontakt | Anzahl |
 
 **Abstandsmaß (einfach und eindeutig):**
-1. Aus jedem Lauf werden die Indikatoren an **20 Stichtagen** entnommen (alle halbe Jahre, Tag 183, 365, 548, …, bis Lauf-Ende). Das ergibt 4 × 20 = **80 Zahlen pro Lauf**.
-2. **Normierung:** Für jede der 80 Zahlen wird über alle Läufe der Median M und der Quartilsabstand Q (Q3 − Q1) bestimmt. Normierter Wert = (x − M) / Q. Ist Q = 0, wird der normierte Wert 0 gesetzt.
-3. **Referenzpunkt** ist der Vektor dieser 80 Mediane (normiert: lauter Nullen). Er dient **nur als Messpunkt**, nie als Buchverlauf; die Mediane der Einzelzahlen werden **nicht** zu einem Lauf zusammengesetzt.
-4. **Abstand eines Laufs** = √( Summe der Quadrate seiner 80 normierten Werte / 80 ). Alle Indikatoren und Stichtage zählen gleich (Gewichte 1, Vorschlag).
+1. Aus jedem Lauf werden die Indikatoren an **20 Stichwochen** entnommen: alle **26 Wochen** (Woche 26, 52, 78, …, 520). Das ergibt 4 × 20 = **80 Zahlen pro Lauf**.
+2. **Normierung:** Für jede der 80 Zahlen werden über alle Läufe der Median M und der Quartilsabstand Q (Q3 − Q1) bestimmt. Normierter Wert = (x − M) / Q. Ist Q = 0, wird der normierte Wert 0 gesetzt.
+3. **Referenzpunkt:** der Vektor der 80 Mediane (normiert: lauter Nullen), **nur als Messpunkt**, nie als Buchverlauf. Die Mediane der Einzelzahlen werden **nicht** zu einem Lauf zusammengesetzt.
+4. **Abstand eines Laufs** = √( Summe der Quadrate seiner 80 normierten Werte / 80 ). Alle Indikatoren und Stichwochen zählen gleich (Gewichte 1, Vorschlag).
 5. **Buchlauf = der Lauf mit dem kleinsten Abstand.** Bei Gleichstand der kleinere Seed.
-*Alternative:* der **Medoid** (der Lauf mit der kleinsten Abstandssumme zu allen anderen Läufen); wenn die Autoren keinen Referenzpunkt wollen.
+*Alternative:* der **Medoid** (kleinste Abstandssumme zu allen anderen Läufen), wenn die Autoren keinen Referenzpunkt wollen.
 
-**Ausreißer:** Läufe mit Abstand über Q3 + 1,5 · Q der Abstände (Q = Quartilsabstand der 300 Abstände) werden als **Ausreißer** markiert. Zusätzlich markiert ein Lauf, in dem eine Bedingung eintritt, die bei weniger als 5 % der Läufe vorkommt (z. B. Bevölkerung unter der Hälfte des Medians, Zwischenlager-Zwischenfall, Landshut verliert die Ordnung ganz). Sie sind **Material für Nebenstränge**.
+**Ausreißer:** Läufe mit Abstand über Q3 + 1,5 · Q der Abstände werden als **Ausreißer** markiert. Zusätzlich markiert ein Lauf, in dem eine Bedingung eintritt, die bei weniger als 5 % der Läufe vorkommt (z. B. Bevölkerung unter der Hälfte des Medians, Zwischenlager-Zwischenfall, Landshut verliert die Ordnung ganz). Sie sind **Material für Nebenstränge**.
 
-**Alle Berechnungen (Sortieren, Median, Quartile, Abstand) in Ada**, mit `Ada.Containers.Generic_Array_Sort` oder einem eigenen kleinen Sortierverfahren.
+**Alle Berechnungen (Sortieren, Median, Quartile, Abstand) in Ada**, mit einem eigenen kleinen Sortierverfahren auf einem Feld fester Größe (keine Containerbibliotheken im Kern).
 
-## 8. Ausgabedateien
+## 9. Ausgabedateien
 
 Alle Dateien liegen im Ordner `sim/ergebnis/` (vom Programm angelegt, nicht im Git, außer dem freigegebenen Buchlauf).
 
-**Tageswerte pro Lauf:** `lauf_NNN.csv`, Semikolon als Trenner, Dezimalpunkt, UTF-8, ASCII-Kopfzeile, **eine Zeile pro Tag** (3652 Zeilen).
+**Wochenwerte pro Lauf:** `lauf_NNN.csv`, Semikolon als Trenner, Dezimalpunkt, UTF-8, ASCII-Kopfzeile, **eine Zeile pro Woche** (522 Zeilen).
 
 | Spalte | Inhalt |
 |---|---|
-| `tag` | Tag seit Start (0 = 21.03.2030) |
-| `datum` | JJJJ-MM-TT |
+| `woche` | Woche seit Start (0 = 21.03.2030) |
+| `datum` | Wochenbeginn, JJJJ-MM-TT |
 | `bev` | Bevölkerung Landshut |
 | `kinder`, `erwachsene`, `alte` | nach Altersklasse |
-| `geburten`, `tote_hunger`, `tote_seuche`, `tote_gewalt` | Tageswerte |
-| `zuzug` | Zugewanderte und aufgenommene Flüchtlinge |
-| `ernte_t` | Ernte des Tages in Tonnen Getreideäquivalent |
+| `geburten`, `tote_hunger`, `tote_seuche`, `tote_gewalt` | Wochenwerte |
+| `zuzug` | aufgenommene Flüchtlinge und Zugezogene |
+| `ernte_t` | Ernte der Woche in Tonnen Getreideäquivalent |
 | `vorrat_t` | Gesamtvorrat in Tonnen |
 | `vorrat_tage` | Vorrat in Tagen Verbrauch (I2) |
+| `anteil_hunger` | Anteil der Personen mit Hunger über der Schwelle |
+| `zufriedenheit` | mittlere Zufriedenheit 0–100 |
+| `w1`, `w2`, `w3`, `w4` | mittlere Gewichte der vier Werte |
 | `anteil_feld`, `anteil_wache` | Anteil Arbeitskraft auf Feld und Wache |
 | `ordnung` | Ordnungsindex 0–1 (I3) |
-| `gassen`, `raete` | Zahl der Gassen und Räte |
+| `gassen`, `raete`, `anteil_gasse` | Zahl der Gassen und Räte; Anteil der Personen in einer Gasse |
+| `verbuende`, `anteil_verbund` | Zahl der Verbünde; Anteil der Personen in einem Verbund |
+| `mob`, `banden` | Personen in Mobs; Zahl der Banden |
+| `beschluesse` | Zahl der gefassten Beschlüsse |
+| `druck`, `druck_befolgt` | Intensität des Stroms der alten Ordnung; Anteil, der Forderungen befolgt |
 | `kontakte` | Fraktionen in Kontakt (I4) |
 | `bez_nord`, `bez_hallertau`, `bez_freising`, `bez_muenchen`, `bez_isar`, `bez_amper`, `bez_voralpen`, `bez_salzbund`, `bez_altoetting` | Beziehung −1…+1 |
-| `banden` | Zahl der Banden |
-| `donau_faehrten`, `donau_gestoert` | Fahrten über die Donau; 1, wenn der Übergang gestört ist |
+| `donau_faehrten`, `donau_gestoert` | Fahrten über die Donau in der Woche; Anzahl gestörter Tage |
 | `licht_verlust`, `ertragsfaktor` | Anteil PAR-Verlust; Gesamtfaktor Ertrag |
 | `flotte` | 0 = fern, 1 = eingetroffen, 2 = Meuterei erfolgt |
-| `ereignis` | Kurzcode des Ereignisses des Tages (leer, wenn keins) |
+| `ereignis` | Kurzcode des Ereignisses der Woche (leer, wenn keins) |
 
-**Protokoll (kompakt):** `lauf_NNN.log`, eine Zeile pro Ereignis: `Tag;Code;Wert`. Ohne Fließtext.
+**Protokoll (kompakt):** `lauf_NNN.log`, eine Zeile pro Ereignis: `Woche;Code;Wert`.
 
 **Ensemble-Zusammenfassung:**
-- `ensemble.csv`: **eine Zeile pro Lauf**: `lauf;seed;P01…P39;I1_ende;I2_ende;I3_ende;I4_ende;abstand;ausreisser;grund`.
-- `zusammenfassung.txt`: kurze Textdatei mit **Median, Q1, Q3, Min und Max** der vier Indikatoren je Stichtag, der **Buchlauf** (Laufnummer, Seed, Abstand), die **Liste der Ausreißer** mit Grund, und die Parameterwerte des Buchlaufs.
-- `buchlauf.csv`: Kopie der Tageswerte des Buchlaufs.
+- `ensemble.csv`: **eine Zeile pro Lauf**: `lauf;seed;P01…P49;I1_ende;I2_ende;I3_ende;I4_ende;abstand;ausreisser;grund`.
+- `zusammenfassung.txt`: **Median, Q1, Q3, Min und Max** der vier Indikatoren je Stichwoche, der **Buchlauf** (Laufnummer, Seed, Abstand), die **Liste der Ausreißer** mit Grund, die Parameterwerte des Buchlaufs.
+- `buchlauf.csv`: Kopie der Wochenwerte des Buchlaufs.
 
-**Konsolenausgabe:** knapp. Ein Einzellauf: **eine Zeile pro simuliertem Jahr**, z. B. `L017 J3 bev=47210 vorr=58d ord=0.71 kont=5`. Ensemble: eine Fortschrittszeile alle 50 Läufe, am Ende eine Zusammenfassung von höchstens zehn Zeilen. Mit der Option `-v` mehr, mit `-q` nur die letzte Zeile.
+**Konsolenausgabe:** knapp. Ein Einzellauf: **eine Zeile pro simuliertem Jahr**, z. B. `L017 J3 bev=47210 vorr=58d ord=0.71 kont=5`. Ensemble: eine Fortschrittszeile alle 50 Läufe, am Ende höchstens zehn Zeilen. Mit `-v` mehr, mit `-q` nur die letzte Zeile.
 
-## 9. Bedienung (Standardfunktionen)
+## 10. Programmierregeln für SPARK-Tauglichkeit
 
-Ein einfaches Kommandozeilenprogramm `wiederaufbau` mit Befehlen (auch als Aufruf mit Argument nutzbar):
+Ziel: **Heute reines Ada, später SPARK ohne Umbau.** Der Quelltext wird so geschrieben, dass `pragma SPARK_Mode (On)` für den Kern später nur hinzugefügt werden muss.
 
-| Befehl | Wirkung |
-|---|---|
-| `parameter` | zeigt den aktuellen Parametersatz kompakt |
-| `speichern <name>` | speichert den Parametersatz als `par/<name>.par` (Text, eine Zeile `NAME = WERT`); fragt vor dem Überschreiben nach |
-| `laden <name>` | lädt einen Parametersatz |
-| `lauf <seed>` | ein Einzellauf mit CSV |
-| `ensemble <anzahl> <basisseed>` | Ensemble (Standard 300) |
-| `auswahl` | wählt den Buchlauf aus dem gespeicherten Ensemble (ohne neue Simulation) |
-| `ergebnis speichern` / `ergebnis laden` | Ensemble-Ergebnisse sichern und wieder einlesen |
-| `loeschen <ziel>` | löscht Parametersatz, Lauf oder Ensemble. **Fragt immer: „Sind Sie sicher? (j/N)“**, Standard ist Nein |
-| `hilfe`, `ende` | Hilfe, Beenden |
+**Aufteilung:**
+- **`kern/`** (SPARK-tauglich): Typen, feste Fakten, Parameter, Zufallsgenerator, Person, Gruppen, Wochenschritt, Statistik, Auswahl. **Keine Ein- und Ausgabe, keine Dateien.**
+- **`huelle/`** (nicht SPARK): Dateien, Konsole, Dialog, Befehle, Fehlerbehandlung der Ein- und Ausgabe (hier dürfen Ausnahmen für Dateifehler vorkommen).
 
-**Sicherung:** Vor dem Überschreiben und Löschen legt das Programm eine Kopie `.bak` an.
+**Regeln für `kern/`:**
+1. **Keine Zugriffstypen und keine Zeiger** (`access`, `new`, `'Access`, `Unchecked_*`): keine dynamische Speicherverwaltung.
+2. **Keine Ausnahmen zur Ablaufsteuerung:** kein `raise`, keine `exception`-Blöcke. Fehler werden über **Statuswerte** gemeldet (Aufzählungstyp `Status` mit `Ok` und den Fehlerfällen).
+3. **Kein Tasking im Kern** und keine geschützten Objekte. Parallelität läuft über mehrere Programmstarts (Abschnitt 4.4).
+4. **Begrenzte, statisch dimensionierte Datenstrukturen:** Felder mit festen Obergrenzen als Konstanten (`Max_Personen = 150_000`, `Max_Gassen`, `Max_Haushalte`, `Max_Verbuende`, `Max_Banden`). Keine unbegrenzten Zeichenketten, keine `Ada.Containers` im Kern.
+5. **Funktionen ohne Nebenwirkungen:** Funktionen lesen nur ihre Parameter (keine globalen Variablen, kein `out`/`in out` bei Funktionen). Zustandsänderungen nur in **Prozeduren**. **Kein Paketzustand** im Kern: aller Zustand liegt in Datensätzen, die als Parameter übergeben werden (später `Global => null`).
+6. **Explizite Wertebereiche für alle Zahlentypen:** eigene Typen mit `range` (z. B. `type Anteil is range 0 .. 1000;`, `type Gesundheit is range 0 .. 100;`), Teiltypen für Indizes. **Ganzzahlen und skalierte Ganzzahlen statt Gleitkomma** im Kern (Gewichte, Wahrscheinlichkeiten in Tausendstel). Das macht Läufe auf jedem Rechner **bitgenau gleich** und Beweise einfacher. Die Exponentialfunktion kommt aus einer Tabelle.
+7. **Eigener, deterministischer Zufallsgenerator:** ein einfaches Verfahren mit **modularem Ganzzahltyp** (z. B. eine 64-Bit-Xorshift- oder SplitMix-Variante). Der Zustand ist ein Datensatz, der als Parameter übergeben wird; Ziehung als **Prozedur**. Kein `Ada.Numerics.Float_Random`. Jeder Lauf bekommt aus Basis-Seed und Laufnummer einen eigenen Anfangszustand.
+8. **Vor- und Nachbedingungen:** als **Ada-2012-Aspekte** (`Pre`, `Post`) geschrieben, in Testläufen mit `-gnata` aktiv, im Normalbau aus. Schleifeninvarianten und Varianten zunächst als **Kommentare** direkt an der Schleife. Hilfsprüfungen als **reine Ausdrucksfunktionen** (`function ... is (...)`), damit sie später zu `Ghost`-Funktionen werden können; keine Ghost-Konstrukte jetzt.
+9. **Schleifen:** nur `for`-Schleifen über feste Bereiche; keine datenabhängig unbegrenzten `while`-Schleifen; **keine Rekursion**, kein `goto`.
+10. **Kein objektorientierter Teil im Kern:** keine getaggten Typen, keine dynamische Bindung, keine Generics im Kern (Sortieren und Statistik werden direkt geschrieben).
+11. **Alles initialisiert:** jede Variable bei der Deklaration; keine überlappenden Teilfelder; kein Aliasing (kein gleiches Objekt zweimal als `in out`-Parameter).
+12. **Zeit und Datum** werden aus der Wochennummer selbst berechnet (kein `Ada.Calendar` im Kern).
+13. **Compilerschalter:** `-gnat2012 -gnato -gnatwa -gnata` (Test) und Überlaufprüfung im Normalbau; ASCII-Quelltext (Namen ohne Umlaute).
+14. **Beweiswerkzeug** (`gnatprove`) ist **nicht erforderlich**; die Regeln sorgen nur dafür, dass es später ohne Umbau laufen kann.
 
-## 10. Dateien und Verzeichnisse (Ada)
+**Weiterhin:** alles in Ada, Bau mit `gprbuild`, **Speichern und Laden** vollständig, **„Sind Sie sicher?“ vor dem Löschen**, kompakte Ausgabe.
+
+**Befehle** (Hülle): `parameter`, `speichern <name>`, `laden <name>`, `lauf <seed>`, `ensemble <von> <bis> <basisseed>`, `auswahl`, `ergebnis speichern`/`laden`, `loeschen <ziel>` (**„Sind Sie sicher? (j/N)“**, Standard Nein), `hilfe`, `ende`. Vor Überschreiben und Löschen entsteht eine `.bak`-Kopie; Überschreiben fragt nach.
+
+## 11. Dateien und Verzeichnisse (Ada)
 
 ```
 sim/
-  SPEC.md                  diese Spezifikation
-  wiederaufbau.gpr         gprbuild-Projektdatei (Ada 2012, ASCII-Quelltext)
-  src/
-    wiederaufbau.adb       Hauptprogramm, Befehlsschleife
-    typen.ads              gemeinsame Typen (Tage, Anteile, Zaehler)
-    welt_fest.ads          festgelegte Fakten F01-F13 als Konstanten
-    parameter.ads/.adb     Parametertabelle P01-P39, Ziehung, Speichern/Laden (.par)
-    zufall.ads/.adb        Zufallsgenerator je Lauf (Ada.Numerics)
-    gassen.ads/.adb        Gassen-Agenten
-    fraktionen.ads/.adb    Fraktionen, Banden, Sonderakteure
-    ereignisse.ads/.adb    Zufalls- und Kalenderereignisse
-    tagesschritt.ads/.adb  die Tagesschleife (Abschnitt 6)
-    lauf.ads/.adb          ein Lauf (Anfangszustand, 3652 Tage)
-    ausgabe.ads/.adb       CSV, Protokoll, Konsole
-    statistik.ads/.adb     Sortieren, Median, Quartile (in Ada)
-    auswahl.ads/.adb       Normierung, Abstand, Buchlauf, Ausreisser
-    dialog.ads/.adb        Befehle, "Sind Sie sicher?", Sicherungen
-  par/                     gespeicherte Parametersaetze (standard.par)
-  ergebnis/                erzeugte Ausgaben (nicht im Git)
-  tests/                   kleine Ada-Testprogramme (Median, Abstand, Datum)
-  obj/                     Compilerausgaben (nicht im Git)
+  SPEC.md                    diese Spezifikation
+  wiederaufbau.gpr           gprbuild-Projektdatei (Ada 2012)
+  kern/                      SPARK-tauglich (Regeln aus Abschnitt 10)
+    typen.ads                Wertebereiche, Konstanten, Status
+    welt_fest.ads            feste Fakten F01-F17
+    parameter.ads/.adb       Parametertabelle P01-P49, Ziehung
+    zufall.ads/.adb          eigener Zufallsgenerator
+    person.ads/.adb          Person, Werte, Zustand
+    gruppen.ads/.adb         Haushalte, Gassen, Verbuende, Banden, Bundeswehr
+    fraktionen.ads/.adb      externe Fraktionen (Zahlen)
+    entscheidung.ads/.adb    Nutzen, Schwelle, Halsstarrigkeit (Abschnitt 7)
+    ereignisse.ads/.adb      Zufalls- und Kalenderereignisse, Strom der alten Ordnung
+    wochenschritt.ads/.adb   die Wochenschleife (Abschnitt 6)
+    lauf.ads/.adb            ein Lauf: Anfangszustand, 522 Wochen
+    statistik.ads/.adb       Sortieren, Median, Quartile
+    auswahl.ads/.adb         Normierung, Abstand, Buchlauf, Ausreisser
+  huelle/                    nicht SPARK
+    wiederaufbau.adb         Hauptprogramm, Befehlsschleife
+    ausgabe.ads/.adb         CSV, Protokoll, Konsole
+    dateien.ads/.adb         Speichern, Laden, Sicherung (.bak)
+    dialog.ads/.adb          Befehle, "Sind Sie sicher?"
+  par/                       gespeicherte Parametersaetze (standard.par)
+  ergebnis/                  erzeugte Ausgaben (nicht im Git)
+  tests/                     kleine Ada-Testprogramme (Zufall, Median, Abstand, Datum)
+  obj/                       Compilerausgaben (nicht im Git)
 ```
 
-- **Bauen:** `gprbuild -P sim/wiederaufbau.gpr`. Dazu werden GNAT und gprbuild benötigt; sie sind **auf der Box derzeit nicht installiert** (Prüfung und Installation vor dem ersten Code).
-- **Quelltext ASCII:** Namen ohne Umlaute (`ae`, `oe`, `ue`); Ausgabetexte in UTF-8.
-- **Keine Abhängigkeiten** außer der Ada-Standardbibliothek.
+- **Bauen:** `gprbuild -P sim/wiederaufbau.gpr`. GNAT und gprbuild sind **auf der Box derzeit nicht installiert**; Prüfung und Installation vor dem ersten Code.
+- **Keine Abhängigkeiten** außer der Ada-Standardbibliothek (nur in `huelle/`).
 
-## 11. Offene Fragen an die Autoren (von denen die Spezifikation abhängt)
+## 12. Offene Fragen an die Autoren (von denen die Spezifikation abhängt)
 
-1. **Erste Gasse (02.06):** Wer ruft die Nachbarn zusammen? Beginnt die Simulation mit schon gebildeten Gassen und Räten oder mit einem Zustand ohne Ordnung?
-2. **Wachen und Waffen (02.10):** Wer stellt die Wache, wie bewaffnet ist Landshut? Bestimmt Wachanteil und Gewaltrisiko.
-3. **Bundeswehr (offen):** Schutzmacht, Konkurrenz oder Teil der Ordnung (P31)? Wer führt sie?
-4. **Zwischenlager (offen):** Stellt die Bundeswehr oder stellen Landshuter Kräfte die Wache?
-5. **Gefangene der JVA (02.11)** und **Rechtsprechung (02.12):** Gibt es eine Todesstrafe oder nur Verbannung? Bestimmt Gewalt- und Ordnungsereignisse.
-6. **Grundversorgung oder Arbeitspflicht (02.14)** und **Flüchtlingsaufnahme (02.15):** bestimmen die Verteilung der Vorräte und den Zuzug.
-7. **Größte innere Gefahr (02.20):** Machthunger, Seuchen, Hunger oder Spaltung? Bestimmt die Gewichtung der Ereignisse.
-8. **Grenze der grünen Zone (01.21):** Liegt Landshut innerhalb des Schilds? Wirkt sich auf die Vorgeschichte (Überlebensanteil, P10) aus.
-9. **Namen:** Lokale Wirtschaftsverbünde (Name offen) und die deutschen Formen von „Miners“ und „Caretakers“. Sind die Wirtschaftsverbünde ein eigenes Agentenmodell oder dasselbe wie die Gassen?
-10. **Entscheidungen zu Fakten, die nur nach 1980 belegt sind** (siehe `quellenpruefung_1980.md`): Neustadt, Freising als Zuflucht, Raffinerie-Treffer, Landau gelb, Dauer „drei Wochen“, Grad der Entvölkerung. Sie sind in der Spezifikation Parameter mit hoher Wahrscheinlichkeit (P04–P09); die Autoren können sie fest setzen oder streichen.
-11. **Wirkung der Miners-Restmannschaft (P29):** Was genau passiert konkret in den Jahren bis 2036/37 (Forderungen, Gesandte, Gold, Zwang)? Davon hängen Ereignisse und die Wirkung auf die Ordnung ab.
-12. **Tonnen- und Verbrauchsannahmen (P38, P39, 0,55 kg je Tag):** mit echten Daten belegen; wer liefert oder prüft sie?
+1. **Anfangszustand der Gassen:** Seit der Katastrophe sind rund sechs Monate vergangen. Haben sich im Frühjahr 2030 schon Gassen gebildet (`Gassen_Anfangsanteil`, Vorschlag 0,3), oder beginnt die Ordnung erst jetzt mit besorgten Bürgern und Mobs? In `landshut_ordnung.md` bilden sich die ersten Gassen schon im Herbst 2029.
+2. **Zahl der Wachkräfte und Waffenkammer:** Der Inhalt der Polizei-Waffenkammer ist unbekannt (P22). Soll es dabei bleiben, oder gibt es Hinweise (z. B. eine Bürgerwehr, Jäger und Sportschützen mit eigenen Waffen)?
+3. **Bundeswehr:** Stärke (P23), wer sie führt, und wie ihre Kontrollpunkte mit den Gassenräten zusammenarbeiten (Befehlsweg, Zuständigkeit).
+4. **Zwischenlager:** Stellt die Bundeswehr oder stellen Landshuter Kräfte die Wache?
+5. **Vier Werte:** Sind Sicherheit/Überleben, Familie/Zugehörigkeit, Glaube und Selbstbestimmung/Eigennutz die richtigen vier? Soll ein Wert (z. B. Gerechtigkeit) dazukommen oder getauscht werden?
+6. **n/7-Regel:** Stimmt die Auslegung (Abstimmung an einem zufälligen Tag, Wirkung (7 − d)/7 in der Woche, Zählung nur für Arbeitshandlungen)? Oder soll der Abstimmungstag fest sein (z. B. Sonntag)?
+7. **Wirkung der alten Ordnung (P24, P25):** Was genau fordert die Restmannschaft konkret, von wem (Salzbund, ein Gesandter des Papstes), und womit droht oder lockt sie? Welche Forderungen sind für Landshut spürbar?
+8. **Mobs:** Sind sie Landshuter Bürger in Not oder Zugewanderte? Sollen sie eine Rolle als Gegner der Gassen spielen?
+9. **Anführer von Banden:** Entsteht ein Anführer von selbst (hoher Wert W4 und hohe Führungsneigung), oder sollen die Autoren Anführer als Figuren vorgeben?
+10. **Namen:** Lokale Wirtschaftsverbünde (Name offen) und deutsche Formen von „Miners“ und „Caretakers“. Sind die Wirtschaftsverbünde dasselbe wie Gassen oder eine eigene Gruppierung (hier: eigene Gruppierung)?
+11. **Fakten, die nur nach 1980 belegt sind** (siehe `quellenpruefung_1980.md`): Neustadt, Freising als Zuflucht, Raffinerie-Treffer, Landau gelb, „drei Wochen“, Entvölkerung. Hier Parameter mit hoher Wahrscheinlichkeit (P04–P09); die Autoren können sie fest setzen oder streichen.
+12. **Echte Daten:** Ackerfläche je Kopf (P48), Basisertrag (P49), Verbrauch 0,55 kg je Tag, Haushaltsgröße: mit amtlichen Daten belegen; wer prüft?
 13. **CSV-Format:** Semikolon und Dezimalpunkt (Vorschlag) oder Komma und Dezimalkomma für deutsche Tabellenprogramme?
-14. **Startdatum** 21.03.2030 und **Lauflänge** 3652 Tage: einverstanden?
-15. **Gewichte der Indikatoren** und **Ausreißer-Schwelle:** gleiche Gewichte (Vorschlag) oder soll einer (z. B. Ordnung) mehr zählen?
+14. **Startdatum** 21.03.2030 und **Lauflänge** 522 Wochen (bis 23.03.2040): einverstanden?
+15. **Bevölkerung:** Annahme 73.000 bei Start (aktuell 71.922 amtlich): einverstanden?
+16. **Gewichte der Indikatoren** und **Ausreißer-Schwelle:** gleiche Gewichte (Vorschlag) oder soll einer (z. B. Ordnung) mehr zählen?
 
-## 12. Meilensteine (Vorschlag)
+## 13. Meilensteine (Vorschlag)
 
-1. Parametertabelle, Ziehung, Speichern/Laden, Befehlsschleife mit „Sind Sie sicher?“, ohne Modell.
-2. Tagesschleife mit Nahrung und Bevölkerung einer Gasse, CSV-Ausgabe.
-3. Alle Gassen, Ordnungsindex, Fraktionen, Donauübergang, Ereignisse.
-4. Ensemble, Statistik, Abstand, Buchlauf, Ausreißer, Zusammenfassung.
-5. Feinabstimmung mit echten Daten und den Entscheidungen der Autoren.
+1. Parametertabelle, Ziehung, eigener Zufallsgenerator, Speichern/Laden, Befehlsschleife mit „Sind Sie sicher?“, ohne Modell.
+2. Person und Haushalt: Nahrung, Hunger, Gesundheit, Bevölkerung, Wochenausgabe.
+3. Gassen, Entscheidungen und Halsstarrigkeit, Ordnungsindex, Bundeswehr, Mobs.
+4. Externe Fraktionen, Donauübergang, Ereignisse, Strom der alten Ordnung, Flotte.
+5. Ensemble, Statistik, Abstand, Buchlauf, Ausreißer, Zusammenfassung; Messung der Laufzeit gegen die Schätzung.
+6. Feinabstimmung mit echten Daten und den Entscheidungen der Autoren.
 
 *Freigabe:* Erst wenn die Autoren diese Spezifikation freigeben (ggf. mit Änderungen), beginnt die Umsetzung.

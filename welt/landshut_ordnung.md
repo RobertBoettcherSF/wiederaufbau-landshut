@@ -5,10 +5,13 @@
 ## Festgelegt von den Autoren (10.12.2026)
 
 - **Landshut bleibt als einzige Stadt intakt.** Die Ordnung beginnt am 09.09.2029 mit dem Krieg und muss nach den drei finsteren Tagen (etwa Ende September 2029) ohne Regierung, Netz und Nachrichten von außen weitergehen.
-- **Bundeswehr in Burg Trausnitz.** Die Reste der Bundeswehr schlagen ihr Hauptquartier in Burg Trausnitz auf.
+- **Bundeswehr in Burg Trausnitz, als Schutzmacht.** Die Reste der Bundeswehr schlagen ihr Hauptquartier in Burg Trausnitz auf. Sie wollen eine **stabile Stadt als Heimatbasis** und errichten **Kontrollpunkte in der Stadt**, in Synergie mit der städtischen Ordnung (festgelegt von den Autoren, 10.12.2026).
 - **Bewachung des Zwischenlagers Isar.** Im Brennelemente-Zwischenlager Isar (früher BELLA) auf dem Kraftwerksgelände bei Essenbach/Niederaichbach stehen Castor-Behälter mit abgebrannten Brennelementen. Die Sicherheitskräfte Landshuts halten das Gelände unter Kontrolle, wenn nötig mit Waffengewalt. Seine Sicherung hat, wenn nötig, Vorrang für die lokalen Wirtschaftsverbünde.
 - **Lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)** sind die Grundeinheiten der Versorgung. Fraktionen von außen, etwa die Wasserkraftwerke im Süden, sollen nach Möglichkeit als solche Verbünde eingebunden werden. Wie sie sich zu den Gassen und Räten unten verhalten, ist offen.
 - **Gegenüber allen Fraktionen ist Landshut zunächst neutral.**
+- **Landshut liegt in der grünen Zone, im Schild** (01.21).
+- **Bewaffnung:** Landshut ist bewaffnet **mit dem, was in der Waffenkammer der Polizei liegt**. Die Landshuter Polizeidienststellen (Polizeiinspektion, Kriminal- und Verkehrspolizei) sitzen seit 1979 im ehemaligen Jesuitenkloster; das Präsidium Niederbayern sitzt in Straubing. Der Umfang der Bestände ist **unbekannt** und wird nicht erfunden; in der Simulation ist er ein Parameter mit unbekanntem Bereich.
+- **Der Anfang:** Zu Beginn gibt es **besorgte, womöglich hungrige Bürger** und **womöglich aggressive Mobs**. Wer als Erster die Nachbarn zusammenruft, ist nicht festgelegt; es sind Bürger mit Zugehörigkeitssinn (siehe „Der Anfang“ unten und [`../quellen/inspiration.md`](../quellen/inspiration.md)).
 - **Druck der alten Ordnung (2030 bis etwa 2036/37):** Die Restmannschaft der Miners versucht, die alte Ordnung mit Papst und Goldbergbau wiederherzustellen. Landshuts eigene Ordnung von unten steht in diesen Jahren unter Druck, auch über den päpstlich gestützten Salzbund. Erst mit der Ankunft der Caretaker-Flotte und der Meuterei der menschlichen Regierungen beginnt die lange, glückliche Zeit (siehe [`katastrophe.md`](katastrophe.md)).
 - **Beginn von Buch und Simulation:** vorerst Frühjahr 2030, zur ersten Aussaat.
 - **Störer:** Anfangs gibt es opportunistische Einzelpersonen und hungrige Mobs ohne klare Organisation. Im Lauf der Simulation können sich Banden mit Anführern herausbilden.
@@ -17,12 +20,22 @@
 ### Offene Fragen zu diesem Abschnitt
 
 - Wie heißen die lokalen Wirtschaftsverbünde im Buch?
-- Wer führt die Bundeswehr-Reste in der Trausnitz, und wie verhalten sie sich zu den gewählten Räten: Schutzmacht, Konkurrenz, Teil der Ordnung?
+- Wer führt die Bundeswehr-Reste in der Trausnitz, und wie arbeiten ihre Kontrollpunkte mit den Gassenräten zusammen (Befehlsweg, Zuständigkeit)?
 - Stellen die Bundeswehr-Reste die Wache am Zwischenlager, oder eigene Landshuter Kräfte?
 
 ## Ausgangslage
 
-Landshut hat vor der Katastrophe rund 75.000 Einwohner (ENTWURF zur Ausgestaltung). In den ersten Wochen kommen Flüchtlinge aus der Hallertau, aus Regensburg und von Freising herüber. Die alte Verwaltung zerfällt nicht an einem Tag, aber sie kann nichts mehr liefern: kein Strom, kein Treibstoff, keine Anweisungen von oben. Die neue Ordnung wächst deshalb **von unten**, Straße für Straße.
+Landshut hat vor der Katastrophe rund 72.000 bis 73.000 Einwohner (amtlich 71.922 am 31.12.2025, Bayerisches Landesamt für Statistik; Annahme für 2029: etwa 73.000). In den ersten Wochen kommen Flüchtlinge aus der Hallertau, aus Regensburg und von Freising herüber. Die alte Verwaltung zerfällt nicht an einem Tag, aber sie kann nichts mehr liefern: kein Strom, kein Treibstoff, keine Anweisungen von oben. Die neue Ordnung wächst deshalb **von unten**, Straße für Straße.
+
+## Der Anfang (ENTWURF)
+
+Nach den drei finsteren Tagen sind die Menschen in Landshut zunächst allein mit ihrer Sorge. Es gibt **besorgte, womöglich hungrige Bürger** und **womöglich aggressive Mobs**. Die Ordnung entsteht, wenn einzelne Bürger ihre Nachbarn überzeugen, sich zusammenzutun. Angelehnt an Ideen aus der Literatur (nur Ideen, siehe [`../quellen/inspiration.md`](../quellen/inspiration.md)), mit eigenen Worten:
+
+- **Nachbarn einzeln gewinnen:** Wenige Überzeugte ziehen von Haus zu Haus. Als Gasse zählen die Häuser einiger Straßenzüge, mit 50 bis 200 Erwachsenen. Zu klein darf sie anfangs sein und wächst später.
+- **Erste Zusammenkunft:** ein paar Stunden Beratung, danach eine **vorläufige Wahl** des Gassenrats mit dem Versprechen einer richtigen Wahl nach einigen Wochen.
+- **Erste Aufgaben des Gassenrats:** Menschen und Grenzen der Gasse erfassen; eine Person für Sicherheit bestimmen; die Vorräte erfassen und gemeinsam lagern; die Fähigkeiten aller aufschreiben; Flüchtlinge nach Bedarf und Können aufnehmen.
+- **Zweite Zusammenkunft** nach etwa zwei Tagen, in der der Rat seine Entscheidungen vorträgt.
+- **Wer nicht mitmacht**, wird umgangen. Mancher schließt sich später an, wenn er den Nutzen sieht. (Halsstarrigkeit ist menschlich; sie ist in der Simulation ein Parameter.)
 
 ## 1. Die Ebenen (ENTWURF)
 
@@ -66,10 +79,11 @@ Jede Ebene wählt ihren Rat aus ihren eigenen Leuten. Jeder Rat schickt **ein** 
 - **Ausguck auf St. Martin** (der höchste Backsteinturm der Welt) und auf **Burg Trausnitz**. Von dort sieht man Rauch, Kolonnen und Feuer weit ins Land.
 - **Burg Trausnitz** ist Hauptquartier der Bundeswehr-Reste (festgelegt). Ob sie auch als Lager für Vorräte und Medikamente dient, ist offen.
 - **Zwischenlager Isar**: ständige Wache, Vorrang bei Bedarf (festgelegt, siehe oben).
-- **Waffen** werden erfasst; Missbrauch, Drogen und Plünderei werden sofort geahndet.
+- **Waffen** stammen aus der Waffenkammer der Polizei (festgelegt); sie werden erfasst, Missbrauch, Drogen und Plünderei werden sofort geahndet.
+- **Kontrollpunkte der Bundeswehr** in der Stadt, in Abstimmung mit den Gassenräten (festgelegt).
 - **Flüchtlinge** sind Risiko und Rettung zugleich: Sie bringen Krankheit und Unruhe, aber auch Hände und Können.
 - **Gegenüber Bewaffneten von außen** (versprengte Soldaten, Banden) wird zuerst verhandelt. Die Stärke der Stadt liegt in der Zahl und im Zusammenhalt, nicht in Waffen.
-- **Die alte Polizei** und die Bundeswehr-Reste in der Trausnitz: wie sie eingebunden werden, ist offen.
+- **Die alte Polizei:** wie sie eingebunden wird, ist offen. Die Bundeswehr-Reste sind Schutzmacht (festgelegt).
 
 ## 4. Rechtsprechung (ENTWURF)
 

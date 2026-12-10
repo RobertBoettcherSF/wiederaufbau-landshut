@@ -50,7 +50,7 @@ Wer ist in den ersten Tagen der Erste, der die Nachbarn zusammenruft? (Hier kön
 
 **Antwort:**
 
-
+*→ beantwortet im Chat (10.12.2026): besorgte Bürger und womöglich aggressive Mobs, siehe `welt/landshut_ordnung.md`, Abschnitt „Der Anfang“.*
 
 ## 02.07
 
@@ -82,7 +82,7 @@ Sicherheit: Wer stellt die Wache, und wie bewaffnet ist Landshut? Gibt es eine A
 
 **Antwort:**
 
-
+*→ beantwortet im Chat (10.12.2026): bewaffnet mit der Waffenkammer der Polizei; Bundeswehr als Schutzmacht, siehe `welt/landshut_ordnung.md`.*
 
 ## 02.11 ★
 

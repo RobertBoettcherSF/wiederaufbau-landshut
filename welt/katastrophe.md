@@ -41,14 +41,16 @@ Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ 
 - Sie führen die **Schläge aus der Umlaufbahn** auf die Erdoberfläche. (Wie diese Schläge aussehen, ist offen.)
 - Als die Ereignisse den Auslösepunkt überschreiten (Dritter Weltkrieg, drei finstere Tage), **rufen sie ihre Heimatflotte**. Sie braucht rund **sieben Jahre** bis zur Erde.
 
-**Die Jahre danach**
-- **Frühjahr 2030 bis etwa 2036/37:** Die Restmannschaft der Miners versucht, die **alte Ordnung** wiederherzustellen: den Papst, den Goldbergbau. Dazu passt der **Salzbund**, der vom Papst gestützt wird (siehe [`karte_nachbarn.md`](karte_nachbarn.md)).
-- **Ankunft der Caretaker-Flotte (um 2036/37):** Die menschlichen Regierungen erkennen, dass die Miners sie aus der Umlaufbahn nicht mehr stützen können, und **meutern**.
-- **Erst dann beginnt die lange, glückliche Zeit.**
 - **Die Finsternis verhindert den großen Atomkrieg.** Ein umfassender nuklearer Schlagabtausch und ein nuklearer Winter bleiben aus.
 - **Wer während der Finsternis keinen Schutz hatte, hat sie nicht überlebt**, überall.
 - **Das neue Licht.** Nach den drei finsteren Tagen ist das Sonnenlicht anders. Die Sonne ist hell, aber so mild, dass man direkt hineinschauen kann. Ihr Licht hat einen **grün-goldenen Stich** und fühlt sich anders an, auch in der Wärme; alles Grün wirkt grüner. Der Stich liegt nicht in den Wolken, sondern **im Licht selbst**: Er fällt auf jede beschienene Fläche (die weißen Mauern der Trausnitz, den Backstein von St. Martin, Dächer, das Glitzern der Isar, Gesichter); Schatten wirken leicht violett. Erklärung in der Welt: feiner Staub des dunklen Planeten hängt hoch in der Atmosphäre und filtert das Licht, wie nach dem Krakatau-Ausbruch 1883, als weltweit monatelang grüne und blaue Sonnen gesehen wurden. In Landshut wird darüber gestritten, ob das Licht ein Zeichen oder eine Wunde ist.
   *Entscheidung der Autoren (Quelle nach 1980):* Zeitzeugin Frau „G.“, die Irlmaier kannte, im Gespräch mit Stephan Berndt (2012), gesammelt im Wiki von schauungen.de, Abschnitt „Zeitzeugin Frau G. nach Stephan Berndt“. Ausführung siehe „Das Spektrum der Sonne“ weiter unten.
+
+### Die Jahre danach
+
+- **Frühjahr 2030 bis etwa 2036/37:** Die Restmannschaft der Miners versucht, die **alte Ordnung** wiederherzustellen. Sie tut dreierlei: Sie versucht, die **päpstliche Ordnung** neu zu errichten; sie **beruhigt etablierte Führungspersonen**, damit diese mitziehen; und sie versucht, die **überlebende Bevölkerung wieder zu Steuern, Bürokratie** und Ähnlichem zu bringen (festgelegt von den Autoren, 10.12.2026). Dazu passt der **Salzbund**, der vom Papst gestützt wird (siehe [`karte_nachbarn.md`](karte_nachbarn.md)). Die Goldförderung gehört zur alten Ordnung.
+- **Ankunft der Caretaker-Flotte (um 2036/37):** Die menschlichen Regierungen erkennen, dass die Miners sie aus der Umlaufbahn nicht mehr stützen können, und **meutern**.
+- **Erst dann beginnt die lange, glückliche Zeit.**
 
 ### Das Spektrum der Sonne
 
@@ -109,6 +111,7 @@ Der gelbe Strich ist **YD (gelber Staub)**. Was der Stoff chemisch ist, wird nic
 - **Keine Atomwaffe explodiert in der grünen Zone.** Wie der Schild aussieht oder sich anfühlt, ist nicht bekannt.
 - **Marias Schutzschild** hat seinen Ursprung in der **Gnadenkapelle in Altötting** und reicht über die grüne Zone.
 - **Der Schild wird nur bis zum Ende der drei finsteren Tage gebraucht** und vergeht danach. In den Jahren der alten Ordnung, von 2030 bis etwa 2036/37, hat die grüne Zone **keinen besonderen Schutz** mehr. Der Blick richtet sich dann auf den ganzen Planeten und auf die Überlebenden.
+- **Landshut liegt innerhalb der grünen Zone und damit im Schild.** (festgelegt von den Autoren, 10.12.2026; Antwort auf 01.21)
 - **Altötting** ist nach der Katastrophe eine eigene Fraktion, zu Landshut zunächst neutral, und bleibt Wallfahrtsort, weil die Menschen wieder an Gott glauben (siehe [`karte_nachbarn.md`](karte_nachbarn.md)).
 
 #### Dokumentierte Ausnahmen
@@ -178,5 +181,5 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 - **Lokale Wirtschaftsverbünde:** Für die lokalen Wirtschaftseinheiten steht vorerst der Arbeitsbegriff „lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)“. Wie sollen sie im Buch heißen? (Beachs Begriffe werden nicht übernommen.)
 - **EMP:** Gab es einen elektromagnetischen Puls durch die Atomschläge oder durch den Planeten, und wie viel Elektronik funktioniert danach noch?
 - **Die Schläge der Caretakers:** Wo haben sie zugeschlagen, wie sehen die Schläge aus, und weiß man in Landshut davon?
-- **Grenze der grünen Zone (01.21):** Wo genau verläuft sie, und liegt **Landshut** innerhalb des Schilds oder außerhalb? (Im Bericht der Landshuter Zeitung vom 12. April 1950 rät Irlmaier einer Person, sie könne „schon in Landshut bleiben“, wenn sie drei Tage Fenster und Türen geschlossen hält.)
+- **Genaue Grenze der grünen Zone:** Landshut liegt innerhalb (01.21 beantwortet). Wo der Rand im Norden, Osten und Süden verläuft, ist offen (siehe Hinweis bei den dokumentierten Ausnahmen).
 - **Gelber Staub (YD):** Wie breit ist der Streifen, und welche Städte und Orte liegen an ihm? Wo „geht er an“ (die Überlieferung nennt eine Stadt, deren Namen Irlmaier nicht sagen durfte)?

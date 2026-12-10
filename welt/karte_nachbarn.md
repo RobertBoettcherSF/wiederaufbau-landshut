@@ -5,7 +5,8 @@
 ## Festgelegt von den Autoren (10.12.2026)
 
 - **Alle Fraktionen stehen zu Landshut zunächst neutral** (Ausgangszustand). Wie sich das Verhältnis entwickelt, entscheidet die Handlung bzw. die Simulation.
-- **Landshut** ist die einzige Stadt, die intakt stehen bleibt.
+- **Landshut** ist die einzige Stadt, die intakt stehen bleibt. **Landshut liegt innerhalb der grünen Zone, im Schild** (01.21, festgelegt von den Autoren, 10.12.2026).
+- **Die Bundeswehr in Burg Trausnitz ist Schutzmacht** der Stadt. Sie will in Landshut eine stabile Heimatbasis und errichtet Kontrollpunkte in der Stadt, in Synergie mit der städtischen Ordnung (siehe [`landshut_ordnung.md`](landshut_ordnung.md)).
 - **Norden, Regensburg:** Nördlich der Donau sitzen vermutlich die Russen. Südlich der Donau sitzt die Fraktion, die nördlich von Landshut liegt. Alle Donaubrücken bis Regensburg sind gesprengt (auch die Steinerne Brücke); die Donau ist die Trennlinie, Übergänge nur per Ponton oder Fähre.
 - **Nordwesten, tote Zone Ingolstadt–Abensberg:** Ingolstadt wurde von einer Atomwaffe getroffen, dazu die Raffinerien vom Marschflugkörper. Eine Reise dorthin lohnt anfangs die Gefahr nicht.
 - **Nordosten, Bayerischer Wald:** von Atomwaffen getroffen.
@@ -77,7 +78,7 @@ flowchart TB
 
 ## Landshut selbst
 
-Landshut liegt im **Windschatten**: nah an der Katastrophe, aber selbst nicht getroffen. Die Stadt hat, was andere nicht mehr haben: intakte Häuser, die Isar mit ihren Armen und Wehren, ein Klinikum, die Hochschule, Ackerland ringsum und eine Burg auf dem Hügel, in der jetzt die Reste der Bundeswehr sitzen. Wie sich die Stadt ordnet, steht in [`landshut_ordnung.md`](landshut_ordnung.md).
+Landshut liegt im **Windschatten** und **im Schild der grünen Zone**: nah an der Katastrophe, aber selbst nicht getroffen. Die Stadt hat, was andere nicht mehr haben: intakte Häuser, die Isar mit ihren Armen und Wehren, ein Klinikum, die Hochschule, Ackerland ringsum und eine Burg auf dem Hügel, in der jetzt die Reste der Bundeswehr sitzen. Wie sich die Stadt ordnet, steht in [`landshut_ordnung.md`](landshut_ordnung.md).
 
 ## Norden: Regensburg (ENTWURF zur Ausgestaltung)
 
