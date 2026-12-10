@@ -3,6 +3,8 @@
 > **ENTWURF.** Spezifikation zur Freigabe durch die Autoren. **Noch kein Code.** Alle Wertebereiche, Wahrscheinlichkeiten und Standardwerte sind **Vorschläge** und nicht festgelegt, solange die Autoren sie nicht bestätigen. Grundlage sind [`../welt/katastrophe.md`](../welt/katastrophe.md), [`../welt/karte_nachbarn.md`](../welt/karte_nachbarn.md), [`../welt/landshut_ordnung.md`](../welt/landshut_ordnung.md) und [`../quellen/quellenpruefung_1980.md`](../quellen/quellenpruefung_1980.md).
 >
 > **Fassung 2** (Dezember 2026): Die kleinste Einheit ist jetzt der **einzelne Mensch**, die Zeitschritte sind **Wochen**, und der Quelltext wird **SPARK-tauglich** geschrieben.
+>
+> **Fassung 3** (10.12.2026): Abschnitt 10 und 11 enthalten jetzt die Empfehlungen zum Ada/SPARK-Aufbau (Projektdateien, Zahlen, Zufall, Speicher, Entscheidungsschleife, Prüfsummen, Tests). Zahlen und Obergrenzen in den Abschnitten 4, 8 und 9 sind daran angepasst.
 
 ## 1. Ziel
 
@@ -10,7 +12,7 @@ Die Simulation spielt durch, wie die „lange, glückliche Zeit“ in Landshut a
 
 ## 2. Programmierregeln der Autoren
 
-- **Nur reines Ada** (Ada 2012, GNAT). Kein Python und keine anderen Werkzeuge, auch **nicht für Auswertung und Median-Auswahl**.
+- **Nur reines Ada** (Ada 2022, GNAT; im Kern die SPARK-Teilmenge). Kein Python und keine anderen Werkzeuge, auch **nicht für Auswertung und Median-Auswahl**.
 - **Einfachheit zuerst:** das einfachste Design, das funktioniert.
 - **Vollständige Standardfunktionen:** Wo es *speichern* gibt, gibt es *laden*. **Löschen fragt immer „Sind Sie sicher?“.**
 - **Kompakte Konsolenausgabe und kompakte Protokolle.**
@@ -70,7 +72,7 @@ Jede Person hat **Gewichte** über die vier Werte (vier Zahlen, Summe 1000, pro 
 - **Haushalt** (Index), **Gasse** (Index oder keine), **Verbund** (Index oder keiner), **Gruppe** (keine, Mob, Bande, Bundeswehr),
 - **Neigungen** zum Start: Initiator (ruft Nachbarn zusammen), aggressiv (Mob).
 
-Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 − Verlustanteil, P10) + Flüchtlinge (P11)**, höchstens **150.000** (feste Obergrenze der Tabelle).
+Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 − Verlustanteil, P10) + Flüchtlinge (P11)**, höchstens **`Max_Persons` = 80.000** (feste Obergrenze der Tabelle, Abschnitt 10). Wer darüber hinaus käme (Flüchtlinge, Zuzug, Geburten), wird **nicht aufgenommen** und in der Spalte `abgewiesen` gezählt; die Stadt ist dann „voll“. Ob 80.000 reichen, ist eine offene Frage (Abschnitt 12).
 
 ### 4.3 Gruppierungen
 
@@ -83,15 +85,15 @@ Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 −
 
 ### 4.4 Rechenaufwand (Schätzung)
 
-- **Personen im Mittel:** ca. 75.000–110.000 (je nach Verlusten und Flüchtlingen), im Höchstfall 150.000.
-- **Person-Wochen je Lauf:** ca. 100.000 × 522 ≈ 5 · 10⁷. **Für 300 Läufe: ≈ 1,6 · 10¹⁰ Person-Wochen.**
-- **Aufwand je Person-Woche:** Zustandsaktualisierung, ein Gesundheits- und Hungerwürfel und bei Bedarf eine Entscheidung (Vergleich von vier Gewichten mit einer Optionstabelle): grob **0,3 bis 1 Mikrosekunde** in kompiliertem Ada, bei vielen Entscheidungen bis 2 Mikrosekunden (Schätzung, kein Messwert).
-- **Gesamt auf einem Kern:** ca. 1,6 · 10¹⁰ × (0,3 … 2 µs) ≈ **1,3 bis 9 Stunden**.
-- **Auf einem Ryzen 7 5700U (8 Kerne, ca. 15 GB RAM):** Läufe sind voneinander unabhängig. Mit **acht Prozessen** (je ein Bereich von Laufnummern) und einem realistischen Beschleunigungsfaktor von etwa 5 bis 6 (Wärmegrenzen des Laptops) dauert das **etwa 15 Minuten bis 1,8 Stunden**. **Machbar.**
-- **Speicher:** eine Person braucht etwa 40–50 Byte; 150.000 Personen sind rund 7 MB. Acht Prozesse brauchen zusammen unter 100 MB. Weit unter dem Arbeitsspeicher.
-- **Kein Wechselwirkungsproblem:** Jede Person sieht nur Gruppenwerte (Gasse, Verbund, Gesamtlage), nicht jede andere Person. Der Aufwand wächst deshalb linear in der Personenzahl, nicht quadratisch.
+- **Personen im Mittel:** ca. 70.000–80.000 (je nach Verlusten und Flüchtlingen), höchstens 80.000.
+- **Person-Wochen je Lauf:** ca. 77.000 × 522 ≈ 4 · 10⁷. **Für 300 Läufe: ≈ 1,2 · 10¹⁰ Person-Wochen.**
+- **Aufwand je Person-Woche:** zwei Phasen (Entscheiden, Anwenden; Abschnitt 10.5), ein paar gezählte Zufallsziehungen und bei Bedarf eine Entscheidung über vier Gewichte, alles in Ganzzahlen: grob **0,3 bis 2 Mikrosekunden** in kompiliertem Ada mit eingeschalteten Prüfungen (Schätzung, kein Messwert).
+- **Gesamt auf einem Kern:** ca. 1,2 · 10¹⁰ × (0,3 … 2 µs) ≈ **1 bis 7 Stunden**.
+- **Auf einem Ryzen 7 5700U (8 Kerne, 16 Threads, ca. 15 GB RAM):** Jeder Lauf ist ein **eigener Prozess**. Mit **höchstens etwa 14 Prozessen gleichzeitig** (z. B. `xargs -P 14`) und einem realistischen Beschleunigungsfaktor von etwa 6 bis 7 (acht echte Kerne, etwas Gewinn durch die zweiten Threads, Wärmegrenzen des Laptops) dauert das **etwa 10 Minuten bis 1,2 Stunden**. **Machbar.**
+- **Speicher:** eine Person braucht rund **32 Byte** (kleine Felder mit Wertebereich); 73.000 Personen sind etwa **2,3 MB**, die volle Tabelle (80.000) etwa 2,6 MB. Mit doppelter Pufferung (alt/neu, Abschnitt 10.5) und den Tabellen für Haushalte und Gassen bleibt ein Prozess unter etwa 10 MB; 14 Prozesse brauchen zusammen unter 150 MB. Weit unter dem Arbeitsspeicher.
+- **Kein Wechselwirkungsproblem:** Jede Person sieht nur Gruppenwerte der Vorwoche (Gasse, Verbund, Gesamtlage), nicht jede andere Person. Der Aufwand wächst deshalb linear in der Personenzahl, nicht quadratisch.
 - **Falls es doch zu langsam ist:** *Minimale Lösung:* weniger Läufe für Entwicklung und Tests (z. B. 50), die vollen 300 nur für die Endfassung; wenn das nicht reicht, 150 Läufe.
-- **Parallelität ohne Tasking:** Der Befehl `ensemble` nimmt einen Laufbereich (`von`, `bis`). Acht Programmstarts rechnen acht Bereiche, `auswahl` führt die Ergebnisse zusammen. So bleibt der Kern frei von Tasks (Abschnitt 10).
+- **Parallelität ohne Tasking:** Ein Programmstart rechnet genau **einen Lauf** und schreibt nur seine eigenen Dateien. Die Hülle führt die Ergebnisse danach mit `auswahl` zusammen. So bleibt der Kern frei von Tasks (Abschnitt 10).
 
 ## 5. Parameter
 
@@ -204,7 +206,7 @@ Ein Schritt ist **eine Woche** (7 Tage, Tag 1 bis 7); **Woche 0** beginnt am 21.
 3. **Arbeit:** Arbeitsfähige Personen werden nach Fertigkeit auf Feld, Wache, Handwerk, Pflege und Küche verteilt (Wirkung nach 6.1).
 4. **Nahrung:** Erntewochen sind etwa Woche 17 bis 30 des Jahres (Mitte Juli bis Mitte Oktober): Ernte = Fläche × Basisertrag × Ertragsfaktor × Arbeitsfaktor; dazu ein kleiner Gartenertrag. **Verbrauch:** ca. 0,55 kg Getreideäquivalent je Person und Tag (Annahme, mit echten Daten zu belegen), also 7-mal pro Woche. Defizit erhöht den Hunger der Haushalte.
 5. **Gesundheit:** Hunger und Gesundheit verändern sich; Sterbe- und Krankheitswahrscheinlichkeiten je Woche; Seuchen nach `Seuchen_Rate`; Geburten.
-6. **Entscheidungen der Personen:** Beitritt zu Gasse oder Verbund, Befolgen von Forderungen, Mob oder Bande (Abschnitt 7).
+6. **Entscheidungen der Personen** (zwei Phasen: `Decide` liest die Vorwoche, `Apply` schreibt den neuen Puffer; Abschnitt 10.5): Beitritt zu Gasse oder Verbund, Befolgen von Forderungen, Mob oder Bande (Abschnitt 7).
 7. **Ordnung und Wahlen:** Wahlen einmal im Jahr (ein Drittel der Räte, wie in `landshut_ordnung.md`); der **Ordnungsindex** (0–1) steigt mit Versorgung und Zusammenhalt und fällt bei Hunger, Seuchen, Banden und Druck der alten Ordnung. **Kontrollpunkte der Bundeswehr** senken Gewalt und Mobwirkung (Stärke nach `Bundeswehr_Staerke`).
 8. **Externe Fraktionen und Donau:** Handel (Salz, Korn, Saatgut, Strom), Spannung, Kontakt ja/nein. Handel mit dem Norden läuft nur über Ponton oder Fähre (Fahrten pro Woche = 7 × `Uebergang_Kapazitaet`); ein Teil wird geschmuggelt und erhöht die Spannung.
 9. **Ereignisse:** Seuchenausbruch, Flüchtlingswelle, Übergang gestört, Zwischenlager-Zwischenfall, Gesandte des Salzbunds, der **Ereignisstrom der alten Ordnung** (6.4), **Ankunft der Caretaker-Flotte** und **Meuterei** (F07, nach P39 und P40).
@@ -239,9 +241,9 @@ Die Entscheidung wird nur geprüft, wenn eine Option der Person tatsächlich ang
 
 ## 8. Ensemble und Auswahl des Buchlaufs
 
-**Läufe:** Vorschlag **300 Läufe**, jeder mit eigenem Seed (`Basis-Seed + Laufnummer`). *Kurze Begründung:* Bei 300 Läufen liegt der Fehler der geschätzten Mitte nach der Faustregel bei etwa 7 % der Streuung, die Randbereiche (5 % ≈ 15 Läufe) sind noch mit Beispielen belegt, und der Rechenaufwand ist mit acht Prozessen tragbar (Abschnitt 4.4).
+**Läufe:** Vorschlag **300 Läufe**, jeder mit eigenem Seed: `SplitMix64(Basis-Seed, Laufnummer)` (Abschnitt 10.3). *Kurze Begründung:* Bei 300 Läufen liegt der Fehler der geschätzten Mitte nach der Faustregel bei etwa 7 % der Streuung, die Randbereiche (5 % ≈ 15 Läufe) sind noch mit Beispielen belegt, und der Rechenaufwand ist mit bis zu 14 parallelen Prozessen tragbar (Abschnitt 4.4).
 
-**Reproduzierbarkeit:** Der Zufallsgenerator ist **selbst geschrieben** (Abschnitt 10). Gleicher Basis-Seed ergibt auf jedem Rechner und mit jedem Compiler dieselben Läufe.
+**Reproduzierbarkeit:** Der Zufallsgenerator ist **selbst geschrieben**, der Kern rechnet nur mit Ganzzahlen (Abschnitt 10). Gleicher Basis-Seed ergibt auf jedem Rechner, mit `-O0` wie mit `-O2` und mit jeder GNAT-Fassung dieselben Läufe. Geprüft wird das über die **Prüfsumme des Zustands** an jeder Stichwoche (Abschnitt 10.6).
 
 **Schlüsselindikatoren** (vier):
 
@@ -262,7 +264,7 @@ Die Entscheidung wird nur geprüft, wenn eine Option der Person tatsächlich ang
 
 **Ausreißer:** Läufe mit Abstand über Q3 + 1,5 · Q der Abstände werden als **Ausreißer** markiert. Zusätzlich markiert ein Lauf, in dem eine Bedingung eintritt, die bei weniger als 5 % der Läufe vorkommt (z. B. Bevölkerung unter der Hälfte des Medians, Zwischenlager-Zwischenfall, Landshut verliert die Ordnung ganz). Sie sind **Material für Nebenstränge**.
 
-**Alle Berechnungen (Sortieren, Median, Quartile, Abstand) in Ada**, mit einem eigenen kleinen Sortierverfahren auf einem Feld fester Größe (keine Containerbibliotheken im Kern).
+**Alle Berechnungen (Sortieren, Median, Quartile, Abstand) in Ada.** Sie liegen in der **Hülle**, nicht im Kern: Sie lesen die fertigen Dateien aller Läufe und gehören nicht zum Wochenschritt. Die Hülle darf dafür Gleitkomma und `Ada.Containers` verwenden.
 
 ## 9. Ausgabedateien
 
@@ -278,6 +280,7 @@ Alle Dateien liegen im Ordner `sim/ergebnis/` (vom Programm angelegt, nicht im G
 | `kinder`, `erwachsene`, `alte` | nach Altersklasse |
 | `geburten`, `tote_hunger`, `tote_seuche`, `tote_gewalt` | Wochenwerte |
 | `zuzug` | aufgenommene Flüchtlinge und Zugezogene |
+| `abgewiesen` | nicht aufgenommene Personen, weil die Tabelle voll ist (`Max_Persons`) |
 | `ernte_t` | Ernte der Woche in Tonnen Getreideäquivalent |
 | `vorrat_t` | Gesamtvorrat in Tonnen |
 | `vorrat_tage` | Vorrat in Tagen Verbrauch (I2) |
@@ -298,76 +301,158 @@ Alle Dateien liegen im Ordner `sim/ergebnis/` (vom Programm angelegt, nicht im G
 | `flotte` | 0 = fern, 1 = eingetroffen, 2 = Meuterei erfolgt |
 | `ereignis` | Kurzcode des Ereignisses der Woche (leer, wenn keins) |
 
-**Protokoll (kompakt):** `lauf_NNN.log`, eine Zeile pro Ereignis: `Woche;Code;Wert`.
+**Protokoll (kompakt):** `lauf_NNN.log`, eine Zeile pro Ereignis: `Woche;Code;Wert`. An jeder Stichwoche (alle 26 Wochen) zusätzlich eine Zeile `Woche;HASH;<FNV-1a-Prüfsumme des Zustands, hexadezimal>` (Abschnitt 10.6).
+
+Jeder Lauf schreibt **nur seine eigenen Dateien** (`lauf_NNN.*`). Die folgenden Dateien schreibt allein der Befehl `auswahl` der Hülle.
 
 **Ensemble-Zusammenfassung:**
 - `ensemble.csv`: **eine Zeile pro Lauf**: `lauf;seed;P01…P49;I1_ende;I2_ende;I3_ende;I4_ende;abstand;ausreisser;grund`.
 - `zusammenfassung.txt`: **Median, Q1, Q3, Min und Max** der vier Indikatoren je Stichwoche, der **Buchlauf** (Laufnummer, Seed, Abstand), die **Liste der Ausreißer** mit Grund, die Parameterwerte des Buchlaufs.
 - `buchlauf.csv`: Kopie der Wochenwerte des Buchlaufs.
 
-**Konsolenausgabe:** knapp. Ein Einzellauf: **eine Zeile pro simuliertem Jahr**, z. B. `L017 J3 bev=47210 vorr=58d ord=0.71 kont=5`. Ensemble: eine Fortschrittszeile alle 50 Läufe, am Ende höchstens zehn Zeilen. Mit `-v` mehr, mit `-q` nur die letzte Zeile.
+**Konsolenausgabe:** knapp. Ein Einzellauf: **eine Zeile pro simuliertem Jahr**, z. B. `L017 J3 bev=47210 vorr=58d ord=0.71 kont=5`. Ensemble (Startskript mit `xargs -P 14`): jeder Lauf meldet nur seine Schlusszeile; `auswahl` gibt höchstens zehn Zeilen aus. Mit `-v` mehr, mit `-q` nur die letzte Zeile.
 
 ## 10. Programmierregeln für SPARK-Tauglichkeit
 
-Ziel: **Heute reines Ada, später SPARK ohne Umbau.** Der Quelltext wird so geschrieben, dass `pragma SPARK_Mode (On)` für den Kern später nur hinzugefügt werden muss.
+Ziel: **Heute reines Ada, später SPARK ohne Umbau.** Der Kern ist von Anfang an SPARK-Quelltext (`pragma SPARK_Mode (On)`) und wird von Anfang an mit der Flussanalyse geprüft; die Beweise der Inhalte (Vor- und Nachbedingungen, Invarianten) kommen später.
+
+*Empfehlungen von Carbon & Code (Studio-Bot), 10.12.2026, eingearbeitet in die Regeln 10.1 bis 10.8.*
 
 **Aufteilung:**
-- **`kern/`** (SPARK-tauglich): Typen, feste Fakten, Parameter, Zufallsgenerator, Person, Gruppen, Wochenschritt, Statistik, Auswahl. **Keine Ein- und Ausgabe, keine Dateien.**
-- **`huelle/`** (nicht SPARK): Dateien, Konsole, Dialog, Befehle, Fehlerbehandlung der Ein- und Ausgabe (hier dürfen Ausnahmen für Dateifehler vorkommen).
+- **Kern** (SPARK): Typen, feste Fakten, Parameter, Zufallsgenerator, Personen- und Gruppentabellen, Entscheidung, Wochenschritt, Prüfsumme. **Keine Ein- und Ausgabe, keine Dateien, keine Statistik über Läufe.**
+- **Hülle** (reines Ada, nicht SPARK): Hauptprogramm, Befehle, Dialog, Dateien, CSV, Konsole, Speichern und Laden, Statistik und Auswahl des Buchlaufs. Nur hier dürfen Ausnahmen vorkommen, und nur für Ein- und Ausgabefehler.
 
-**Regeln für `kern/`:**
-1. **Keine Zugriffstypen und keine Zeiger** (`access`, `new`, `'Access`, `Unchecked_*`): keine dynamische Speicherverwaltung.
-2. **Keine Ausnahmen zur Ablaufsteuerung:** kein `raise`, keine `exception`-Blöcke. Fehler werden über **Statuswerte** gemeldet (Aufzählungstyp `Status` mit `Ok` und den Fehlerfällen).
-3. **Kein Tasking im Kern** und keine geschützten Objekte. Parallelität läuft über mehrere Programmstarts (Abschnitt 4.4).
-4. **Begrenzte, statisch dimensionierte Datenstrukturen:** Felder mit festen Obergrenzen als Konstanten (`Max_Personen = 150_000`, `Max_Gassen`, `Max_Haushalte`, `Max_Verbuende`, `Max_Banden`). Keine unbegrenzten Zeichenketten, keine `Ada.Containers` im Kern.
-5. **Funktionen ohne Nebenwirkungen:** Funktionen lesen nur ihre Parameter (keine globalen Variablen, kein `out`/`in out` bei Funktionen). Zustandsänderungen nur in **Prozeduren**. **Kein Paketzustand** im Kern: aller Zustand liegt in Datensätzen, die als Parameter übergeben werden (später `Global => null`).
-6. **Explizite Wertebereiche für alle Zahlentypen:** eigene Typen mit `range` (z. B. `type Anteil is range 0 .. 1000;`, `type Gesundheit is range 0 .. 100;`), Teiltypen für Indizes. **Ganzzahlen und skalierte Ganzzahlen statt Gleitkomma** im Kern (Gewichte, Wahrscheinlichkeiten in Tausendstel). Das macht Läufe auf jedem Rechner **bitgenau gleich** und Beweise einfacher. Die Exponentialfunktion kommt aus einer Tabelle.
-7. **Eigener, deterministischer Zufallsgenerator:** ein einfaches Verfahren mit **modularem Ganzzahltyp** (z. B. eine 64-Bit-Xorshift- oder SplitMix-Variante). Der Zustand ist ein Datensatz, der als Parameter übergeben wird; Ziehung als **Prozedur**. Kein `Ada.Numerics.Float_Random`. Jeder Lauf bekommt aus Basis-Seed und Laufnummer einen eigenen Anfangszustand.
-8. **Vor- und Nachbedingungen:** als **Ada-2012-Aspekte** (`Pre`, `Post`) geschrieben, in Testläufen mit `-gnata` aktiv, im Normalbau aus. Schleifeninvarianten und Varianten zunächst als **Kommentare** direkt an der Schleife. Hilfsprüfungen als **reine Ausdrucksfunktionen** (`function ... is (...)`), damit sie später zu `Ghost`-Funktionen werden können; keine Ghost-Konstrukte jetzt.
-9. **Schleifen:** nur `for`-Schleifen über feste Bereiche; keine datenabhängig unbegrenzten `while`-Schleifen; **keine Rekursion**, kein `goto`.
-10. **Kein objektorientierter Teil im Kern:** keine getaggten Typen, keine dynamische Bindung, keine Generics im Kern (Sortieren und Statistik werden direkt geschrieben).
-11. **Alles initialisiert:** jede Variable bei der Deklaration; keine überlappenden Teilfelder; kein Aliasing (kein gleiches Objekt zweimal als `in out`-Parameter).
-12. **Zeit und Datum** werden aus der Wochennummer selbst berechnet (kein `Ada.Calendar` im Kern).
-13. **Compilerschalter:** `-gnat2012 -gnato -gnatwa -gnata` (Test) und Überlaufprüfung im Normalbau; ASCII-Quelltext (Namen ohne Umlaute).
-14. **Beweiswerkzeug** (`gnatprove`) ist **nicht erforderlich**; die Regeln sorgen nur dafür, dass es später ohne Umbau laufen kann.
+### 10.1 Aufbau und Bau
+
+- **`kern.gpr`** ist ein **Bibliotheksprojekt**. **Jede** Spezifikation und **jeder** Rumpf im Kern beginnt mit `pragma SPARK_Mode (On);`.
+- **`app.gpr`** ist die Hülle und bindet den Kern ein (`with "kern.gpr";`).
+- **`tests/`** hat eine **eigene Projektdatei** (`tests.gpr`) mit **einfachen Ada-Testprogrammen** (je ein Hauptprogramm, Ergebnis als Rückgabewert und eine Zeile Ausgabe). **Kein AUnit.**
+- **Schalter für Entwicklung und Tests:** `-gnat2022 -gnatwa -gnatwe -gnatVa -gnata` (alle Warnungen, Warnungen sind Fehler, Gültigkeitsprüfungen, Zusicherungen aktiv).
+- **Schalter für den Normalbau:** dieselben Prüfungen bleiben **eingeschaltet**; es kommt nur `-O2` dazu. Kein `-gnatp`.
+- **`kern/gnat.adc`** legt Beschränkungen fest, die der Compiler erzwingt:
+  ```ada
+  pragma Restrictions (No_Allocators);
+  pragma Restrictions (No_Tasking);
+  pragma Restrictions (No_Access_Subprograms);
+  pragma Restrictions (No_Recursion);
+  pragma Restrictions (No_Floating_Point);
+  ```
+- **Flussanalyse vom ersten Tag an:** `gnatprove -P kern.gpr --mode=flow` gehört zu jedem Bau des Kerns (Installation über Alire: `alr get gnatprove`). Beweise mit `--mode=prove` folgen später.
+
+### 10.2 Zahlen
+
+- **Kein Gleitkomma und kein Festkomma im Kern.** Alles sind Ganzzahltypen mit Wertebereich (durch `No_Floating_Point` erzwungen).
+- **Gewichte:** `type Weight is range 0 .. 1000;` Zwischenprodukte (z. B. Gewicht × Effekt, Summen über Personen) in einem **eigens deklarierten breiteren Typ**, z. B. `type Wide is range 0 .. 10**9;` (bzw. mit Vorzeichen, wo Effekte negativ sind). Nie in `Integer` rechnen.
+- **Jedes Unterprogramm, das Gewichte ändert,** trägt die Nachbedingung „Summe der vier Gewichte = 1000“ (`Post`).
+- **Normierung auf 1000** mit dem **Verfahren der größten Reste**: erst ganzzahlig abrunden, dann die fehlenden Einheiten an die Werte mit den größten Resten verteilen; **bei gleichen Resten entscheidet die feste Reihenfolge der Indizes** (W1 vor W2 vor W3 vor W4).
+- **Andere Größen:** eigene Typen (`type Gesundheit is range 0 .. 100;`, Anteile und Wahrscheinlichkeiten in Tausendstel). Die Exponentialfunktion für den Ertragsfaktor kommt aus einer vorab berechneten **Ganzzahltabelle**.
+
+### 10.3 Zufallsgenerator
+
+- **PCG32** oder **xoshiro128\*\*** auf `Interfaces.Unsigned_32` bzw. `Interfaces.Unsigned_64` (modulare Typen, Überlauf ist dort definiert).
+- **Der Zustand ist ein Datensatz**, der als `in out` übergeben wird; **nie** eine globale Variable.
+- **Seeds:** `SplitMix64(Basis-Seed, Laufnummer)`.
+- **Gezählte Schlüssel:** Jede Ziehung im Wochenschritt hat einen Schlüssel `(Lauf, Woche, Person, Zweck)`, der zu einer Zahl verrechnet (gehasht) wird. So hängt das Ergebnis **nicht von der Reihenfolge der Schleifen** ab, und `Decide` bleibt eine reine Funktion. Die Zweck-Codes sind eine feste Aufzählung (Gesundheit, Hunger, Abstimmungstag, Beitritt usw.).
+- **Begrenzte Ziehungen** (z. B. Abstimmungstag 1–7) per **Zurückweisung** oder mit dem **Multiplizieren-und-Schieben-Verfahren nach Lemire**, **nie mit `mod`** (sonst sind kleine Werte bevorzugt).
+- Kein `Ada.Numerics.*_Random`.
+
+### 10.4 Speicher
+
+- `Max_Persons : constant := 80_000;` `subtype Person_Id is Positive range 1 .. Max_Persons;` dazu ein **Zähler** `Count` der belegten Einträge.
+- **Ein Feld aus Datensätzen** mit kleinen Feldern mit Wertebereich, **etwa 32 Byte je Person**: Alter, Geschlecht, Gesundheit, Hunger, Zufriedenheit, Fertigkeit und Grad, vier Gewichte, Haushalt, Gasse, Verbund, Gruppe, Neigungen. Für 73.000 Personen etwa **2,3 MB**.
+- Die Tabelle liegt **auf Bibliotheksebene** in einem Paket mit `Abstract_State` (z. B. `package Bevoelkerung with Abstract_State => Personen_Tabelle`), **nie** als lokale Variable einer Prozedur (Stapelgröße).
+- **Haushalte und Gassen** (und Verbünde, Banden) sind **Indizes** in eigene begrenzte Tabellen (`Max_Haushalte`, `Max_Gassen`, …, je mit `Count`). **Keine Zeiger.**
+- **Jedes Feld jedes Datensatzes hat einen Vorgabewert.**
+- **Kein `Ada.Containers` im Kern.**
+
+### 10.5 Entscheidungsschleife
+
+- **Zwei Phasen je Woche:**
+  1. `function Decide (P : Person; Ctx : Week_Context; Key : Rng_Key) return Decision` ist **rein** und liest **nur den Zustand der Vorwoche**.
+  2. `Apply` schreibt die Entscheidungen in den **neuen Puffer**.
+- **Doppelte Pufferung** des Zustands (`Old`/`New`); nach der Woche werden die Rollen getauscht. So liest keine Person schon die Entscheidung einer anderen aus derselben Woche.
+- `Decide` wird **nach Wertdimension aufgeteilt**: je eine kleine reine Funktion für den Beitrag von Sicherheit, Zugehörigkeit, Glaube und Selbstbestimmung, dazu eine für die Schwelle (Abschnitt 7).
+- **Nur `for`-Schleifen über statische Bereiche** (bis `Count` innerhalb von `1 .. Max_Persons`). Eine `while`-Schleife braucht ein `pragma Loop_Variant`.
+- **Jede Schleife** bekommt einen Platzhalter für die Schleifeninvariante, gekennzeichnet im Format, das die Autoren schon in einem anderen Ada/SPARK-Projekt verwenden:
+  ```ada
+  --  PROOF-LATER: Importance N/10, Urgency N/10, SPARKn
+  --  pragma Loop_Invariant (...);
+  ```
+  (SPARKn = angestrebte Beweisstufe SPARK1 bis SPARK4, oder `Ada`, wenn kein Beweis geplant ist.) Dasselbe Kennzeichen steht über jedem Unterprogramm mit offenen Beweisen.
+
+### 10.6 Determinismus und Ensemble
+
+- **Jeder Lauf ist ein eigener Prozess**, gestartet mit seiner Laufnummer, und schreibt **nur seine eigenen Ausgabedateien**.
+- **Die Median-Auswahl liegt in der Hülle** (Abschnitt 8).
+- **Prüfsumme:** Der Kern berechnet an jeder Stichwoche (alle 26 Wochen) eine **FNV-1a-Prüfsumme über den vollständigen Zustand** (Personen, Gruppen, Fraktionen, Vorräte, Zufallszustand); die Hülle schreibt sie ins Protokoll.
+- **Gleicher Seed → gleiche Prüfsumme**, mit `-O0` wie mit `-O2` und über GNAT-Fassungen hinweg. Das ist die **wichtigste Prüfung gegen Rückschritte**.
+- **Höchstens etwa 14 Prozesse gleichzeitig** auf dem Ryzen 7 5700U, z. B. `seq 1 300 | xargs -P 14 -I{} ./wiederaufbau lauf {}`.
+
+### 10.7 Tests (erst der rote Test, dann die Korrektur)
+
+- **Goldene Prüfsummen:** eine **Testbevölkerung mit 100 Personen** über **52 Wochen**; die Prüfsummen der Stichwochen sind festgeschrieben.
+- **Eigenschaftsprüfungen nach jedem Wochenschritt:** Gewichte ergeben 1000, alle Felder liegen im Wertebereich, Haushaltsgrößen stimmen mit den Personen überein.
+- **Reproduzierbarkeit:** ein Lauf zweimal, die Prüfsummen müssen gleich sein.
+- Jede Korrektur beginnt mit einem Test, der den Fehler zeigt (rot), dann folgt die Korrektur (grün).
+
+### 10.8 Umbaufallen, die schon jetzt vermieden werden
+
+- **Ausnahmen zur Ablaufsteuerung** (im Kern gar keine: Fehler über einen Aufzählungstyp `Status`).
+- **Nebenwirkungen und versteckte globale Variablen:** jedes Unterprogramm trägt schon jetzt einen `Global`-Vertrag (später auch `Depends`); Funktionen ändern nichts.
+- **Aliasing:** dasselbe Feld nie zugleich als Eingabe und Ausgabe übergeben (deshalb `Old`/`New`).
+- **Im Kern verboten:** `Text_IO`, `'Image`, `Unchecked_Conversion`, getaggte Typen, dynamische Bindung, Generics, die nicht SPARK sind.
+- **`out`-Parameter** werden nie gelesen, bevor sie geschrieben sind.
+- **Datensatzfelder ohne Vorgabewert.**
+- **Unbegrenzte Felder:** stattdessen eine Konstante `Max_…` plus `Count`.
+- Weiterhin: keine Zeiger, kein `goto`, keine Rekursion; Datum aus der Wochennummer (kein `Ada.Calendar` im Kern); ASCII-Quelltext (Namen ohne Umlaute).
 
 **Weiterhin:** alles in Ada, Bau mit `gprbuild`, **Speichern und Laden** vollständig, **„Sind Sie sicher?“ vor dem Löschen**, kompakte Ausgabe.
 
-**Befehle** (Hülle): `parameter`, `speichern <name>`, `laden <name>`, `lauf <seed>`, `ensemble <von> <bis> <basisseed>`, `auswahl`, `ergebnis speichern`/`laden`, `loeschen <ziel>` (**„Sind Sie sicher? (j/N)“**, Standard Nein), `hilfe`, `ende`. Vor Überschreiben und Löschen entsteht eine `.bak`-Kopie; Überschreiben fragt nach.
+**Befehle** (Hülle): `parameter`, `speichern <name>`, `laden <name>`, `lauf <laufnummer> [<basisseed>]` (ein Lauf, ein Prozess), `auswahl` (liest alle Läufe, schreibt Zusammenfassung und Buchlauf), `ergebnis speichern`/`laden`, `loeschen <ziel>` (**„Sind Sie sicher? (j/N)“**, Standard Nein), `hilfe`, `ende`. Das Ensemble startet ein kleines Skript (`ensemble.sh`, nur `seq` und `xargs -P 14`). Vor Überschreiben und Löschen entsteht eine `.bak`-Kopie; Überschreiben fragt nach.
 
 ## 11. Dateien und Verzeichnisse (Ada)
 
 ```
 sim/
   SPEC.md                    diese Spezifikation
-  wiederaufbau.gpr           gprbuild-Projektdatei (Ada 2012)
-  kern/                      SPARK-tauglich (Regeln aus Abschnitt 10)
-    typen.ads                Wertebereiche, Konstanten, Status
+  kern.gpr                   Bibliotheksprojekt, SPARK (Ada 2022)
+  app.gpr                    Huelle, with "kern.gpr"
+  ensemble.sh                startet 300 Laeufe mit xargs -P 14
+  kern/                      SPARK_Mode (On) in jeder Datei (Abschnitt 10)
+    gnat.adc                 Restrictions (10.1)
+    typen.ads                Wertebereiche, Weight, Wide, Status, Max_-Konstanten
     welt_fest.ads            feste Fakten F01-F17
     parameter.ads/.adb       Parametertabelle P01-P49, Ziehung
-    zufall.ads/.adb          eigener Zufallsgenerator
-    person.ads/.adb          Person, Werte, Zustand
+    zufall.ads/.adb          PCG32 oder xoshiro128**, SplitMix64, Schluessel-Hash, Lemire
+    bevoelkerung.ads/.adb    Personentabelle (Abstract_State), Old/New
     gruppen.ads/.adb         Haushalte, Gassen, Verbuende, Banden, Bundeswehr
     fraktionen.ads/.adb      externe Fraktionen (Zahlen)
-    entscheidung.ads/.adb    Nutzen, Schwelle, Halsstarrigkeit (Abschnitt 7)
+    entscheidung.ads/.adb    Decide je Wertdimension, Schwelle (Abschnitt 7)
     ereignisse.ads/.adb      Zufalls- und Kalenderereignisse, Strom der alten Ordnung
-    wochenschritt.ads/.adb   die Wochenschleife (Abschnitt 6)
-    lauf.ads/.adb            ein Lauf: Anfangszustand, 522 Wochen
-    statistik.ads/.adb       Sortieren, Median, Quartile
-    auswahl.ads/.adb         Normierung, Abstand, Buchlauf, Ausreisser
-  huelle/                    nicht SPARK
+    wochenschritt.ads/.adb   Decide/Apply, Wochenschleife (Abschnitt 6)
+    pruefsumme.ads/.adb      FNV-1a ueber den Zustand
+  huelle/                    reines Ada, nicht SPARK
     wiederaufbau.adb         Hauptprogramm, Befehlsschleife
     ausgabe.ads/.adb         CSV, Protokoll, Konsole
     dateien.ads/.adb         Speichern, Laden, Sicherung (.bak)
     dialog.ads/.adb          Befehle, "Sind Sie sicher?"
+    statistik.ads/.adb       Sortieren, Median, Quartile
+    auswahl.ads/.adb         Normierung, Abstand, Buchlauf, Ausreisser
+  tests/
+    tests.gpr                eigene Projektdatei, ohne AUnit
+    test_gold.adb            100 Personen, 52 Wochen, goldene Pruefsummen
+    test_eigenschaften.adb   Pruefungen nach jedem Wochenschritt
+    test_wiederholung.adb    zweimal laufen, Pruefsummen vergleichen
+    test_zufall.adb          Zufall, Lemire, SplitMix64
+    test_auswahl.adb         Median, Abstand
+    fixtures/                Testbevoelkerung, goldene Pruefsummen
   par/                       gespeicherte Parametersaetze (standard.par)
   ergebnis/                  erzeugte Ausgaben (nicht im Git)
-  tests/                     kleine Ada-Testprogramme (Zufall, Median, Abstand, Datum)
   obj/                       Compilerausgaben (nicht im Git)
 ```
 
-- **Bauen:** `gprbuild -P sim/wiederaufbau.gpr`. GNAT und gprbuild sind **auf der Box derzeit nicht installiert**; Prüfung und Installation vor dem ersten Code.
-- **Keine Abhängigkeiten** außer der Ada-Standardbibliothek (nur in `huelle/`).
+- **Bauen:** `gprbuild -P sim/app.gpr` (Kern wird mitgebaut), Tests mit `gprbuild -P sim/tests/tests.gpr`, Flussanalyse mit `gnatprove -P sim/kern.gpr --mode=flow`. GNAT, gprbuild und gnatprove sind **auf der Box derzeit nicht installiert**; Installation über Alire vor dem ersten Code.
+- **Keine Abhängigkeiten** außer der Ada-Standardbibliothek (in der Hülle) und `Interfaces` (im Kern).
 
 ## 12. Offene Fragen an die Autoren (von denen die Spezifikation abhängt)
 
@@ -386,11 +471,12 @@ sim/
 13. **CSV-Format:** Semikolon und Dezimalpunkt (Vorschlag) oder Komma und Dezimalkomma für deutsche Tabellenprogramme?
 14. **Startdatum** 21.03.2030 und **Lauflänge** 522 Wochen (bis 23.03.2040): einverstanden?
 15. **Bevölkerung:** Annahme 73.000 bei Start (aktuell 71.922 amtlich): einverstanden?
-16. **Gewichte der Indikatoren** und **Ausreißer-Schwelle:** gleiche Gewichte (Vorschlag) oder soll einer (z. B. Ordnung) mehr zählen?
+16. **Obergrenze 80.000 Personen:** Reicht sie? Bei geringen Verlusten und vielen Flüchtlingen wird Landshut „voll“ und weist Menschen ab (Spalte `abgewiesen`). Soll das so sein (eine Geschichte für sich), oder wird die Grenze erhöht (z. B. 120.000, rund 3,8 MB)?
+17. **Gewichte der Indikatoren** und **Ausreißer-Schwelle:** gleiche Gewichte (Vorschlag) oder soll einer (z. B. Ordnung) mehr zählen?
 
 ## 13. Meilensteine (Vorschlag)
 
-1. Parametertabelle, Ziehung, eigener Zufallsgenerator, Speichern/Laden, Befehlsschleife mit „Sind Sie sicher?“, ohne Modell.
+1. Projektdateien, `gnat.adc`, Flussanalyse und Tests (rot zuerst); Parametertabelle, Ziehung, eigener Zufallsgenerator, Speichern/Laden, Befehlsschleife mit „Sind Sie sicher?“, ohne Modell.
 2. Person und Haushalt: Nahrung, Hunger, Gesundheit, Bevölkerung, Wochenausgabe.
 3. Gassen, Entscheidungen und Halsstarrigkeit, Ordnungsindex, Bundeswehr, Mobs.
 4. Externe Fraktionen, Donauübergang, Ereignisse, Strom der alten Ordnung, Flotte.
