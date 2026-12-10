@@ -72,7 +72,7 @@ Jede Person hat **Gewichte** über die vier Werte (vier Zahlen, Summe 1000, pro 
 - **Haushalt** (Index), **Gasse** (Index oder keine), **Verbund** (Index oder keiner), **Gruppe** (keine, Mob, Bande, Bundeswehr),
 - **Neigungen** zum Start: Initiator (ruft Nachbarn zusammen), aggressiv (Mob).
 
-Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 − Verlustanteil, P10) + Flüchtlinge (P11)**, höchstens **`Max_Persons` = 80.000** (feste Obergrenze der Tabelle, Abschnitt 10). Wer darüber hinaus käme (Flüchtlinge, Zuzug, Geburten), wird **nicht aufgenommen** und in der Spalte `abgewiesen` gezählt; die Stadt ist dann „voll“. Ob 80.000 reichen, ist eine offene Frage (Abschnitt 12).
+Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 − Verlustanteil, P10) + Flüchtlinge (P11)**, höchstens **`Max_Persons` = 130.000** (feste Obergrenze der Tabelle, Abschnitt 10; festgelegt von den Autoren, 10.12.2026: die Grenze ist so hoch, dass auch der realistische obere Rand Platz hat). **Herleitung:** oberer Rand der Startbevölkerung 73.000 × (1 − 0,03) ≈ 70.800 (kleinster Verlust, P10) + oberer Rand der Flüchtlinge 40.000 (P11) + Geburten über zehn Jahre ≈ 13.200 (Annahme: höchstens 12 Geburten je 1.000 Einwohner und Jahr bei rund 110.000 Menschen, ohne Abzug der Todesfälle) = rund 124.000; mit etwa 5 % Sicherheitszuschlag gerundet **130.000**. Die Spalte `abgewiesen` bleibt nur als **Sicherheitszähler**: Sie soll in jedem Lauf **0** bleiben. Ist sie größer als 0, ist das ein Hinweis auf einen Fehler oder einen zu kleinen `Max_Persons`, keine Geschichte.
 
 ### 4.3 Gruppierungen
 
@@ -85,12 +85,12 @@ Die Zahl der Personen hängt vom Anfangszustand ab: **73.000 (Annahme) × (1 −
 
 ### 4.4 Rechenaufwand (Schätzung)
 
-- **Personen im Mittel:** ca. 70.000–80.000 (je nach Verlusten und Flüchtlingen), höchstens 80.000.
-- **Person-Wochen je Lauf:** ca. 77.000 × 522 ≈ 4 · 10⁷. **Für 300 Läufe: ≈ 1,2 · 10¹⁰ Person-Wochen.**
+- **Personen im Mittel:** ca. 75.000–110.000 (je nach Verlusten, Flüchtlingen und Geburten), im Standardfall rund 90.000; höchstens 130.000.
+- **Person-Wochen je Lauf:** ca. 90.000 × 522 ≈ 4,7 · 10⁷. **Für 300 Läufe: ≈ 1,4 · 10¹⁰ Person-Wochen** (am oberen Rand, 110.000 im Mittel, ≈ 1,7 · 10¹⁰).
 - **Aufwand je Person-Woche:** zwei Phasen (Entscheiden, Anwenden; Abschnitt 10.5), ein paar gezählte Zufallsziehungen und bei Bedarf eine Entscheidung über vier Gewichte, alles in Ganzzahlen: grob **0,3 bis 2 Mikrosekunden** in kompiliertem Ada mit eingeschalteten Prüfungen (Schätzung, kein Messwert).
-- **Gesamt auf einem Kern:** ca. 1,2 · 10¹⁰ × (0,3 … 2 µs) ≈ **1 bis 7 Stunden**.
-- **Auf einem Ryzen 7 5700U (8 Kerne, 16 Threads, ca. 15 GB RAM):** Jeder Lauf ist ein **eigener Prozess**. Mit **höchstens etwa 14 Prozessen gleichzeitig** (z. B. `xargs -P 14`) und einem realistischen Beschleunigungsfaktor von etwa 6 bis 7 (acht echte Kerne, etwas Gewinn durch die zweiten Threads, Wärmegrenzen des Laptops) dauert das **etwa 10 Minuten bis 1,2 Stunden**. **Machbar.**
-- **Speicher:** eine Person braucht rund **32 Byte** (kleine Felder mit Wertebereich); 73.000 Personen sind etwa **2,3 MB**, die volle Tabelle (80.000) etwa 2,6 MB. Mit doppelter Pufferung (alt/neu, Abschnitt 10.5) und den Tabellen für Haushalte und Gassen bleibt ein Prozess unter etwa 10 MB; 14 Prozesse brauchen zusammen unter 150 MB. Weit unter dem Arbeitsspeicher.
+- **Gesamt auf einem Kern:** ca. 1,4 · 10¹⁰ × (0,3 … 2 µs) ≈ **1,2 bis 8 Stunden** (oberer Rand bis etwa 9,5 Stunden).
+- **Auf einem Ryzen 7 5700U (8 Kerne, 16 Threads, ca. 15 GB RAM):** Jeder Lauf ist ein **eigener Prozess**. Mit **höchstens etwa 14 Prozessen gleichzeitig** (z. B. `xargs -P 14`) und einem realistischen Beschleunigungsfaktor von etwa 6 bis 7 (acht echte Kerne, etwas Gewinn durch die zweiten Threads, Wärmegrenzen des Laptops) dauert das **etwa 10 Minuten bis 1,3 Stunden**, am oberen Rand bis etwa **1,6 Stunden**. **Machbar.**
+- **Speicher:** eine Person braucht rund **32 Byte** (kleine Felder mit Wertebereich); 73.000 Personen sind etwa **2,3 MB**, die volle Tabelle (130.000) etwa **4,2 MB**. Mit doppelter Pufferung (alt/neu, Abschnitt 10.5) sind das 8,3 MB; mit den Tabellen für Haushalte und Gassen bleibt ein Prozess unter etwa **15 MB**; 14 Prozesse brauchen zusammen unter **250 MB**. Weit unter dem Arbeitsspeicher.
 - **Kein Wechselwirkungsproblem:** Jede Person sieht nur Gruppenwerte der Vorwoche (Gasse, Verbund, Gesamtlage), nicht jede andere Person. Der Aufwand wächst deshalb linear in der Personenzahl, nicht quadratisch.
 - **Falls es doch zu langsam ist:** *Minimale Lösung:* weniger Läufe für Entwicklung und Tests (z. B. 50), die vollen 300 nur für die Endfassung; wenn das nicht reicht, 150 Läufe.
 - **Parallelität ohne Tasking:** Ein Programmstart rechnet genau **einen Lauf** und schreibt nur seine eigenen Dateien. Die Hülle führt die Ergebnisse danach mit `auswahl` zusammen. So bleibt der Kern frei von Tasks (Abschnitt 10).
@@ -280,7 +280,7 @@ Alle Dateien liegen im Ordner `sim/ergebnis/` (vom Programm angelegt, nicht im G
 | `kinder`, `erwachsene`, `alte` | nach Altersklasse |
 | `geburten`, `tote_hunger`, `tote_seuche`, `tote_gewalt` | Wochenwerte |
 | `zuzug` | aufgenommene Flüchtlinge und Zugezogene |
-| `abgewiesen` | nicht aufgenommene Personen, weil die Tabelle voll ist (`Max_Persons`) |
+| `abgewiesen` | Sicherheitszähler: nicht aufgenommene Personen, weil die Tabelle voll ist (`Max_Persons`); **soll immer 0 sein** |
 | `ernte_t` | Ernte der Woche in Tonnen Getreideäquivalent |
 | `vorrat_t` | Gesamtvorrat in Tonnen |
 | `vorrat_tage` | Vorrat in Tagen Verbrauch (I2) |
@@ -358,8 +358,8 @@ Ziel: **Heute reines Ada, später SPARK ohne Umbau.** Der Kern ist von Anfang an
 
 ### 10.4 Speicher
 
-- `Max_Persons : constant := 80_000;` `subtype Person_Id is Positive range 1 .. Max_Persons;` dazu ein **Zähler** `Count` der belegten Einträge.
-- **Ein Feld aus Datensätzen** mit kleinen Feldern mit Wertebereich, **etwa 32 Byte je Person**: Alter, Geschlecht, Gesundheit, Hunger, Zufriedenheit, Fertigkeit und Grad, vier Gewichte, Haushalt, Gasse, Verbund, Gruppe, Neigungen. Für 73.000 Personen etwa **2,3 MB**.
+- `Max_Persons : constant := 130_000;` (Herleitung in Abschnitt 4.2) `subtype Person_Id is Positive range 1 .. Max_Persons;` dazu ein **Zähler** `Count` der belegten Einträge.
+- **Ein Feld aus Datensätzen** mit kleinen Feldern mit Wertebereich, **etwa 32 Byte je Person**: Alter, Geschlecht, Gesundheit, Hunger, Zufriedenheit, Fertigkeit und Grad, vier Gewichte, Haushalt, Gasse, Verbund, Gruppe, Neigungen. Für 73.000 Personen etwa **2,3 MB**, für die volle Tabelle etwa **4,2 MB**.
 - Die Tabelle liegt **auf Bibliotheksebene** in einem Paket mit `Abstract_State` (z. B. `package Bevoelkerung with Abstract_State => Personen_Tabelle`), **nie** als lokale Variable einer Prozedur (Stapelgröße).
 - **Haushalte und Gassen** (und Verbünde, Banden) sind **Indizes** in eigene begrenzte Tabellen (`Max_Haushalte`, `Max_Gassen`, …, je mit `Count`). **Keine Zeiger.**
 - **Jedes Feld jedes Datensatzes hat einen Vorgabewert.**
@@ -471,7 +471,7 @@ sim/
 13. **CSV-Format:** Semikolon und Dezimalpunkt (Vorschlag) oder Komma und Dezimalkomma für deutsche Tabellenprogramme?
 14. **Startdatum** 21.03.2030 und **Lauflänge** 522 Wochen (bis 23.03.2040): einverstanden?
 15. **Bevölkerung:** Annahme 73.000 bei Start (aktuell 71.922 amtlich): einverstanden?
-16. **Obergrenze 80.000 Personen:** Reicht sie? Bei geringen Verlusten und vielen Flüchtlingen wird Landshut „voll“ und weist Menschen ab (Spalte `abgewiesen`). Soll das so sein (eine Geschichte für sich), oder wird die Grenze erhöht (z. B. 120.000, rund 3,8 MB)?
+16. ~~**Obergrenze der Personen:**~~ **Beantwortet. Festgelegt von den Autoren (10.12.2026):** Die Grenze wird so hoch gesetzt, wie es der Realismus verlangt: `Max_Persons` = 130.000 (Herleitung in Abschnitt 4.2); `abgewiesen` ist nur ein Sicherheitszähler und soll 0 bleiben.
 17. **Gewichte der Indikatoren** und **Ausreißer-Schwelle:** gleiche Gewichte (Vorschlag) oder soll einer (z. B. Ordnung) mehr zählen?
 
 ## 13. Meilensteine (Vorschlag)
