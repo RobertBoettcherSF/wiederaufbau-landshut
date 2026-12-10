@@ -192,7 +192,7 @@ Kann man den Schild sehen oder spüren (Licht, Farbe am Himmel, Wärme, Ruhe), o
 
 **Antwort:**
 
-
+Da explodiert halt keine Atomwaffe aber mehr weiss ich dazu nicht zu sagen.
 
 ## 01.23
 
@@ -200,7 +200,7 @@ Welche „dokumentierten Ausnahmen“ gelten innerhalb der grünen Zone? Gemeint
 
 **Antwort:**
 
-
+Alles was laut Irlmaier gtroffen wird müssen wir (leider) aufnehmen.
 
 ## 01.24
 
@@ -208,10 +208,12 @@ Besteht der Schild nach der Finsternis weiter, wird er schwächer oder ist er ga
 
 **Antwort:**
 
-
+Nach den 3TF brauchen wir ja keinen Schild mehr, da liegt der Fokus eher planetar und auf den Überlebenden.
 
 ## 01.25
 
 Wer wacht über die Gnadenkapelle in Altötting, und welche Rolle spielt Altötting nach der Katastrophe: Wallfahrtsort für Überlebende, eigene Fraktion, Ort, um den Landshut und der Salzbund streiten?
 
 **Antwort:**
+
+Altöttomg ist vermutlich eigene Fraktion. Aber da laut Irlmaier die Leute wieder an Gott glauben ist es vermutlich weiter Wallfahrtsort.
