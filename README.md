@@ -1,5 +1,9 @@
 # Der Wiederaufbau der Stadt Landshut
 
+![Die Gottesmutter Maria schwebt über Landshut und spannt einen regenbogenfarbenen Schutzschild über die Stadt mit Burg Trausnitz und St. Martin](bilder/maria_schutzschild_landshut.jpg)
+
+*Maria, Schutzfrau Landshuts (KI-generierte Illustration)*
+
 Arbeitsrepository für den Roman *Der Wiederaufbau der Stadt Landshut*. Geplante Veröffentlichung auf **epubli** durch die Böttcher & Böttcher Autoren- und Künstlergemeinschaft GbR, Landshut.
 
 Dieses Repository ist als gemeinsames Arbeitsdokument gedacht. Hier entstehen Welt, Figuren und Handlung Schritt für Schritt.
