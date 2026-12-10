@@ -19,7 +19,13 @@
 
 ### Die zwei außerirdischen Seiten
 
-Es gibt zwei außerirdische Seiten mit gegensätzlichen Zielen. Die Namen „Miners“ und „Caretakers“ sind die Namen der Autoren.
+Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ sind die Namen der Autoren.
+
+**Gemeinsam ist beiden: Keine Seite will ein nukleares Armageddon.** Deshalb bleibt der Atomwaffeneinsatz begrenzt, und die drei finsteren Tage beenden den Krieg, bevor er eskaliert. Der Unterschied liegt in den Zielen und Mitteln:
+
+- **Die Miners** wollen einen **kontrollierten Krieg**: genug Chaos, um zu entkommen, aber genug überlebende Menschen, die weiter Gold schürfen. Tote schürfen nichts, und Maschinen sind teurer. Sie inszenieren den Krieg und senden die drei finsteren Tage hinaus, damit andere Welten sich unterwerfen.
+- **Die Caretakers** wollen die **Menschheit schützen**. Sie brechen die Quarantäne, führen die Schläge aus der Umlaufbahn und rufen ihre Flotte.
+- **Hinweis zur früheren Fassung:** Wo in den Antworten (01.01) von dem Wesen die Rede ist, das „uns im Kriege hilft“, sind damit die **Caretakers** gemeint. Der dunkle Planet ist die Heimatwelt der Miners.
 
 **Die Miners**
 - Sie haben ihre Basis **unter der Antarktis**.
@@ -31,7 +37,7 @@ Es gibt zwei außerirdische Seiten mit gegensätzlichen Zielen. Die Namen „Min
 - Was während der drei finsteren Tage mit der Erde geschieht, **senden sie hinaus**, damit sich andere Zivilisationen kampflos unterwerfen.
 
 **Die Caretakers**
-- Sie setzen sich über die Quarantäne hinweg und versuchen, das **nukleare Armageddon zu verhindern**.
+- Sie setzen sich über die Quarantäne hinweg, um die **Menschheit zu schützen**, und helfen ihr im Krieg.
 - Sie führen die **Schläge aus der Umlaufbahn** auf die Erdoberfläche. (Wie diese Schläge aussehen, ist offen.)
 - Als die Ereignisse den Auslösepunkt überschreiten (Dritter Weltkrieg, drei finstere Tage), **rufen sie ihre Heimatflotte**. Sie braucht rund **sieben Jahre** bis zur Erde.
 
@@ -63,8 +69,25 @@ Es gibt zwei außerirdische Seiten mit gegensätzlichen Zielen. Die Namen „Min
 
 ### Die grüne Zone
 
-- **Vom Watzmann bis zum Wendelstein** bleibt das Land verschont. In dieser grünen Zone passiert nichts.
-- **Marias Schutzschild** hat seinen Ursprung in der **Gnadenkapelle in Altötting** und reicht, mit den in der Überlieferung genannten Ausnahmen, über die grüne Zone. Einzelheiten sind noch offen (siehe [`../fragen/01_welt.md`](../fragen/01_welt.md), Fragen 01.21–01.25).
+- **Vom Watzmann bis zum Wendelstein** bleibt das Land verschont. In dieser grünen Zone passiert, **bis auf die dokumentierten Ausnahmen**, nichts.
+- **Keine Atomwaffe explodiert in der grünen Zone.** Wie der Schild aussieht oder sich anfühlt, ist nicht bekannt.
+- **Marias Schutzschild** hat seinen Ursprung in der **Gnadenkapelle in Altötting** und reicht über die grüne Zone.
+- **Der Schild wird nur bis zum Ende der drei finsteren Tage gebraucht** und vergeht danach. In den Jahren der alten Ordnung, von 2030 bis etwa 2036/37, hat die grüne Zone **keinen besonderen Schutz** mehr. Der Blick richtet sich dann auf den ganzen Planeten und auf die Überlebenden.
+- **Altötting** ist nach der Katastrophe eine eigene Fraktion, zu Landshut zunächst neutral, und bleibt Wallfahrtsort, weil die Menschen wieder an Gott glauben (siehe [`karte_nachbarn.md`](karte_nachbarn.md)).
+
+#### Dokumentierte Ausnahmen
+
+Alles, was Irlmaier in oder am Rand der grünen Zone als getroffen nennt, gilt. Grundlage sind die im Wiki von schauungen.de gesammelten Überlieferungen (sinngemäß):
+
+| Ort | Was geschieht | Überlieferung | Lage |
+|---|---|---|---|
+| **Chiemgau** | Ein Haufen Soldaten zieht gegen Kriegsende vom Chiemgau nach Salzburg. Die Menschen sehen ganz gelb aus. Sie töten niemanden mehr, stehlen aber, was sie zum Leben brauchen. | Irlmaier-Bericht in der Landshuter Zeitung vom 12. April 1950 | in der Zone |
+| **Salzburg** | Ziel desselben Soldatenzugs: Diebstahl, keine Tötungen. | wie oben | am Rand (Lage zur Zone prüfen) |
+| **Piding** bei Bad Reichenhall, an der A8 | Die Feinde auf dem Rückzug suchen bei Kriegsende auch Piding heim, töten niemanden mehr, plündern nur. Keiner von ihnen kommt mehr heim. | Zeitzeugin aus Piding nach Stephan Berndt | in der Zone |
+| **A8 Salzburg–München** | Nach dem Einbruch der Russen in Ostösterreich fliehen Zehntausende Österreicher auf beiden Fahrbahnen der A8 nach Westen; die Autobahn ist verstopft. | Zeitzeuge „Gärtner“ nach Bouvier und Leo Degard | führt durch die Zone |
+| **Salzburg**, Beginn des gelben Strichs | Westliche Flugzeuge werfen zwischen Salzburg und der Ostsee in einem Streifen so viel gelben Staub ab, dass es darunter finster wird. | Zeitzeuge „Gärtner“ nach Bouvier | am Rand (Lage zur Zone prüfen) |
+
+*Hinweis:* Die Überlieferung nennt die Grenzen der Zone unterschiedlich: „vom Watzmann bis zum Wendelstein“, „vom Untersberg bis zum Wendelstein“, der „Saurüssel“ (Südostbayern), der Rupertiwinkel um Freilassing und der „Marienwinkel“ zwischen Birkenstein, Altötting und Maria Plain. Die genaue Grenze ist offen (01.21).
 
 ### Nachrichten und Verbindung
 
@@ -122,4 +145,5 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 - **Lokale Wirtschaftsverbünde:** Für die lokalen Wirtschaftseinheiten steht vorerst der Arbeitsbegriff „lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)“. Wie sollen sie im Buch heißen? (Beachs Begriffe werden nicht übernommen.)
 - **EMP:** Gab es einen elektromagnetischen Puls durch die Atomschläge oder durch den Planeten, und wie viel Elektronik funktioniert danach noch?
 - **Die Schläge der Caretakers:** Wo haben sie zugeschlagen, wie sehen die Schläge aus, und weiß man in Landshut davon?
-- **Grüne Zone und Schutzschild:** siehe die Nachfragen 01.21–01.25 in [`../fragen/01_welt.md`](../fragen/01_welt.md).
+- **Grenze der grünen Zone (01.21):** Wo genau verläuft sie, und liegt **Landshut** innerhalb des Schilds oder außerhalb? (Im Bericht der Landshuter Zeitung vom 12. April 1950 rät Irlmaier einer Person, sie könne „schon in Landshut bleiben“, wenn sie drei Tage Fenster und Türen geschlossen hält.)
+- **Gelber Strich und Salzburg:** Der überlieferte Staubstreifen beginnt bei Salzburg. Ist er derselbe wie der gelbe Strich mit dem tödlichen Stoff, und liegt sein Anfang in der Zone?

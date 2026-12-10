@@ -15,7 +15,8 @@
 - **Westen, München:** keine direkten Kriegsschäden. Aber Flüchtlinge, Versorgungsnot wie überall, und wer während der Finsternis keinen Schutz hatte, ist tot.
 - **Süden, Wasserkraftwerke an Isar und Amper:** jeweils eigene Fraktionen, je nachdem, ob sie nach EMP und Finsternis noch laufen. Wo möglich, sollen sie als lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen) eingebunden werden.
 - **Südosten, Salzbund:** in **Salzburg**, um die Salzbergwerke. Salz ist eine strategische Ressource, deshalb entsteht dort ein eigener Wirtschaftsverbund. Geführt wird er von einem **Bischof, der Kardinal werden will**, mit Unterstützung des Papstes. Landshut steht zu ihm neutral: Es ehrt Jesus und Maria, hält den Papst aber nicht für unbedingt nötig. Weil die Restmannschaft der Miners von 2030 bis etwa 2036/37 die alte Ordnung mit Papst und Goldbergbau wiederherstellen will, passt der päpstlich gestützte Salzbund in dieses Bild (siehe [`katastrophe.md`](katastrophe.md), „Die zwei außerirdischen Seiten“).
-- **Südosten, grüne Zone:** vom Watzmann bis zum Wendelstein, verschont. Marias Schutzschild geht von der Gnadenkapelle in Altötting aus (siehe [`katastrophe.md`](katastrophe.md)).
+- **Südosten, grüne Zone:** vom Watzmann bis zum Wendelstein, bis auf die dokumentierten Ausnahmen verschont (Chiemgau, Piding, Salzburg, A8; siehe [`katastrophe.md`](katastrophe.md)). Marias Schutzschild geht von der Gnadenkapelle in Altötting aus und vergeht nach den drei finsteren Tagen.
+- **Südosten, Altötting** (≈ 55 km): eigene Fraktion, zu Landshut zunächst neutral. Bleibt Wallfahrtsort, weil die Menschen wieder an Gott glauben.
 - **Gelber Strich:** ein Streifen, auf dem ein Stoff ausgebracht ist, der alles tötet, auch das Gras. Lage und Urheber sind offen.
 - **Weitere Akteure:** Die Reste der Bundeswehr schlagen ihr Hauptquartier in **Burg Trausnitz** auf. Sonst gibt es opportunistische Einzelpersonen und hungrige Mobs ohne klare Organisation. Im Lauf der Simulation können sich Banden mit Anführern herausbilden.
 
@@ -60,7 +61,7 @@ flowchart TB
     Z["Zwischenlager Isar<br/>von Landshut bewacht"]
     LA["Landau a.d. Isar<br/>tote Zone"]
     W["Wasserkraftwerke<br/>Isar und Amper"]
-    A["Altötting<br/>Gnadenkapelle"]
+    A["Altötting<br/>eigene Fraktion, Wallfahrtsort"]
     G["Grüne Zone<br/>Wendelstein bis Watzmann"]
     S["Salzbund<br/>Salzburg"]
 
@@ -120,3 +121,4 @@ Landshut liegt im **Windschatten**: nah an der Katastrophe, aber selbst nicht ge
 - Welche Wasserkraftwerke laufen nach EMP und Finsternis noch, und wer führt sie?
 - Gehört Salzburg ganz zur grünen Zone, und wie stark ist der Salzbund im Frühjahr 2030?
 - Wie heißen die lokalen Wirtschaftsverbünde im Buch (Arbeitsbegriff, Name offen)?
+- Wer führt Altötting (Wallfahrtsleitung, Kapuziner, Stadt), und wie steht es zum Salzbund?
