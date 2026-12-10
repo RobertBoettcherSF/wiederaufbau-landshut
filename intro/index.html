@@ -581,18 +581,30 @@ function stMartin(c,bx,by,u,k){
   c.fillStyle=rgb(lit([230,220,190],k));c.beginPath();c.arc(bx-tw*.05,by-th*.42,tw*.13,0,TAU);c.fill();
 }
 function trausnitz(c,bx,by,u,k){
-  // Hügel
-  c.fillStyle=rgb(shade([46,92,40],k));c.beginPath();c.moveTo(bx-u*.75,by+u*.05);c.quadraticCurveTo(bx-u*.2,by-u*.35,bx+u*.3,by-u*.33);c.quadraticCurveTo(bx+u*.7,by-u*.3,bx+u*.95,by+u*.05);c.fill();
-  c.fillStyle=rgb(lit([52,108,44],k));c.beginPath();c.moveTo(bx-u*.75,by+u*.05);c.quadraticCurveTo(bx-u*.2,by-u*.35,bx+u*.1,by-u*.335);c.lineTo(bx-u*.2,by+u*.05);c.fill();
-  const gy=by-u*.32;
-  // langer weißer Bau mit Dächern
-  const blds=[[-.25,.36,.12],[.11,.22,.15],[.33,.15,.1]];
-  blds.forEach(([x0,w,h])=>{face(c,bx+u*x0,gy-u*h,u*w*.7,u*h,WHITE,k,true);face(c,bx+u*(x0+w*.7),gy-u*h,u*w*.3,u*h,WHITE,k,false);
-    c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(bx+u*x0-u*.01,gy-u*h);c.lineTo(bx+u*(x0+w*.5),gy-u*(h+.07));c.lineTo(bx+u*(x0+w)+u*.01,gy-u*h);c.fill();
-    c.fillStyle=rgb(shade([60,50,60],k));for(let i=0;i<Math.floor(w*40);i++)c.fillRect(bx+u*(x0+.012+i*.025),gy-u*h*.62,u*.007,u*.018)});
-  // Türme
-  for(const [x0,h] of [[-.28,.2],[.08,.26],[.30,.2]]){const w=u*.05;face(c,bx+u*x0,gy-u*h,w*.6,u*h,WHITE,k,true);face(c,bx+u*x0+w*.6,gy-u*h,w*.4,u*h,WHITE,k,false);
-    c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(bx+u*x0-w*.1,gy-u*h);c.lineTo(bx+u*x0+w*.5,gy-u*h-w*1.3);c.lineTo(bx+u*x0+w*1.1,gy-u*h);c.fill()}
+  // Hofberg: langer, bewaldeter Höhenrücken südöstlich der Altstadt, kein Kegelberg
+  const x0=bx-u*1.05,x1=W+u,top=by-u*.30;
+  const ridge=x=>{const f=clamp((x-x0)/(u*.75));return lerp(by+u*.05,top,f*f*(3-2*f))-Math.sin(x/u*7)*u*.006};
+  c.fillStyle=rgb(shade([44,84,40],k));c.beginPath();c.moveTo(x0,by+u*.06);
+  for(let x=x0;x<=x1;x+=u*.02)c.lineTo(x,ridge(x));c.lineTo(x1,by+u*.06);c.closePath();c.fill();
+  // Wald: Baumkronen auf Hang und Kamm, oben angestrahlt
+  const R=mk(313);
+  for(let x=x0+u*.05;x<x1;x+=u*.022){const y=ridge(x)+u*.012;if(x>bx-u*.27&&x<bx+u*.5)continue;const r=u*(.016+R()*.012);
+    c.fillStyle=rgb(shade([50,96,44],k));c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
+    c.fillStyle=rgb(lit([62,116,50],k));c.beginPath();c.arc(x-r*.3,y-r*.3,r*.6,0,TAU);c.fill()}
+  for(let i=0;i<90;i++){const x=x0+u*.2+R()*(x1-x0),yt=ridge(x);const y=yt+R()*(by-yt)*.9+u*.03;const r=u*(.012+R()*.012);
+    c.fillStyle=rgb(R()<.5?shade([48,92,42],k):lit([58,108,48],k*.7));c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+  // Burg Trausnitz: lange, niedrige Anlage auf dem Kamm, ein quadratischer Turm
+  const gy=top+u*.012;
+  const wings=[[-.26,.14,.07],[-.12,.20,.085],[.08,.22,.075],[.30,.16,.065]];
+  wings.forEach(([x0w,w,h])=>{face(c,bx+u*x0w,gy-u*h,u*w*.75,u*h,WHITE,k,true);face(c,bx+u*(x0w+w*.75),gy-u*h,u*w*.25,u*h,WHITE,k,false);
+    c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(bx+u*x0w-u*.004,gy-u*h);c.lineTo(bx+u*(x0w+.02),gy-u*(h+.045));c.lineTo(bx+u*(x0w+w-.02),gy-u*(h+.045));c.lineTo(bx+u*(x0w+w)+u*.004,gy-u*h);c.fill();
+    c.fillStyle=rgb(shade([60,50,60],k));for(let i=0;i<Math.floor(w*45);i++)c.fillRect(bx+u*(x0w+.01+i*.022),gy-u*h*.6,u*.006,u*.016)});
+  // Mauer am Hang
+  c.fillStyle=rgb(shade(WHITE,k*.6));c.fillRect(bx-u*.3,gy,u*.8,u*.018);
+  // quadratischer Turm (Wittelsbacher Turm)
+  const tx=bx-u*.04,tw=u*.045,th=u*.19;face(c,tx,gy-th,tw*.6,th,WHITE,k,true);face(c,tx+tw*.6,gy-th,tw*.4,th,WHITE,k,false);
+  c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(tx-tw*.08,gy-th);c.lineTo(tx+tw*.5,gy-th-tw*.55);c.lineTo(tx+tw*1.08,gy-th);c.fill();
+  c.fillStyle=rgb(shade([60,50,60],k));c.fillRect(tx+tw*.2,gy-th*.8,tw*.18,th*.1);
 }
 function altstadt(c,x0,x1,by,u,k){
   const R=mk(55);let x=x0;
@@ -607,7 +619,7 @@ function isar(c,y,t,k){
   const R=mk(66);for(let i=0;i<140;i++){const x=R()*W,yy=y+R()*(H-y),tw=.5+.5*Math.sin(t*4+i*1.7);c.fillStyle=`rgba(236,240,170,${.15+.55*tw*R()})`;c.fillRect(x,yy,S*(.01+R()*.02),S*.0025)}
 }
 function cityscape(c,t,k,u,baseY,o={}){
-  const pt=W/H<.85;trausnitz(c,W/2+u*(pt?.3:.55),baseY-u*.02,u*(pt?.8:1),k);
+  const pt=W/H<.85;trausnitz(c,W/2+u*(pt?.42:.62),baseY-u*.02,u*(pt?.8:1),k);
   altstadt(c,-u*.05,W+u*.05,baseY+u*.02,u*.8,k);
   stMartin(c,W/2-u*.28,baseY+u*.02,u,k);
   // Brücke & Ufer
