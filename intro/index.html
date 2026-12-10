@@ -581,30 +581,39 @@ function stMartin(c,bx,by,u,k){
   c.fillStyle=rgb(lit([230,220,190],k));c.beginPath();c.arc(bx-tw*.05,by-th*.42,tw*.13,0,TAU);c.fill();
 }
 function trausnitz(c,bx,by,u,k){
-  // Hofberg: langer, bewaldeter Höhenrücken südöstlich der Altstadt, kein Kegelberg
-  const x0=bx-u*1.05,x1=W+u,top=by-u*.30;
-  const ridge=x=>{const f=clamp((x-x0)/(u*.75));return lerp(by+u*.05,top,f*f*(3-2*f))-Math.sin(x/u*7)*u*.006};
-  c.fillStyle=rgb(shade([44,84,40],k));c.beginPath();c.moveTo(x0,by+u*.06);
-  for(let x=x0;x<=x1;x+=u*.02)c.lineTo(x,ridge(x));c.lineTo(x1,by+u*.06);c.closePath();c.fill();
-  // Wald: Baumkronen auf Hang und Kamm, oben angestrahlt
+  // Hofberg: langer, bewaldeter Höhenrücken, der von der Altstadt nach Südosten ansteigt (kein Kegelberg).
+  // Burg und Rücken skalieren gemeinsam mit u; jeder Bau steht auf ridge(x).
+  const x0=bx-u*1.05,x1=W+u*1.2,top=by-u*.30,base=by+u*.06;
+  const ridge=x=>{const f=clamp((x-x0)/(u*.8));return lerp(by+u*.04,top,f*f*(3-2*f))+Math.sin((x-bx)/u*5)*u*.008};
+  const span=(xa,xb,fn)=>{let v=fn===Math.min?1e9:-1e9;for(let x=xa;x<=xb;x+=u*.005)v=fn(v,ridge(x));return fn(v,ridge(xb))};
+  const ridgePath=(off,xa,xb)=>{c.beginPath();c.moveTo(xa,base);for(let x=xa;x<=xb;x+=u*.01)c.lineTo(x,ridge(x)+off);c.lineTo(xb,ridge(xb)+off);c.lineTo(xb,base);c.closePath()};
+  // 1) Rücken (hinten)
+  ridgePath(0,x0,x1);c.fillStyle=rgb(shade([44,84,40],k));c.fill();
   const R=mk(313);
-  for(let x=x0+u*.05;x<x1;x+=u*.022){const y=ridge(x)+u*.012;if(x>bx-u*.27&&x<bx+u*.5)continue;const r=u*(.016+R()*.012);
-    c.fillStyle=rgb(shade([50,96,44],k));c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
-    c.fillStyle=rgb(lit([62,116,50],k));c.beginPath();c.arc(x-r*.3,y-r*.3,r*.6,0,TAU);c.fill()}
-  for(let i=0;i<90;i++){const x=x0+u*.2+R()*(x1-x0),yt=ridge(x);const y=yt+R()*(by-yt)*.9+u*.03;const r=u*(.012+R()*.012);
-    c.fillStyle=rgb(R()<.5?shade([48,92,42],k):lit([58,108,48],k*.7));c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
-  // Burg Trausnitz: lange, niedrige Anlage auf dem Kamm, ein quadratischer Turm
-  const gy=top+u*.012;
-  const wings=[[-.26,.14,.07],[-.12,.20,.085],[.08,.22,.075],[.30,.16,.065]];
-  wings.forEach(([x0w,w,h])=>{face(c,bx+u*x0w,gy-u*h,u*w*.75,u*h,WHITE,k,true);face(c,bx+u*(x0w+w*.75),gy-u*h,u*w*.25,u*h,WHITE,k,false);
-    c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(bx+u*x0w-u*.004,gy-u*h);c.lineTo(bx+u*(x0w+.02),gy-u*(h+.045));c.lineTo(bx+u*(x0w+w-.02),gy-u*(h+.045));c.lineTo(bx+u*(x0w+w)+u*.004,gy-u*h);c.fill();
-    c.fillStyle=rgb(shade([60,50,60],k));for(let i=0;i<Math.floor(w*45);i++)c.fillRect(bx+u*(x0w+.01+i*.022),gy-u*h*.6,u*.006,u*.016)});
-  // Mauer am Hang
-  c.fillStyle=rgb(shade(WHITE,k*.6));c.fillRect(bx-u*.3,gy,u*.8,u*.018);
+  // Waldkante auf dem Kamm (außerhalb der Burg)
+  const cL=bx-u*.30,cR=bx+u*.50;
+  for(let x=x0+u*.06;x<x1;x+=u*.022){if(x>cL-u*.01&&x<cR+u*.01)continue;const y=ridge(x)+u*.01,r=u*(.016+R()*.012);
+    c.fillStyle=rgb(shade([50,96,44],k));c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.fillStyle=rgb(lit([62,116,50],k));c.beginPath();c.arc(x-r*.3,y-r*.3,r*.6,0,TAU);c.fill()}
+  // 2) Burg: Wände reichen bis unter die Kammlinie (Fundament), Oberkante je Bau ab dem höchsten Geländepunkt
+  const wings=[[-.28,.15,.07],[-.13,.20,.085],[.07,.22,.075],[.29,.18,.065]];
+  wings.forEach(([xo,w,h])=>{const xa=bx+u*xo,xb=xa+u*w;const yTop=span(xa,xb,Math.min)-u*h,yBot=span(xa,xb,Math.max)+u*.08;
+    face(c,xa,yTop,u*w*.75,yBot-yTop,WHITE,k,true);face(c,xa+u*w*.75,yTop,u*w*.25,yBot-yTop,WHITE,k,false);
+    c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(xa-u*.004,yTop);c.lineTo(xa+u*.02,yTop-u*.045);c.lineTo(xb-u*.02,yTop-u*.045);c.lineTo(xb+u*.004,yTop);c.fill();
+    c.fillStyle=rgb(shade([60,50,60],k));for(let i=0;i<Math.floor(w*45);i++)c.fillRect(xa+u*(.01+i*.022),yTop+u*h*.35,u*.006,u*.016)});
   // quadratischer Turm (Wittelsbacher Turm)
-  const tx=bx-u*.04,tw=u*.045,th=u*.19;face(c,tx,gy-th,tw*.6,th,WHITE,k,true);face(c,tx+tw*.6,gy-th,tw*.4,th,WHITE,k,false);
-  c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(tx-tw*.08,gy-th);c.lineTo(tx+tw*.5,gy-th-tw*.55);c.lineTo(tx+tw*1.08,gy-th);c.fill();
-  c.fillStyle=rgb(shade([60,50,60],k));c.fillRect(tx+tw*.2,gy-th*.8,tw*.18,th*.1);
+  {const tw=u*.045,th=u*.19,tx=bx-u*.05,yb=span(tx,tx+tw,Math.min),yBot=span(tx,tx+tw,Math.max)+u*.08;
+   face(c,tx,yb-th,tw*.6,yBot-(yb-th),WHITE,k,true);face(c,tx+tw*.6,yb-th,tw*.4,yBot-(yb-th),WHITE,k,false);
+   c.fillStyle=rgb(lit(ROOF,k));c.beginPath();c.moveTo(tx-tw*.08,yb-th);c.lineTo(tx+tw*.5,yb-th-tw*.55);c.lineTo(tx+tw*1.08,yb-th);c.fill();
+   c.fillStyle=rgb(shade([60,50,60],k));c.fillRect(tx+tw*.2,yb-th*.8,tw*.18,th*.1)}
+  // 3) Stützmauer/Terrasse entlang der Kammlinie unter der Burg, danach der Hang davor (deckt alle Fundamente ab)
+  const tH=u*.028;
+  c.beginPath();c.moveTo(cL,ridge(cL)-u*.004);for(let x=cL;x<=cR;x+=u*.01)c.lineTo(x,ridge(x)-u*.004);c.lineTo(cR,ridge(cR)+tH);for(let x=cR;x>=cL;x-=u*.01)c.lineTo(x,ridge(x)+tH);c.closePath();
+  c.fillStyle=rgb(shade([190,180,160],k*.7));c.fill();
+  c.strokeStyle=rgb(lit([210,200,180],k));c.lineWidth=Math.max(1,u*.003);c.beginPath();for(let x=cL;x<=cR;x+=u*.01)x===cL?c.moveTo(x,ridge(x)-u*.004):c.lineTo(x,ridge(x)-u*.004);c.stroke();
+  ridgePath(tH,cL-u*.06,cR+u*.06);c.fillStyle=rgb(shade([44,84,40],k));c.fill();
+  // Bäume am Hang vor der Mauer
+  for(let i=0;i<110;i++){const x=x0+u*.2+R()*(x1-x0),yt=ridge(x)+(x>cL-u*.06&&x<cR+u*.06?tH:0);const y=yt+u*.015+R()*Math.max(0,by-yt)*.85;const r=u*(.012+R()*.012);
+    c.fillStyle=rgb(R()<.5?shade([48,92,42],k):lit([58,108,48],k*.7));c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
 }
 function altstadt(c,x0,x1,by,u,k){
   const R=mk(55);let x=x0;
