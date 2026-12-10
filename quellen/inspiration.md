@@ -16,6 +16,7 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 - **Status:** Die Inhalte einer Prophezeiung (was geschehen soll) sind Ideen und als solche frei. Wir nutzen sie als Hintergrund der Katastrophe.
 - **Vorsicht beim Wortlaut:** Die Bücher der Sammler (z. B. Conrad Adlmaier 1950, Adalbert Schönhammer 1997, Wolfgang Johannes Bekh) und die Texte im Wiki können selbst geschützt sein. Deshalb: keine längeren wörtlichen Zitate, sondern eigene Worte. Irlmaier starb 1959; seine eigenen überlieferten Aussprüche werden spätestens ab 2030 gemeinfrei.
 - **Genutzt (ENTWURF):** Einmarsch aus dem Osten in drei Zügen, Neustadt an der Donau in Flammen, Freising als Zuflucht, Marschflugkörper auf die Donau-Raffinerien, kein Überleben zwischen Ingolstadt und Abensberg.
+- **Zeitzeugin Frau „G.“ nach Stephan Berndt (2012):** Quelle für das veränderte, mildere, grün-goldene Sonnenlicht nach den drei finsteren Tagen. Nur sinngemäß genutzt.
 - **Offen:** kurzer Krieg, gelber Strich, drei finstere Tage, verschontes Land „vom Watzmann bis zum Wendelstein“, Landau „gelb und vernichtet“.
 
 ## 3. Bruce Beach: *Society After Doomsday: Reconstruction of Society after a Nuclear War* (2010)

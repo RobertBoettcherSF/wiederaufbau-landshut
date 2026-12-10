@@ -4,7 +4,9 @@
 
 ## Festgelegt von den Autoren (10.12.2026)
 
-- **Die drei finsteren Tage sind eingetreten**, als **planetarer Staubsturm**. Drei Tage lang ist es dunkel, die Luft ist voller Staub, draußen zu sein ist tödlich. Danach bleibt der Himmel lange trüb, mit einem deutlich **grünlichen Schimmer**.
+- **Die drei finsteren Tage sind eingetreten**, als **planetarer Staubsturm**. Drei Tage lang ist es dunkel, die Luft ist voller Staub, draußen zu sein ist tödlich. Danach klart der Himmel auf, aber das Licht ist verändert (siehe unten).
+- **Das neue Licht.** Nach den drei finsteren Tagen ist das Sonnenlicht anders. Die Sonne ist hell, aber so mild, dass man direkt hineinschauen kann. Ihr Licht hat einen **grün-goldenen Stich** und fühlt sich anders an, auch in der Wärme; alles Grün wirkt grüner. Der Stich liegt nicht in den Wolken, sondern **im Licht selbst**: Er fällt auf jede beschienene Fläche (die weißen Mauern der Trausnitz, den Backstein von St. Martin, Dächer, das Glitzern der Isar, Gesichter); Schatten wirken leicht violett. Erklärung in der Welt: feiner Staub hoch in der Atmosphäre filtert das Licht, wie nach dem Krakatau-Ausbruch 1883, als weltweit monatelang grüne und blaue Sonnen gesehen wurden. In Landshut wird darüber gestritten, ob das Licht ein Zeichen oder eine Wunde ist.
+  *Quelle (sinngemäß):* Zeitzeugin Frau „G.“, die Irlmaier kannte, im Gespräch mit Stephan Berndt (2012), gesammelt im Wiki von schauungen.de, Abschnitt „Zeitzeugin Frau G. nach Stephan Berndt“.
 - **Nur Landshut bleibt stehen** und baut sich wieder auf. Darum geht es im Roman und in der Simulation.
 
 ## Grundlage
