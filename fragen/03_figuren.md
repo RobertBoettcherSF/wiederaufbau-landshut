@@ -118,7 +118,7 @@ Soll es eine Liebesgeschichte geben?
 
 ## 03.15
 
-Gibt es Figuren, in denen etwas von dir, Jana oder Anjee steckt?
+Gibt es Figuren, in denen etwas von den Autoren oder Menschen aus ihrem Umfeld steckt?
 
 **Antwort:**
 

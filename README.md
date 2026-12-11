@@ -12,7 +12,7 @@ Dieses Repository ist als gemeinsames Arbeitsdokument gedacht. Hier entstehen We
 ## So arbeiten wir
 
 1. **Welt-Notizen**: Im Ordner `welt/` liegen Vorschläge zur Katastrophe, zur Karte und zur Ordnung in Landshut. Alles dort ist **ENTWURF**, bis Freigabe durch die Autoren erfolgt.
-2. **Fragen**: Im Ordner `fragen/` liegen Fragen zu Welt, Landshut, Figuren und Handlung. Wir beginnen mit den ★-Fragen. Die Antworten kommen in das jeweilige „Antwort:“-Feld.
+2. **Fragen**: Im Ordner `fragen/` liegen Fragen zu Welt, Landshut, Figuren und Handlung. Wir beginnen mit den ★-Fragen. Die Antworten kommen in das jeweilige „Antwort:“-Feld. Beantwortete Fragen werden in die Welt-Notizen eingearbeitet und danach nicht mehr wörtlich aufbewahrt; die Fragen zur Welt (früher `fragen/01_welt.md`) stecken jetzt in `welt/`.
 3. **Überarbeitung**: Aus den Antworten werden die Welt-Notizen angepasst. Was verworfen wird, fliegt raus. Was bestätigt wird, verliert das Etikett ENTWURF.
 4. **Die Autoren schreiben**: Die Kapiteltexte in `kapitel/` schreiben die Autoren selbst, in ihren Worten. Unterstützung gibt es mit Nachfragen, Struktur, Recherche und Lektorat.
 5. **Freigabe**: Ein Kapitel gilt erst als fertig, wenn die Autoren es ausdrücklich freigegeben haben.
@@ -42,7 +42,6 @@ Kurzfassung, Details in [`quellen/inspiration.md`](quellen/inspiration.md):
 | `welt/karte_nachbarn.md` | Karte und Nachbarn rund um Landshut (ENTWURF) |
 | `welt/landshut_ordnung.md` | Wie sich Landshut organisiert (ENTWURF) |
 | `quellen/inspiration.md` | Quellen und was davon übernommen werden darf |
-| `fragen/01_welt.md` | Fragen zur Welt |
 | `fragen/02_landshut.md` | Fragen zu Landshut und seiner Ordnung |
 | `fragen/03_figuren.md` | Fragen zu den Figuren |
 | `fragen/04_handlung.md` | Fragen zur Handlung |
@@ -55,6 +54,6 @@ Kurzfassung, Details in [`quellen/inspiration.md`](quellen/inspiration.md):
 |---|---|
 | Welt-Notizen | Erster ENTWURF (Dezember 2026), wartet auf die Durchsicht der Autoren |
 | Fragenkatalog | Entwurf fertig, ★-Fragen für den Einstieg markiert |
-| Antworten | Noch keine |
+| Antworten | Fragen zur Welt beantwortet und in `welt/` eingearbeitet; Landshut, Figuren und Handlung noch offen |
 | Figuren / Handlung | Noch offen |
 | Kapitel | Noch keine |

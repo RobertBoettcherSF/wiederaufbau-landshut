@@ -11,7 +11,7 @@ Grundregel: **Ideen sind frei, Texte nicht.** Eine Grundidee (Stadt nach der Kat
 
 ## 2. Alois Irlmaier: Schauungen
 
-- **Quellenregel (Jana):** Quellen **bis 1980** gelten als verlässlich. Alles, was später aufgezeichnet wurde, zählt als möglicherweise nicht kanonisch. Behalten die Autoren eine spätere Angabe trotzdem, wird sie als **„Entscheidung der Autoren“** gekennzeichnet, nicht als Irlmaier. Die Prüfung aller Fakten steht in [`quellenpruefung_1980.md`](quellenpruefung_1980.md).
+- **Quellenregel der Autoren:** Quellen **bis 1980** gelten als verlässlich. Alles, was später aufgezeichnet wurde, zählt als möglicherweise nicht kanonisch. Behalten die Autoren eine spätere Angabe trotzdem, wird sie als **„Entscheidung der Autoren“** gekennzeichnet, nicht als Irlmaier. Die Prüfung aller Fakten steht in [`quellenpruefung_1980.md`](quellenpruefung_1980.md).
 
 - **Bedeutung für das Werk:** Der Autor hält ein Eintreten um 2029 für wahrscheinlich, ohne dafür Beweise zu haben.
 - **Quelle:** Wiki von schauungen.de, Artikel „Alois Irlmaier“, besonders der Abschnitt „Adalbert Schönhammer – Dritter Weltkrieg und Zeitenwende, 1997“: https://schauungen.de/wiki/index.php?title=Alois_Irlmaier

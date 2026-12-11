@@ -1,6 +1,6 @@
 # Quellenprüfung gegen die Grenze 1980
 
-**Regel (Jana):** Quellen bis 1980 gelten als verlässlich. Spätere Angaben zählen als möglicherweise nicht kanonisch. Behalten die Autoren eine spätere Angabe trotzdem, wird sie als „Entscheidung der Autoren“ gekennzeichnet, nicht als Irlmaier.
+**Regel der Autoren:** Quellen bis 1980 gelten als verlässlich. Spätere Angaben zählen als möglicherweise nicht kanonisch. Behalten die Autoren eine spätere Angabe trotzdem, wird sie als „Entscheidung der Autoren“ gekennzeichnet, nicht als Irlmaier.
 
 **Umfang:** Alle aus Irlmaier abgeleiteten oder ihm zugeschriebenen Fakten in `welt/*.md` und `quellen/inspiration.md`. Geprüft gegen den Rohtext des Irlmaier-Artikels im Wiki von schauungen.de (Stand Dezember 2026). Diese Datei ist ein **reiner Prüfbericht**: Sie ändert den Status keines Fakts in den Welt-Dateien. Die Entscheidung über die Fakten, die nur nach 1980 belegt sind, liegt bei den Autoren.
 
@@ -60,7 +60,7 @@
 | Kommunikation bis zu den drei finsteren Tagen über die Regierung, danach „wie bei Irlmaier“ | – (kein konkreter Beleg gefunden) | – | eigene Erfindung |
 | Freising: Bischof oder Ruinen; Hallertau, Regensburg-Fraktionen, Wasserkraft-Fraktionen, Bundeswehr in der Trausnitz, Zwischenlager Isar | – | – | eigene Erfindung |
 | Quarantäne-Zone, Gold, Antarktis-Basis, Restmannschaft 2030–2036/37 | – | – | eigene Erfindung |
-| Landshut liegt in der grünen Zone, im Schild | – (Antwort der Autoren auf 01.21) | – | eigene Erfindung (Entscheidung der Autoren) |
+| Landshut liegt in der grünen Zone, im Schild | – (Festlegung der Autoren, 10.12.2026) | – | eigene Erfindung (Entscheidung der Autoren) |
 | Bundeswehr als Schutzmacht mit Kontrollpunkten | – | – | eigene Erfindung |
 | Bewaffnung mit der Waffenkammer der Polizei | – | – | eigene Erfindung |
 | Miners-Restmannschaft stellt die alte Ordnung wieder her (Papst, Führungspersonen beruhigen, Steuern und Bürokratie) | – (Papst-Rückkehr bei Adlmaier 1950 nur als Hintergrund) | – | eigene Erfindung |

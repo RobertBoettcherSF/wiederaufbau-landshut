@@ -39,7 +39,7 @@ Diese Fakten sind Konstanten im Programm (Paket `Welt_Fest`). Sie werden **nicht
 | F11 | Das Klima ist dauerhaft **wärmer und feuchter** (Polsprung, Alpenregen, Wein und Südfrüchte). Die Stärke ist ein Parameter (P03). | vor 1980 belegt (wärmer, Wein) / Entscheidung der Autoren (Polsprung) |
 | F12 | **Startdatum: 21.03.2030** (Vorschlag: Frühlingsbeginn, erste Aussaat, rund sechs Monate nach der Finsternis). **Lauflänge: 522 Wochen** (3654 Tage, bis 23.03.2040). | Vorschlag; Frühjahr 2030 ist vorerst festgelegt |
 | F13 | Der Schild von Altötting vergeht nach den drei finsteren Tagen; die grüne Zone hat danach keinen besonderen Schutz. | Entscheidung der Autoren |
-| F14 | **Landshut liegt innerhalb der grünen Zone, im Schild.** | Entscheidung der Autoren (01.21) |
+| F14 | **Landshut liegt innerhalb der grünen Zone, im Schild.** | Entscheidung der Autoren (10.12.2026) |
 | F15 | **Landshut ist bewaffnet mit dem, was in der Waffenkammer der Polizei liegt.** Der Umfang ist **unbekannt** und wird nicht erfunden (siehe P22). | Entscheidung der Autoren (02.10) |
 | F16 | **Anfang:** Es gibt **besorgte, womöglich hungrige Bürger** und **womöglich aggressive Mobs**. Wer die Nachbarn zusammenruft, ist nicht festgelegt (siehe Abschnitt 6.3). Die Anregung dazu stammt aus Literatur nach 1980; die Übernahme ist eine Entscheidung der Autoren. | Entscheidung der Autoren (02.06) |
 | F17 | **Die Miners-Restmannschaft bis 2036/37:** Sie versucht, die **päpstliche Ordnung** wiederherzustellen, **etablierte Führungspersonen zu beruhigen**, damit diese mitziehen, und die überlebende Bevölkerung **wieder zu Steuern, Bürokratie** und Ähnlichem zu bringen. | Entscheidung der Autoren |

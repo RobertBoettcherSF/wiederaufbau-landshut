@@ -1,6 +1,6 @@
 # Die Katastrophe: Was ist passiert?
 
-> Die Abschnitte **„Festgelegt von den Autoren“** sind gesetzt. Alles mit **ENTWURF** ist ein Vorschlag, bis die Autoren es freigeben. Offene Punkte stehen am Ende und in [`../fragen/01_welt.md`](../fragen/01_welt.md).
+> Die Abschnitte **„Festgelegt von den Autoren“** sind gesetzt. Alles mit **ENTWURF** ist ein Vorschlag, bis die Autoren es freigeben. Offene Punkte stehen am Ende. Die früheren Antworten der Autoren auf den Fragenkatalog zur Welt sind hier eingearbeitet und nicht mehr wörtlich abgelegt.
 
 ## Festgelegt von den Autoren (10.12.2026)
 
@@ -25,7 +25,7 @@ Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ 
 
 - **Die Miners** wollen einen **kontrollierten Krieg**: genug Chaos, um zu entkommen, aber genug überlebende Menschen, die weiter Gold schürfen. Tote schürfen nichts, und Maschinen sind teurer. Sie inszenieren den Krieg und senden die drei finsteren Tage hinaus, damit andere Welten sich unterwerfen.
 - **Die Caretakers** wollen die **Menschheit schützen**. Sie brechen die Quarantäne, führen die Schläge aus der Umlaufbahn und rufen ihre Flotte.
-- **Hinweis zur früheren Fassung:** Wo in den Antworten (01.01) von dem Wesen die Rede ist, das „uns im Kriege hilft“, sind damit die **Caretakers** gemeint. Der dunkle Planet ist die Heimatwelt der Miners.
+- **Wer im Krieg hilft:** Das Wesen, das „uns im Kriege hilft“, sind die **Caretakers**. Der dunkle Planet dagegen ist die Heimatwelt der Miners.
 
 **Die Miners**
 - Sie haben ihre Basis **unter der Antarktis**.
@@ -38,7 +38,7 @@ Es gibt zwei außerirdische Seiten. Die Namen „Miners“ und „Caretakers“ 
 
 **Die Caretakers**
 - Sie setzen sich über die Quarantäne hinweg, um die **Menschheit zu schützen**, und helfen ihr im Krieg.
-- Sie führen die **Schläge aus der Umlaufbahn** auf die Erdoberfläche. (Wie diese Schläge aussehen, ist offen.)
+- Sie führen die **Schläge aus der Umlaufbahn** auf die Erdoberfläche. Die Autoren stellen sie sich als **gebündelte Strahlen aus dem Orbit** vor: punktgenau, lautlos von oben, wie die Orbitalwaffen bekannter Science-Fiction-Strategiespiele. Wo sie getroffen haben, ist offen.
 - Als die Ereignisse den Auslösepunkt überschreiten (Dritter Weltkrieg, drei finstere Tage), **rufen sie ihre Heimatflotte**. Sie braucht rund **sieben Jahre** bis zur Erde.
 
 - **Die Finsternis verhindert den großen Atomkrieg.** Ein umfassender nuklearer Schlagabtausch und ein nuklearer Winter bleiben aus.
@@ -111,7 +111,7 @@ Der gelbe Strich ist **YD (gelber Staub)**. Was der Stoff chemisch ist, wird nic
 - **Keine Atomwaffe explodiert in der grünen Zone.** Wie der Schild aussieht oder sich anfühlt, ist nicht bekannt.
 - **Marias Schutzschild** hat seinen Ursprung in der **Gnadenkapelle in Altötting** und reicht über die grüne Zone.
 - **Der Schild wird nur bis zum Ende der drei finsteren Tage gebraucht** und vergeht danach. In den Jahren der alten Ordnung, von 2030 bis etwa 2036/37, hat die grüne Zone **keinen besonderen Schutz** mehr. Der Blick richtet sich dann auf den ganzen Planeten und auf die Überlebenden.
-- **Landshut liegt innerhalb der grünen Zone und damit im Schild.** (festgelegt von den Autoren, 10.12.2026; Antwort auf 01.21)
+- **Landshut liegt innerhalb der grünen Zone und damit im Schild.** (festgelegt von den Autoren, 10.12.2026)
 - **Altötting** ist nach der Katastrophe eine eigene Fraktion, zu Landshut zunächst neutral, und bleibt Wallfahrtsort, weil die Menschen wieder an Gott glauben (siehe [`karte_nachbarn.md`](karte_nachbarn.md)).
 
 #### Dokumentierte Ausnahmen
@@ -124,7 +124,7 @@ Alles, was Irlmaier in oder am Rand der grünen Zone als getroffen nennt, gilt. 
 | **Salzburg** | Ziel desselben Soldatenzugs: Diebstahl, keine Tötungen. | wie oben | am Rand (Lage zur Zone prüfen) |
 | **Piding** bei Bad Reichenhall | Die Soldaten auf dem Rückzug sind hungrig. Sie nehmen sich, was sie zum Überleben brauchen, notfalls mit Gewalt, wenden aber **Gewalt nur als letztes Mittel** an, weil sie wissen, dass sie eine Eskalation mit einem wütenden Mob nicht überleben würden. | **Entscheidung der Autoren** (Quelle: Zeitzeugin aus Piding nach Stephan Berndt, 2012, also nach 1980) | in der Zone |
 
-*Hinweis:* Die Überlieferung nennt die Grenzen der Zone unterschiedlich: „vom Watzmann bis zum Wendelstein“, „vom Untersberg bis zum Wendelstein“, der „Saurüssel“ (Südostbayern), der Rupertiwinkel um Freilassing und der „Marienwinkel“ zwischen Birkenstein, Altötting und Maria Plain. Die genaue Grenze ist offen (01.21).
+*Hinweis:* Die Überlieferung nennt die Grenzen der Zone unterschiedlich: „vom Watzmann bis zum Wendelstein“, „vom Untersberg bis zum Wendelstein“, der „Saurüssel“ (Südostbayern), der Rupertiwinkel um Freilassing und der „Marienwinkel“ zwischen Birkenstein, Altötting und Maria Plain. Die genaue Grenze ist offen; fest steht nur, dass Landshut innerhalb liegt.
 
 ### Nachrichten und Verbindung
 
@@ -148,6 +148,16 @@ Alles, was Irlmaier in oder am Rand der grünen Zone als getroffen nennt, gilt. 
 ### Anmerkung der Autoren
 
 - Einer der Autoren hat lange in Abensberg gelebt. Wenn eine Figur das Trümmerfeld der Stadt sieht, darf darin eine gewisse Wehmut liegen: der Blick auf die Ruinen einer Stadt, die einmal Heimat war.
+
+### In Kürze: die Welt, wie man sie sich in Landshut erzählt
+
+*Zusammenfassung der Festlegungen oben, als Prosa für die Autoren. Kein Romantext.*
+
+Am 9. September 2029 beginnt der Krieg, und er dauert kaum drei Wochen. Neustadt an der Donau brennt, die Raffinerien gehen in Flammen auf, über Ingolstadt, Prag und dem Bayerischen Wald steigen Atompilze. Großbritannien versinkt in einer Flutwelle. Bis zuletzt sprechen noch Radio und Regierung, dann kommt der dunkle Planet. Drei Tage lang verschluckt sein Staub die Sonne, und wer keinen Schutz gefunden hat, wacht nicht mehr auf. Der große Schlagabtausch, der nukleare Winter: Sie bleiben aus, weil die Finsternis den Krieg beendet, bevor er sich selbst verzehrt.
+
+Danach ist die Welt leer. Man läuft tagelang, bis man einem Menschen begegnet. Nur zwischen Watzmann und Wendelstein ist das Land verschont geblieben; dort explodierte keine Bombe, und die Leute sagen, der Mantel der Gottesmutter von Altötting habe darüber gelegen. Sehen konnte ihn niemand, und gebraucht wird er nicht mehr. Landshut liegt darin und steht als einzige Stadt noch ganz: St. Martin, die Trausnitz, die Isar mit ihren Wehren. In der Burg haben die Reste der Bundeswehr ihr Quartier genommen. Draußen hält jede Fraktion zunächst Abstand und schaut zu: der Bischof von Freising oder seine Ruinen, die Wasserkraftwerke im Süden, Altötting mit seinen Pilgern, der Salzbund in Salzburg unter einem Bischof, der Kardinal werden will. Nördlich der Donau stehen vermutlich die Russen, und keine Brücke führt mehr hinüber. Im Osten bewachen Landshuter Kräfte die Castoren im Zwischenlager, notfalls mit der Waffe; dahinter liegt die gelbe Stille um Landau.
+
+Die Sonne ist danach milder, ihr Licht grün-golden, es wird wärmer, an den Alpen regnet es sich ab, und Südfrüchte und Wein gedeihen. Man grüßt sich mit „Gelobt sei Jesus Christus!“ und fragt „Lebst du auch noch?“. Wer einst in Abensberg zu Hause war, findet dort nur ein Trümmerfeld. Erzählt wird aber nicht der Untergang, sondern was danach kommt: wie die lange, glückliche Zeit anfangen kann.
 
 ## Zeitlinie
 
@@ -180,6 +190,6 @@ Die Katastrophe folgt den Schauungen des Alois Irlmaier (1894–1959), wie sie A
 - **Deutsche Formen der Namen:** Verwendet das Buch die englischen Namen „Miners“ und „Caretakers“ oder deutsche Formen (z. B. „Schürfer“ und „Hüter“)?
 - **Lokale Wirtschaftsverbünde:** Für die lokalen Wirtschaftseinheiten steht vorerst der Arbeitsbegriff „lokale Wirtschaftsverbünde (Arbeitsbegriff, Name offen)“. Wie sollen sie im Buch heißen? (Beachs Begriffe werden nicht übernommen.)
 - **EMP:** Gab es einen elektromagnetischen Puls durch die Atomschläge oder durch den Planeten, und wie viel Elektronik funktioniert danach noch?
-- **Die Schläge der Caretakers:** Wo haben sie zugeschlagen, wie sehen die Schläge aus, und weiß man in Landshut davon?
-- **Genaue Grenze der grünen Zone:** Landshut liegt innerhalb (01.21 beantwortet). Wo der Rand im Norden, Osten und Süden verläuft, ist offen (siehe Hinweis bei den dokumentierten Ausnahmen).
+- **Die Schläge der Caretakers:** Wo haben die Strahlen aus dem Orbit zugeschlagen, und weiß man in Landshut davon?
+- **Genaue Grenze der grünen Zone:** Landshut liegt innerhalb (festgelegt). Wo der Rand im Norden, Osten und Süden verläuft, ist offen (siehe Hinweis bei den dokumentierten Ausnahmen).
 - **Gelber Staub (YD):** Wie breit ist der Streifen, und welche Städte und Orte liegen an ihm? Wo „geht er an“ (die Überlieferung nennt eine Stadt, deren Namen Irlmaier nicht sagen durfte)?
